@@ -403,7 +403,7 @@ function applyData(data, fileName = 'Nocturne in E♭ Major') {
   localTag.className = 'sample-tag';
   localTag.textContent = fileName === 'Nocturne in E♭ Major' ? 'DEMO' : 'LOCAL';
   $('#songName').append(' ', localTag);
-  $('#songDetail').textContent = `${data.tracks.length} tracks · ${formatTime(data.duration)} · ${fileName === 'Nocturne in E♭ Major' ? 'oscillator preview' : 'parsed in browser'}`;
+  $('#songDetail').textContent = `${data.tracks.length} track${data.tracks.length === 1 ? '' : 's'} · ${formatTime(data.duration)} · ${fileName === 'Nocturne in E♭ Major' ? 'oscillator preview' : 'parsed in browser'}`;
   updateProgress();
 }
 
@@ -459,3 +459,16 @@ document.addEventListener('keydown', (event) => {
 });
 
 applyData(makeDemoData());
+
+// Deep link from song pages: /?mid=/songs/<slug>/melody.mid&name=<title>
+// Path is allow-listed so the player can only ever fetch our own generated files.
+(function loadDeepLinkedMidi() {
+  const params = new URLSearchParams(location.search);
+  const midPath = params.get('mid');
+  if (!/^\/songs\/[a-z0-9-]+\/melody\.mid$/.test(midPath || '')) return;
+  const name = (params.get('name') || midPath.split('/')[2]).replace(/\.mid$/i, '').slice(0, 80);
+  fetch(midPath)
+    .then((response) => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.arrayBuffer(); })
+    .then((buffer) => loadFile(new File([buffer], `${name}.mid`, { type: 'audio/midi' })))
+    .catch((error) => { $('#uploadTitle').textContent = 'Could not load this MIDI'; $('#uploadSub').textContent = error.message; });
+})();

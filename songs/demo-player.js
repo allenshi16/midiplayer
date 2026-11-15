@@ -15,10 +15,17 @@
   var timeEl = document.getElementById('demoTime');
   var colors = ['#e76d52', '#e2c15a', '#6f91b8', '#86aa81', '#d88cba', '#9b9bdb'];
 
+  // Fit the visible pitch window to this melody so short-range tunes fill the roll.
+  var lowest = notes.reduce(function (m, n) { return Math.min(m, n.pitch); }, 127);
+  var highest = notes.reduce(function (m, n) { return Math.max(m, n.pitch); }, 0);
+  var span = Math.max(14, highest - lowest + 4);
+  var minP = lowest - Math.round((span - (highest - lowest)) / 2);
+  var maxP = minP + span;
+  var cssW = 300, cssH = 220;
+
   function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    var w = canvas.width, h = canvas.height;
-    var minP = 48, maxP = 84;
+    ctx.clearRect(0, 0, cssW, cssH);
+    var w = cssW, h = cssH;
     var rangeP = maxP - minP;
     var pxPerSec = w / duration;
     notes.forEach(function (n, i) {
@@ -107,9 +114,11 @@
   function resize() {
     var dpr = window.devicePixelRatio || 1;
     var rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
+    cssW = Math.max(1, Math.round(rect.width));
+    cssH = Math.max(1, Math.round(rect.height));
+    canvas.width = cssW * dpr;
+    canvas.height = cssH * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     draw();
   }
   window.addEventListener('resize', resize);

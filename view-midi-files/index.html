@@ -33,73 +33,29 @@
         "url": "https://midiplayeronline.com/view-midi-files/",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
-        "datePublished": "2024-01-15",
-        "dateModified": "2026-11-07"
+        "datePublished": "2026-08-06",
+        "dateModified":"2026-11-15"
       }
     </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do I view a MIDI file without special software?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can view MIDI files directly in your browser using MIDI Player Online. Just drag and drop a .mid or .midi file onto the page, and the viewer renders every note on a piano roll visualization. No software installation, no account, and no file upload is required — everything runs locally in your browser."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does a MIDI file look like when you open it?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "When you open a MIDI file in a viewer, you see a piano roll display: each note appears as a horizontal bar, with pitch on the vertical axis (higher notes sit higher) and time on the horizontal axis. The length of each bar shows how long the note is held. This is the same visual format used in DAWs like FL Studio and Logic Pro, but here it runs instantly in your browser."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the difference between viewing MIDI files here and in a DAW?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A DAW (Digital Audio Workstation) like Ableton, Logic, or FL Studio lets you view, edit, mix, and produce music from MIDI files — but it costs hundreds of dollars, requires installation, and has a steep learning curve. A dedicated MIDI viewer like this one is designed for quick inspection: open the file, see the notes, hear the playback, check the track structure, and move on. It takes seconds instead of minutes."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I view MIDI files on my phone or tablet?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. MIDI Player Online works on any modern mobile browser that supports JavaScript and the Web Audio API, including Chrome, Safari, and Firefox on iOS and Android. The piano roll viewer is responsive and adapts to smaller screens."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is my MIDI file safe when I view it here?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Your MIDI file is parsed entirely in your browser using JavaScript. It is never uploaded to any server, never stored anywhere, and never shared with anyone. The viewer works offline after the initial page load. Your files stay on your device."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What information can I see when I view a MIDI file?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The MIDI file viewer shows you: a piano roll with every note's pitch, timing, and duration; the track list with instrument names (piano, strings, bass, drums, etc.); the tempo in BPM; the total duration; the number of tracks and notes; and a moving playhead that shows your current position during playback. You can also adjust tempo from 50% to 150% and set A/B loop points."
-            }
-          }
-        ]
-      }
-    </script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"How do I view a MIDI file without special software?","acceptedAnswer":{"@type":"Answer","text":"You can view MIDI files directly in your browser using MIDI Player Online. Just drag and drop a .mid or .midi file onto the page, and the viewer renders every note on a piano roll visualization. No software installation, no account, and no file upload is required — everything runs locally in your browser."}},
+    {"@type":"Question","name":"What does a MIDI file look like when you open it?","acceptedAnswer":{"@type":"Answer","text":"When you open a MIDI file in a viewer, you see a piano roll display: each note appears as a horizontal bar, with pitch on the vertical axis (higher notes sit higher) and time on the horizontal axis. The length of each bar shows how long the note is held. This is the same visual format used in DAWs like FL Studio and Logic Pro, but here it runs instantly in your browser."}},
+    {"@type":"Question","name":"What is the difference between viewing MIDI files here and in a DAW?","acceptedAnswer":{"@type":"Answer","text":"A DAW lets you view, edit, mix, and produce music from MIDI files — but it costs hundreds of dollars, requires installation, and has a steep learning curve. A dedicated MIDI viewer like this one is designed for quick inspection: open the file, see the notes, hear the playback, check the track structure, and move on. It takes seconds instead of minutes."}},
+    {"@type":"Question","name":"Can I view MIDI files on my phone or tablet?","acceptedAnswer":{"@type":"Answer","text":"Yes. MIDI Player Online works on any modern mobile browser that supports JavaScript and the Web Audio API, including Chrome, Safari, and Firefox on iOS and Android. The piano roll viewer is responsive and adapts to smaller screens."}},
+    {"@type":"Question","name":"Is my MIDI file safe when I view it here?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your MIDI file is parsed entirely in your browser using JavaScript. It is never uploaded to any server, never stored anywhere, and never shared with anyone. The viewer works offline after the initial page load. Your files stay on your device."}},
+    {"@type":"Question","name":"What information can I see when I view a MIDI file?","acceptedAnswer":{"@type":"Answer","text":"The MIDI file viewer shows you: a piano roll with every note's pitch, timing, and duration; the track list with instrument names; the tempo in BPM; the total duration; the number of tracks and notes; and a moving playhead during playback. You can also adjust tempo and set A/B loop points."}}
+  ]
+}</script>
     <link rel="stylesheet" href="/styles.css" />
     <style>
       .tool-page{max-width:960px;margin:0 auto;padding:64px 24px 90px}
       .tool-page h1{font-size:clamp(34px,4.5vw,52px);letter-spacing:-.06em;margin:8px 0 10px;font-weight:800}
       .tool-page .lead{color:#5f5c55;font-size:16px;line-height:1.8;max-width:680px;margin-bottom:36px}
       .viewer-shell{background:#242525;border-radius:14px;padding:26px;margin-bottom:44px}
-      #demoCanvas{width:100%;height:260px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#363a35 27px);border-radius:8px;display:block}
+      #demoCanvas{position:static;left:auto;right:auto;top:auto;width:100%;max-width:100%;height:260px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#363a35 27px);border-radius:8px;display:block}
       .viewer-controls{display:flex;align-items:center;gap:18px;margin-top:16px;flex-wrap:wrap}
       .viewer-play{width:46px;height:46px;border-radius:50%;background:var(--coral);border:0;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 0 0 5px rgba(231,109,82,.14)}
       .viewer-progress{flex:1;accent-color:var(--coral);min-width:180px}
@@ -281,7 +237,7 @@
           </nav>
         </article>
       </main>
-      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="/privacy.html">Privacy</a></footer>
+      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="/privacy/">Privacy</a></footer>
     </div>
     <script>
     (function(){
@@ -354,15 +310,20 @@
       function stop(){playing=false;cancelAnimationFrame(raf);btn.textContent='▶'}
 
       btn.addEventListener('click',function(){if(playing)stop();else{if(elapsed>=duration)elapsed=0;play()}});
-      range.addEventListener('input',function(){elapsed=(Number(range.value)/100)*duration;timeEl.textContent=fmt(elapsed)+' / '+fmt(duration);if(playing)schedule(elapsed);draw()});
+      range.addEventListener('input',function(){elapsed=(Number(range.value)/100)*duration;timeEl.textContent=fmt(elapsed)+' / '+fmt(duration);if(playing){playStart=performance.now()-elapsed*1000;schedule(elapsed)}draw()});
 
       chooseBtn.addEventListener('click',function(){fileInput.click()});
-      fileInput.addEventListener('change',function(e){
-        var file=e.target.files[0];if(!file)return;
+      function readFile(file){
+        if(!file)return;
         var reader=new FileReader();
         reader.onload=function(ev){parseMidi(new Uint8Array(ev.target.result))};
         reader.readAsArrayBuffer(file);
-      });
+      }
+      fileInput.addEventListener('change',function(e){readFile(e.target.files[0])});
+      var viewerShell=document.querySelector('.viewer-shell');
+      viewerShell.addEventListener('dragover',function(e){e.preventDefault();viewerShell.style.outline='2px dashed var(--coral)'});
+      viewerShell.addEventListener('dragleave',function(){viewerShell.style.outline=''});
+      viewerShell.addEventListener('drop',function(e){e.preventDefault();viewerShell.style.outline='';readFile(e.dataTransfer.files[0])});
 
       function parseMidi(data){
         try{

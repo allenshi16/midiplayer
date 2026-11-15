@@ -34,14 +34,23 @@ const OUT_DIR = join(ROOT, 'songs');
 const data = JSON.parse(await readFile(join(__dirname, 'track-data.json'), 'utf8'));
 const tracks = data.tracks;
 
+// First commit / production launch of midiplayeronline.com (git log --reverse, 2026-08-06).
+// datePublished must never predate the domain registration.
+const LAUNCH_DATE = '2026-08-06';
+// Bump this when regenerating after a real content change; it feeds dateModified + sitemap lastmod.
+const MODIFIED_DATE = '2026-11-15';
+
+const RELATED_SONG_LIMIT = 6;
+const MIN_RELATED_INBOUND = 3;
+
 /**
  * Thematic collection hubs under /songs/<slug>/.
  * Keywords covered here were demand-validated (Google Suggest + DuckDuckGo
  * dual-source, 2026-09-28) and competition-checked (SerpApi intitle KGR':
  * "christmas songs midi"=6, "christmas carols midi"=7, "public domain midi"=8,
  * "jingle bells midi"=77, "happy birthday midi"=136 — all low).
- * Copy must stay honest: the site streams built-in demos and does NOT host
- * downloadable files of these melodies.
+ * Copy must stay honest: every song page exposes its own melody.mid, generated
+ * from the same note data the in-page demo plays, plus a piano-roll deep link.
  */
 const COLLECTIONS = [
   {
@@ -81,7 +90,7 @@ const COLLECTIONS = [
     pageTitle: 'Public Domain MIDI — Free No-Copyright Classical & Folk Music | MIDI Player Online',
     metaDescription: 'Browse 50+ public-domain MIDI melodies — classical, folk and carols by Beethoven, Mozart, Bach and traditional composers. Free, no copyright, plays instantly in your browser.',
     ogDescription: 'Free no-copyright public-domain melodies — play instantly in your browser.',
-    sub: 'Looking for MIDI music with no copyright restrictions? Every melody in this library is in the public domain — composed by Beethoven, Mozart, Pachelbel, Grieg and traditional folk writers whose work is free for anyone to play, arrange and perform. Demos stream instantly in your browser; for full piano-roll playback, tempo control and A/B looping, drop any MIDI file of your own into the main player.',
+    sub: 'Looking for MIDI music with no copyright restrictions? Every melody in this library is in the public domain — composed by Beethoven, Mozart, Pachelbel, Grieg and traditional folk writers whose work is free for anyone to play, arrange and perform. Each song page has an instant in-browser demo, a free .mid of that melody to download, and a one-click link that opens it in the main player with piano roll, tempo control and A/B looping — all locally, with nothing uploaded to a server.',
     trackSlugs: null, // null = all tracks
     faqs: [
       {
@@ -90,11 +99,11 @@ const COLLECTIONS = [
       },
       {
         q: 'Can I use these melodies in my own projects?',
-        a: 'The underlying compositions are public domain, so the melodies themselves are free to use. What you hear here are our simplified single-line demo arrangements, played live in your browser rather than distributed as files.'
+        a: 'The underlying compositions are public domain, so the melodies themselves are free to use. Each page offers a single-line MIDI of that melody, generated from our own note data, so you can download it and arrange it further in any DAW.'
       },
       {
         q: 'Do you offer free MIDI file downloads?',
-        a: 'We deliberately skip file downloads: every melody plays instantly in the built-in demo player, and the main MIDI Player Online player lets you load, edit, export and record your own MIDI — all locally, with nothing uploaded to a server.'
+        a: 'Yes. Every song page publishes melody.mid — a format-0, single-track MIDI built from the same notes the on-page demo plays — free to download, and a link that loads it straight into the main player. Playback and parsing happen in your browser; no account and no upload.'
       }
     ]
   }
@@ -111,6 +120,133 @@ function durationSeconds(track) {
   let maxEnd = 0;
   for (const [start, , dur] of track.notes) maxEnd = Math.max(maxEnd, start + dur);
   return (maxEnd / beatsPerSec).toFixed(1);
+}
+
+// ---- related-song graph (internal linking) ----
+const normalizeKey = (key) => String(key || '').replace(/\s*\(.*?\)\s*/g, '').trim();
+
+function difficultyLevel(track) {
+  const m = String(track.difficulty || '').match(/^(absolute beginner|beginner to intermediate|beginner|intermediate to advanced|intermediate|advanced)/i);
+  return m ? m[1].toLowerCase() : 'unspecified';
+}
+
+function eraGroup(track) {
+  const era = String(track.era || '').toLowerCase();
+  if (/baroque/.test(era)) return 'baroque';
+  if (/classical|romantic|ragtime|opera/.test(era)) return 'classical';
+  if (/christmas|carol/.test(era)) return 'christmas';
+  if (/hymn/.test(era)) return 'hymn';
+  if (/folk|scots|traditional|american/.test(era)) return 'folk';
+  return era;
+}
+
+function collectionOf(slug) {
+  return COLLECTIONS.filter((c) => !c.trackSlugs || c.trackSlugs.includes(slug)).map((c) => c.slug);
+}
+
+function relatedScore(a, b) {
+  let s = 0;
+  if (a.composer === b.composer) s += 4;
+  if (normalizeKey(a.key) === normalizeKey(b.key)) s += 3;
+  if (difficultyLevel(a) === difficultyLevel(b)) s += 2;
+  if (eraGroup(a) === eraGroup(b)) s += 1;
+  if (collectionOf(a.slug).some((c) => c !== 'public-domain' && collectionOf(b.slug).includes(c))) s += 2;
+  return s;
+}
+
+/**
+ * Each track gets up to RELATED_SONG_LIMIT related links. Links are mutual where
+ * possible, then a repair pass guarantees every track has >= MIN_RELATED_INBOUND
+ * inbound links from other track pages (the crawl path Google needs to index them).
+ */
+function buildRelated(list) {
+  const n = list.length;
+  const slugIndex = new Map(list.map((t, i) => [t.slug, i]));
+  const picks = list.map((a, i) =>
+    list
+      .map((b, j) => ({ j, s: relatedScore(a, b) }))
+      .filter((x) => x.j !== i)
+      .sort((x, y) => y.s - x.s || list[x.j].slug.localeCompare(list[y.j].slug))
+      .slice(0, RELATED_SONG_LIMIT)
+  );
+  const inbound = new Array(n).fill(0);
+  picks.forEach((row) => row.forEach((x) => inbound[x.j]++));
+  for (let target = 0; target < n; target++) {
+    while (inbound[target] < MIN_RELATED_INBOUND) {
+      let best = -1;
+      let bestScore = -1;
+      for (let src = 0; src < n; src++) {
+        if (src === target || picks[src].length >= RELATED_SONG_LIMIT) continue;
+        if (picks[src].some((x) => x.j === target)) continue;
+        const s = relatedScore(list[src], list[target]);
+        if (s > bestScore || (s === bestScore && best >= 0 && inbound[src] < inbound[best])) {
+          bestScore = s;
+          best = src;
+        }
+      }
+      if (best < 0) break;
+      picks[best].push({ j: target, s: bestScore });
+      inbound[target]++;
+    }
+  }
+  return picks.map((row, i) =>
+    row
+      .filter((x) => x.j !== i)
+      .map((x) => list[x.j])
+      .sort((a, b) => relatedScore(list[i], b) - relatedScore(list[i], a) || a.slug.localeCompare(b.slug))
+  );
+}
+
+const RELATED = buildRelated(tracks);
+
+// Tool pages each song should point at, chosen by what the visitor came for.
+function toolLinks(track) {
+  const links = [{ href: '/midi-viewer/', label: 'MIDI viewer' }];
+  if (/beginner/i.test(difficultyLevel(track))) links.push({ href: '/midi-keyboard-online/', label: 'online MIDI keyboard' });
+  if (/classical|baroque/.test(eraGroup(track))) links.push({ href: '/midi-to-piano-sheet/', label: 'MIDI to piano sheet' });
+  else links.push({ href: '/midi-to-mp3/', label: 'MIDI to MP3' });
+  return links;
+}
+
+// ---- Standard MIDI File (format 0) writer: songs/<slug>/melody.mid ----
+const MIDI_TPQ = 480;
+
+function vlq(value) {
+  const bytes = [value & 0x7f];
+  let rest = Math.floor(value / 128);
+  while (rest > 0) {
+    bytes.unshift((rest & 0x7f) | 0x80);
+    rest = Math.floor(rest / 128);
+  }
+  return bytes;
+}
+
+function encodeMidi(track) {
+  const events = [];
+  const push = (tick, bytes) => events.push({ tick, bytes });
+  push(0, [0xff, 0x51, 0x03, ...(v => [v >> 16 & 0xff, v >> 8 & 0xff, v & 0xff])(Math.round(60000000 / track.bpm))]);
+  push(0, [0xc0, 0x00]);
+  // track.notes is [start_beat, pitch, duration_beats]; ticks = beats * ticks-per-quarter.
+  for (const [start, pitch, dur] of track.notes) {
+    const on = Math.round(start * MIDI_TPQ);
+    const off = Math.max(on + 1, Math.round((start + dur) * MIDI_TPQ));
+    push(on, [0x90, pitch, 96]);
+    push(off, [0x80, pitch, 64]);
+  }
+  events.sort((a, b) => a.tick - b.tick || (a.bytes[0] === 0x80 ? -1 : 0) - (b.bytes[0] === 0x80 ? -1 : 0));
+  const body = [];
+  let last = 0;
+  for (const ev of events) {
+    body.push(...vlq(ev.tick - last), ...ev.bytes);
+    last = ev.tick;
+  }
+  body.push(...vlq(0), 0xff, 0x2f, 0x00);
+  const len = (n) => [(n >> 24) & 0xff, (n >> 16) & 0xff, (n >> 8) & 0xff, n & 0xff];
+  const str = (s) => [...s].map((c) => c.charCodeAt(0));
+  return Uint8Array.from([
+    ...str('MThd'), ...len(6), 0, 0, 0, 1, (MIDI_TPQ >> 8) & 0xff, MIDI_TPQ & 0xff,
+    ...str('MTrk'), ...len(body.length), ...body
+  ]);
 }
 
 function faq(track) {
@@ -130,7 +266,7 @@ function faq(track) {
     },
     {
       q: `Is a MIDI file version of ${track.title} available?`,
-      a: `Instead of downloading a file, you can hear the melody right here with the built-in player. To practice it, set a slow tempo and use the A/B loop to repeat a section. You can also export or record any MIDI you play from the main MIDI Player Online player.`
+      a: `Yes — a free single-track .mid of the melody above is generated from the same note data the demo plays: ${track.notes.length} notes, ${track.key}, ${track.bpm} BPM. "Open in piano roll" loads it into the main player, or download it and drop it into any DAW or sequencer.`
     }
   ];
   // Per-track extra FAQs (from track-data.json), used to cover verified
@@ -148,8 +284,17 @@ const ORG_SCHEMA = {
   sameAs: ['https://github.com/allenshi16/midiplayer']
 };
 
-function renderPage(track, prev, next) {
+function renderPage(track, prev, next, related) {
   const noteCount = track.notes.length;
+  const midUrl = `/songs/${track.slug}/melody.mid`;
+  const relatedCards = related.map((t) => `
+          <a class="related-card" href="/songs/${t.slug}/">
+            <span class="related-card-title">${esc(t.title)}</span>
+            <span class="related-card-meta">${esc(t.composer)} · ${esc(normalizeKey(t.key))} · ${esc(difficultyLevel(t))}</span>
+          </a>`).join('');
+  const collections = collectionOf(track.slug);
+  const tools = toolLinks(track);
+  const relatedWhy = `Chosen because they share ${esc(track.composer)}, the key of ${esc(normalizeKey(track.key))}, the ${esc(difficultyLevel(track))} level, or a collection with ${esc(track.title)}.`;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'MusicComposition',
@@ -159,8 +304,8 @@ function renderPage(track, prev, next) {
     description: track.description,
     url: `${SITE_URL}/songs/${track.slug}/`,
     author: { '@type': 'Organization', name: 'MIDI Player Online', url: SITE_URL },
-    datePublished: '2024-01-15',
-    dateModified: '2026-11-07'
+    datePublished: LAUNCH_DATE,
+    dateModified: MODIFIED_DATE
   };
   const faqLd = {
     '@context': 'https://schema.org',
@@ -211,7 +356,7 @@ function renderPage(track, prev, next) {
       .song-stats{display:flex;gap:26px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:34px;flex-wrap:wrap}
       .song-stats b{color:var(--ink);font-weight:600}
       .demo-shell{background:#242525;border-radius:14px;padding:26px;margin-bottom:40px}
-      #demoCanvas{width:100%;height:220px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#363a35 27px);border-radius:8px;display:block}
+      #demoCanvas{position:static;left:auto;right:auto;top:auto;width:100%;max-width:100%;height:220px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#363a35 27px);border-radius:8px;display:block}
       .demo-controls{display:flex;align-items:center;gap:18px;margin-top:16px;flex-wrap:wrap}
       .demo-play{width:46px;height:46px;border-radius:50%;background:var(--coral);border:0;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 0 0 5px rgba(231,109,82,.14)}
       .demo-progress{flex:1;accent-color:var(--coral);min-width:180px}
@@ -228,7 +373,18 @@ function renderPage(track, prev, next) {
       .song-nav a:hover{text-decoration:underline}
       .back-home{display:inline-block;margin-bottom:26px;font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none}
       .back-home:hover{color:var(--coral)}
-      @media(max-width:700px){.faq-grid{grid-template-columns:1fr;gap:20px}.song-nav{flex-direction:column;gap:10px}}
+      .demo-actions{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+      .demo-btn{font:11px var(--mono);letter-spacing:.04em;color:#fff;background:var(--coral);padding:10px 15px;border-radius:8px;text-decoration:none;margin-top:0;display:inline-block}
+      .demo-btn-ghost{background:transparent;border:1px solid var(--coral);color:var(--coral)}
+      .related-songs{margin-top:46px}
+      .related-songs h2{font-size:24px;letter-spacing:-.04em;margin:0 0 8px}
+      .related-sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 18px;max-width:640px}
+      .related-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      .related-card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;background:#fff;transition:.15s}
+      .related-card:hover{border-color:var(--coral);transform:translateY(-2px)}
+      .related-card-title{display:block;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:4px}
+      .related-card-meta{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.05em}
+      @media(max-width:700px){.faq-grid{grid-template-columns:1fr;gap:20px}.song-nav{flex-direction:column;gap:10px}.related-cards{grid-template-columns:1fr}.demo-btn{padding:15px 18px;flex:1 1 100%;text-align:center}}
     </style>
 ${GTM_SNIPPET}
   </head>
@@ -256,7 +412,11 @@ ${GTM_SNIPPET}
             <input class="demo-progress" id="demoProgress" type="range" min="0" max="100" value="0" aria-label="Seek" />
             <span class="demo-time" id="demoTime">0:00</span>
           </div>
-          <div class="demo-hint">◇ Plays in your browser — no upload, no account, 100% local</div>
+          <div class="demo-hint">◇ ${noteCount} notes · ${durationSeconds(track)}s · plays in your browser — no upload, no account, 100% local</div>
+          <div class="demo-actions">
+            <a class="demo-btn" href="${midUrl}" download="${track.slug}.mid">↓ Download MIDI (.mid)</a>
+            <a class="demo-btn demo-btn-ghost" href="/?mid=${midUrl}&amp;name=${encodeURIComponent(track.title)}#player">Open in piano roll →</a>
+          </div>
         </section>
 
         <article class="song-body">
@@ -271,12 +431,20 @@ ${GTM_SNIPPET}
           <h2>Did you know?</h2>
           <p>${esc(track.funFact || track.description)}</p>
           <h2>Play ${esc(track.title)} in MIDI Player Online</h2>
-          <p>The demo above plays a simplified single-line melody so you can hear the tune instantly. To explore the full piece with a piano roll visualization, multi-track view, adjustable tempo control and A/B practice looping, load your own MIDI file into the main <a href="/" style="color:var(--coral)">Online MIDI Player</a>. Everything runs locally in your browser — no upload, no account, no install required. You can also browse our <a href="/songs/" style="color:var(--coral)">collection of 50 public-domain songs</a> with built-in demo players.</p>
+          <p>The demo above plays the single-line MIDI arrangement of ${esc(track.title)} — ${noteCount} notes in ${esc(normalizeKey(track.key))} at ${track.bpm} BPM, generated from the same <a href="${midUrl}" style="color:var(--coral)">melody.mid</a> you can download. Use "Open in piano roll" to load it into the main <a href="/" style="color:var(--coral)">Online MIDI Player</a> for note-by-note visualization, adjustable tempo and A/B practice looping. Everything runs locally in your browser — no upload, no account, no install required. You can also browse our <a href="/songs/" style="color:var(--coral)">collection of ${tracks.length} public-domain songs</a>${collections.map((c) => ` and the <a href="/songs/${c}/" style="color:var(--coral)">${esc(COLLECTIONS.find((x) => x.slug === c).h1)}</a>`).join('')}. For the file itself: ${tools.map((t) => `<a href="${t.href}" style="color:var(--coral)">${esc(t.label)}</a>`).join(', ')} — all in the browser, nothing uploaded.</p>
           <h2>Frequently asked questions</h2>
           <div class="faq-grid">
 ${faqHtml}
           </div>
         </article>
+
+        <section class="related-songs" aria-label="Related songs">
+          <h2>Related songs</h2>
+          <p class="related-sub">${relatedWhy}</p>
+          <div class="related-cards">
+${relatedCards}
+          </div>
+        </section>
 
         <nav class="song-nav">
           <span>${prev ? `<a href="/songs/${prev.slug}/">← ${esc(prev.title)}</a>` : '<span></span>'}</span>
@@ -284,7 +452,7 @@ ${faqHtml}
         </nav>
         <div class="ad-slot" aria-hidden="true"></div>
       </main>
-      <footer><span>MIDI Player Online · play MIDI files online</span><span>100% local · free · no account · <a href="/privacy.html">Privacy</a></span></footer>
+      <footer><span>MIDI Player Online · play MIDI files online</span><span>100% local · free · no account · <a href="/privacy/">Privacy</a></span></footer>
     </div>
     <script>
       window.TRACK_DATA = ${JSON.stringify({ title: track.title, bpm: track.bpm, notes: track.notes })};
@@ -315,8 +483,8 @@ function renderHub(tracks) {
     description: 'Play public-domain classical and folk melodies instantly in your browser with MIDI Player Online.',
     url: `${SITE_URL}/songs/`,
     author: { '@type': 'Organization', name: 'MIDI Player Online', url: SITE_URL },
-    datePublished: '2024-01-15',
-    dateModified: '2026-11-07'
+    datePublished: LAUNCH_DATE,
+    dateModified: MODIFIED_DATE
   };
   return `<!doctype html>
 <html lang="en">
@@ -382,7 +550,7 @@ ${items}
         </div>
         <div class="ad-slot" aria-hidden="true"></div>
       </main>
-      <footer><span>MIDI Player Online · play MIDI files online</span><span>100% local · free · no account · <a href="/privacy.html">Privacy</a></span></footer>
+      <footer><span>MIDI Player Online · play MIDI files online</span><span>100% local · free · no account · <a href="/privacy/">Privacy</a></span></footer>
     </div>
     <script src="/ads.js" defer></script>
     <script src="/ga.js" defer></script>
@@ -408,8 +576,8 @@ function renderCollectionHub(c, allTracks) {
     description: c.metaDescription,
     url: `${SITE_URL}/songs/${c.slug}/`,
     author: { '@type': 'Organization', name: 'MIDI Player Online', url: SITE_URL },
-    datePublished: '2024-01-15',
-    dateModified: '2026-11-07'
+    datePublished: LAUNCH_DATE,
+    dateModified: MODIFIED_DATE
   };
   const faqLd = {
     '@context': 'https://schema.org',
@@ -490,7 +658,7 @@ ${faqHtml}
         </div>
         <div class="ad-slot" aria-hidden="true"></div>
       </main>
-      <footer><span>MIDI Player Online · play MIDI files online</span><span>100% local · free · no account · <a href="/privacy.html">Privacy</a></span></footer>
+      <footer><span>MIDI Player Online · play MIDI files online</span><span>100% local · free · no account · <a href="/privacy/">Privacy</a></span></footer>
     </div>
     <script src="/ads.js" defer></script>
     <script src="/ga.js" defer></script>
@@ -517,10 +685,17 @@ const demoPlayerJs = `(function () {
   var timeEl = document.getElementById('demoTime');
   var colors = ['#e76d52', '#e2c15a', '#6f91b8', '#86aa81', '#d88cba', '#9b9bdb'];
 
+  // Fit the visible pitch window to this melody so short-range tunes fill the roll.
+  var lowest = notes.reduce(function (m, n) { return Math.min(m, n.pitch); }, 127);
+  var highest = notes.reduce(function (m, n) { return Math.max(m, n.pitch); }, 0);
+  var span = Math.max(14, highest - lowest + 4);
+  var minP = lowest - Math.round((span - (highest - lowest)) / 2);
+  var maxP = minP + span;
+  var cssW = 300, cssH = 220;
+
   function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    var w = canvas.width, h = canvas.height;
-    var minP = 48, maxP = 84;
+    ctx.clearRect(0, 0, cssW, cssH);
+    var w = cssW, h = cssH;
     var rangeP = maxP - minP;
     var pxPerSec = w / duration;
     notes.forEach(function (n, i) {
@@ -609,9 +784,11 @@ const demoPlayerJs = `(function () {
   function resize() {
     var dpr = window.devicePixelRatio || 1;
     var rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
+    cssW = Math.max(1, Math.round(rect.width));
+    cssH = Math.max(1, Math.round(rect.height));
+    canvas.width = cssW * dpr;
+    canvas.height = cssH * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     draw();
   }
   window.addEventListener('resize', resize);
@@ -625,14 +802,15 @@ const demoPlayerJs = `(function () {
 await mkdir(OUT_DIR, { recursive: true });
 await writeFile(join(OUT_DIR, 'demo-player.js'), demoPlayerJs);
 
-// ---- write track pages ----
+// ---- write track pages + MIDI files ----
 for (let i = 0; i < tracks.length; i++) {
   const track = tracks[i];
   const prev = tracks[i - 1] || null;
   const next = tracks[i + 1] || null;
   const dir = join(OUT_DIR, track.slug);
   await mkdir(dir, { recursive: true });
-  await writeFile(join(dir, 'index.html'), renderPage(track, prev, next));
+  await writeFile(join(dir, 'index.html'), renderPage(track, prev, next, RELATED[i]));
+  await writeFile(join(dir, 'melody.mid'), encodeMidi(track));
 }
 
 // ---- write collection hubs ----
@@ -668,7 +846,7 @@ ${GTM_SNIPPET}
 // ---- update sitemap (static site: sitemap lives at repo root, not public/) ----
 const sitemapPath = join(ROOT, 'sitemap.xml');
 let sitemap = await readFile(sitemapPath, 'utf8');
-const LASTMOD = '2026-11-07';
+const LASTMOD = MODIFIED_DATE;
 const songUrls = tracks
   .map((t) => `  <url>\n    <loc>${SITE_URL}/songs/${t.slug}/</loc>\n    <lastmod>${LASTMOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`)
   .join('\n');

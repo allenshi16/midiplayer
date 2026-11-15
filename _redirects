@@ -1,0 +1,7 @@
+# about/privacy moved from <name>.html to <name>/index.html so every URL on the site
+# resolves to one trailing-slash form. Cloudflare Pages already 308s these variants;
+# the explicit 301s keep old inbound links and already-indexed URLs on a single target.
+/about.html    /about/     301
+/about         /about/     301
+/privacy.html  /privacy/   301
+/privacy       /privacy/   301

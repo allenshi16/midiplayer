@@ -25,18 +25,16 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"WebApplication","name":"MP3 to MIDI Converter","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Convert MP3, WAV, and OGG audio files to MIDI. Free online pitch detection and MIDI file generation. No upload, no install.","url":"https://midiplayeronline.com/mp3-to-midi/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
         "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
-        "datePublished": "2024-01-15",
-        "dateModified": "2026-11-07"}
+        "datePublished": "2026-08-06",
+        "dateModified":"2026-11-15"}
     </script>
-    <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-        {"@type":"Question","name":"What is MP3 to MIDI conversion?","acceptedAnswer":{"@type":"Answer","text":"MP3 to MIDI conversion is the process of analyzing an audio recording (such as an MP3, WAV, or OGG file) to detect the pitches being played, then encoding those pitches as note events in a MIDI file. The resulting .mid file contains discrete note-on and note-off messages with pitch, timing, and duration data that can be opened in any DAW or MIDI editor."}},
-        {"@type":"Question","name":"How does this MP3 to MIDI converter work?","acceptedAnswer":{"@type":"Answer","text":"This tool uses your browser's Web Audio API to decode the audio file, then analyzes it frame by frame using an autocorrelation pitch detection algorithm. For each frame, the fundamental frequency is identified and converted to the nearest MIDI note number. Consecutive frames with the same pitch are grouped into notes with start times and durations. The result is written as a Standard MIDI File (Type 0) that you can download and open in any music software."}},
-        {"@type":"Question","name":"Does MP3 to MIDI conversion work with polyphonic audio?","acceptedAnswer":{"@type":"Answer","text":"This tool uses monophonic pitch detection, which means it works best with single-note melodies — a voice humming a tune, a solo instrument, or a simple melody line. Polyphonic audio (chords, full band recordings, piano with bass and melody simultaneously) is much harder to transcribe because multiple frequencies overlap. For polyphonic transcription, dedicated AI-powered tools are needed, though they typically require server-side processing."}},
-        {"@type":"Question","name":"Is this MP3 to MIDI converter free and private?","acceptedAnswer":{"@type":"Answer","text":"Yes. The converter is completely free with no account required, no usage limits, and no watermarks. All processing happens locally in your browser using the Web Audio API. Your audio files are never uploaded to any server."}},
-        {"@type":"Question","name":"What audio formats does this tool support?","acceptedAnswer":{"@type":"Answer","text":"The converter accepts any audio format your browser can decode, which includes MP3, WAV, OGG, FLAC, AAC, and other common formats. The audio is decoded using the browser's built-in audio decoder, so compatibility depends on your specific browser. For best results, use a clean monophonic recording with minimal background noise."}}
-      ]}
-    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":"What is MP3 to MIDI conversion?","acceptedAnswer":{"@type":"Answer","text":"MP3 to MIDI conversion analyzes an audio recording to detect the pitches being played, then encodes those pitches as note events in a MIDI file. The resulting .mid file contains discrete note-on and note-off messages with pitch, timing, and duration data that can be opened in any DAW or MIDI editor."}},
+        {"@type":"Question","name":"How does this MP3 to MIDI converter work?","acceptedAnswer":{"@type":"Answer","text":"This tool uses the Web Audio API to decode the audio file, then analyzes it frame by frame using an autocorrelation pitch detection algorithm. The fundamental frequency is identified for each frame and converted to the nearest MIDI note number. Consecutive frames with the same pitch are grouped into notes, and the result is written as a Standard MIDI File."}},
+        {"@type":"Question","name":"Does MP3 to MIDI conversion work with polyphonic audio?","acceptedAnswer":{"@type":"Answer","text":"This tool uses monophonic pitch detection, so it works best with single-note melodies — a voice, a solo instrument, or a simple melody line. Polyphonic audio with chords or multiple simultaneous notes is much harder to transcribe and requires dedicated AI-powered tools with server-side processing."}},
+        {"@type":"Question","name":"Is this MP3 to MIDI converter free and private?","acceptedAnswer":{"@type":"Answer","text":"Yes. The converter is completely free with no account required, no usage limits, and no watermarks. All processing happens locally in your browser. Your audio files are never uploaded to any server."}},
+        {"@type":"Question","name":"What audio formats does this tool support?","acceptedAnswer":{"@type":"Answer","text":"The converter accepts any audio format your browser can decode, including MP3, WAV, OGG, FLAC, and AAC. For best results, use a clean monophonic recording with minimal background noise."}}
+      ]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <style>
       .tool-page{max-width:960px;margin:0 auto;padding:64px 24px 90px}
@@ -47,7 +45,7 @@
       .upload-inline button{background:var(--ink);color:#fff;border:0;border-radius:2px;padding:12px 20px;font:700 12px var(--sans);cursor:pointer}
       .upload-inline button:hover{background:var(--coral)}
       .upload-inline p{color:#8f938a;font-size:11px;font-family:var(--mono);margin-top:8px}
-      #rollCanvas{width:100%;height:300px;border-radius:8px;display:block;background:#111}
+      #rollCanvas{position:static;left:auto;right:auto;top:auto;width:100%;max-width:100%;height:300px;border-radius:8px;display:block;background:#111}
       .conv-controls{display:flex;align-items:center;gap:18px;margin-top:16px;flex-wrap:wrap}
       .conv-play{width:46px;height:46px;border-radius:50%;background:var(--coral);border:0;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 0 0 5px rgba(231,109,82,.14)}
       .conv-play:disabled{opacity:.4;cursor:default;box-shadow:none}
@@ -169,7 +167,7 @@
           </nav>
         </article>
       </main>
-      <footer><span>&copy; 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>&middot;</span><a href="/privacy.html">Privacy</a></footer>
+      <footer><span>&copy; 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>&middot;</span><a href="/privacy/">Privacy</a></footer>
     </div>
     <script>
     (function(){
@@ -521,7 +519,7 @@
       progress.addEventListener('input', function(){
         elapsed = (Number(progress.value) / 100) * duration;
         timeLabel.textContent = fmt(elapsed) + ' / ' + fmt(duration);
-        if(playing) scheduleSynth(elapsed);
+        if(playing){playStart=performance.now()-elapsed*1000;scheduleSynth(elapsed)}
         drawRoll();
       });
 

@@ -26,7 +26,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com/","logo":"https://midiplayeronline.com/favicon-192.png","sameAs":["https://github.com/allenshi16/midiplayer"]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MIDI Player Online","url":"https://midiplayeronline.com/","potentialAction":{"@type":"SearchAction","target":"https://midiplayeronline.com/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -37,68 +36,28 @@
         "description": "Play MIDI files online in your browser with piano roll visualization, tempo control, and A/B loop practice. 100% local processing — no upload required.",
         "url": "https://midiplayeronline.com/",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "featureList": [],
+        "featureList": [
+          "Piano roll view of every note in the file",
+          "Tempo control from 50% to 150%",
+          "A/B loop points for practising a passage"
+        ],
         "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
-        "datePublished": "2024-01-15",
-        "dateModified": "2026-11-07"
+        "datePublished": "2026-08-06",
+        "dateModified":"2026-11-15"
       }
     </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is an online MIDI player?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "An online MIDI player is a web-based tool that lets you open and play MIDI files directly in your browser without installing any software. MIDI Player Online parses .mid and .midi files locally, displays the notes on a piano roll, and plays the audio using the Web Audio API. Your files never leave your device."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What MIDI file formats does this player support?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "MIDI Player Online supports standard .mid and .midi files in Type 0 (single-track), Type 1 (multi-track), and Type 2 (multi-sequence) formats. Files up to 50 MB are accepted. The player reads standard MIDI events including note-on, note-off, tempo changes, program changes, and control changes."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are my MIDI files uploaded to a server?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. MIDI Player Online processes everything locally in your browser using JavaScript and the Web Audio API. Your MIDI files are never uploaded, stored, or transmitted to any server. The tool works even without an internet connection after the initial page load."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does the A/B loop practice feature work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The A/B loop lets you mark a start point (A) and an end point (B) on the timeline. When playback reaches B, it jumps back to A and repeats. This is ideal for practicing a difficult phrase, isolating a chord progression, or looping a section to study the arrangement. You can set A and B at the current playhead position by clicking the buttons while the song is playing."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I slow down the tempo for practice?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The tempo slider lets you adjust playback speed from 50% to 150% of the original tempo. Slowing down a passage makes it easier to follow individual notes on the piano roll and hear how the tracks interact, which is essential for learning by ear."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is this MIDI player free to use?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, MIDI Player Online is completely free. There is no account required, no sign-up, and no usage limit. The tool runs entirely in your browser and is supported by minimal, non-intrusive advertising."
-            }
-          }
-        ]
-      }
-    </script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What is an online MIDI player?","acceptedAnswer":{"@type":"Answer","text":"An online MIDI player is a web-based tool that lets you open and play MIDI files directly in your browser without installing any software. MIDI Player Online parses .mid and .midi files locally, displays the notes on a piano roll, and plays the audio using the Web Audio API. Your files never leave your device."}},
+    {"@type":"Question","name":"What MIDI file formats does this player support?","acceptedAnswer":{"@type":"Answer","text":"MIDI Player Online supports standard .mid and .midi files in Type 0 (single-track), Type 1 (multi-track), and Type 2 (multi-sequence) formats. Files up to 50 MB are accepted. The player reads standard MIDI events including note-on, note-off, tempo changes, program changes, and control changes."}},
+    {"@type":"Question","name":"Are my MIDI files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. MIDI Player Online processes everything locally in your browser using JavaScript and the Web Audio API. Your MIDI files are never uploaded, stored, or transmitted to any server. The tool works even without an internet connection after the initial page load."}},
+    {"@type":"Question","name":"How does the A/B loop practice feature work?","acceptedAnswer":{"@type":"Answer","text":"The A/B loop lets you mark a start point (A) and an end point (B) on the timeline. When playback reaches B, it jumps back to A and repeats. This is ideal for practicing a difficult phrase, isolating a chord progression, or looping a section to study the arrangement. You can set A and B at the current playhead position by clicking the buttons while the song is playing."}},
+    {"@type":"Question","name":"Can I slow down the tempo for practice?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tempo slider lets you adjust playback speed from 50% to 150% of the original tempo. Slowing down a passage makes it easier to follow individual notes on the piano roll and hear how the tracks interact, which is essential for learning by ear."}},
+    {"@type":"Question","name":"Is this MIDI player free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes, MIDI Player Online is completely free. There is no account required, no sign-up, and no usage limit. The tool runs entirely in your browser and is supported by minimal, non-intrusive advertising."}}
+  ]
+}</script>
     <link rel="stylesheet" href="styles.css" />
     <style>
       .seo-long{padding:70px 5% 80px;border-bottom:1px solid var(--line)}
@@ -284,7 +243,7 @@
         <section class="privacy-note" id="privacy"><div class="privacy-mark">✦</div><div><h3>Your music stays yours.</h3><p>MIDI Player Online processes files locally in your browser. Nothing is uploaded, stored, or shared.</p></div><span class="privacy-code">LOCAL / PRIVATE / FAST</span></section>
       </main>
         <div class="ad-slot" aria-hidden="true"></div>
-      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="https://iammusicfont.app/" rel="noopener">I AM MUSIC Font ↗</a><span>·</span><a href="/privacy.html">Privacy</a><span>v0.1 beta</span></footer>
+      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="https://iammusicfont.app/" rel="noopener">I AM MUSIC Font ↗</a><span>·</span><a href="/privacy/">Privacy</a><span>v0.1 beta</span></footer>
     </div>
     <script src="app.js"></script>
     <script src="/ads.js" defer></script>

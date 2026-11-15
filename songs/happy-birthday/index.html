@@ -23,8 +23,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com","logo":"https://midiplayeronline.com/favicon-192.png","sameAs":["https://github.com/allenshi16/midiplayer"]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicComposition","name":"Happy Birthday to You","composer":{"@type":"Person","name":"Mildred J. Hill & Patty S. Hill (1893, public domain)"},"inLanguage":"en","description":"The Guinness-recognized most sung song in the English language began as 'Good Morning to All', a classroom greeting song by the Hill sisters in 1893. Following the 2016 court ruling it is firmly in the public domain.","url":"https://midiplayeronline.com/songs/happy-birthday/","author":{"@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com"},"datePublished":"2024-01-15","dateModified":"2026-11-07"}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play Happy Birthday to You online in my browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the demo player above to hear this public-domain Traditional song melody instantly, or drop your own MIDI file into the MIDI Player Online tool for full piano-roll playback, tempo control and A/B practice looping. Everything runs locally in your browser — no upload, account or install."}},{"@type":"Question","name":"Who composed Happy Birthday to You?","acceptedAnswer":{"@type":"Answer","text":"Happy Birthday to You is Mildred J. Hill & Patty S. Hill (1893, public domain) (Traditional song). It is in the public domain, so it can be freely arranged, performed and used."}},{"@type":"Question","name":"What key is Happy Birthday to You usually played in?","acceptedAnswer":{"@type":"Answer","text":"This arrangement is written in C major. The demo above uses that key so you can hear the melody as traditionally performed."}},{"@type":"Question","name":"Is a MIDI file version of Happy Birthday to You available?","acceptedAnswer":{"@type":"Answer","text":"Instead of downloading a file, you can hear the melody right here with the built-in player. To practice it, set a slow tempo and use the A/B loop to repeat a section. You can also export or record any MIDI you play from the main MIDI Player Online player."}},{"@type":"Question","name":"Can I use the Happy Birthday melody for free in videos or events?","acceptedAnswer":{"@type":"Answer","text":"Yes. 'Happy Birthday to You' was confirmed to be in the public domain in 2016, so the melody is free to perform and use. Our demo is a simplified single-line version you can play along with at any celebration."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicComposition","name":"Happy Birthday to You","composer":{"@type":"Person","name":"Mildred J. Hill & Patty S. Hill (1893, public domain)"},"inLanguage":"en","description":"The Guinness-recognized most sung song in the English language began as 'Good Morning to All', a classroom greeting song by the Hill sisters in 1893. Following the 2016 court ruling it is firmly in the public domain.","url":"https://midiplayeronline.com/songs/happy-birthday/","author":{"@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com"},"datePublished":"2026-08-06","dateModified":"2026-11-15"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play Happy Birthday to You online in my browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the demo player above to hear this public-domain Traditional song melody instantly, or drop your own MIDI file into the MIDI Player Online tool for full piano-roll playback, tempo control and A/B practice looping. Everything runs locally in your browser — no upload, account or install."}},{"@type":"Question","name":"Who composed Happy Birthday to You?","acceptedAnswer":{"@type":"Answer","text":"Happy Birthday to You is Mildred J. Hill & Patty S. Hill (1893, public domain) (Traditional song). It is in the public domain, so it can be freely arranged, performed and used."}},{"@type":"Question","name":"What key is Happy Birthday to You usually played in?","acceptedAnswer":{"@type":"Answer","text":"This arrangement is written in C major. The demo above uses that key so you can hear the melody as traditionally performed."}},{"@type":"Question","name":"Is a MIDI file version of Happy Birthday to You available?","acceptedAnswer":{"@type":"Answer","text":"Yes — a free single-track .mid of the melody above is generated from the same note data the demo plays: 12 notes, C major, 110 BPM. \"Open in piano roll\" loads it into the main player, or download it and drop it into any DAW or sequencer."}},{"@type":"Question","name":"Can I use the Happy Birthday melody for free in videos or events?","acceptedAnswer":{"@type":"Answer","text":"Yes. 'Happy Birthday to You' was confirmed to be in the public domain in 2016, so the melody is free to perform and use. Our demo is a simplified single-line version you can play along with at any celebration."}}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <style>
       .song-page{max-width:960px;margin:0 auto;padding:64px 24px 90px}
@@ -33,7 +33,7 @@
       .song-stats{display:flex;gap:26px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:34px;flex-wrap:wrap}
       .song-stats b{color:var(--ink);font-weight:600}
       .demo-shell{background:#242525;border-radius:14px;padding:26px;margin-bottom:40px}
-      #demoCanvas{width:100%;height:220px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#363a35 27px);border-radius:8px;display:block}
+      #demoCanvas{position:static;left:auto;right:auto;top:auto;width:100%;max-width:100%;height:220px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#363a35 27px);border-radius:8px;display:block}
       .demo-controls{display:flex;align-items:center;gap:18px;margin-top:16px;flex-wrap:wrap}
       .demo-play{width:46px;height:46px;border-radius:50%;background:var(--coral);border:0;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 0 0 5px rgba(231,109,82,.14)}
       .demo-progress{flex:1;accent-color:var(--coral);min-width:180px}
@@ -50,7 +50,18 @@
       .song-nav a:hover{text-decoration:underline}
       .back-home{display:inline-block;margin-bottom:26px;font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none}
       .back-home:hover{color:var(--coral)}
-      @media(max-width:700px){.faq-grid{grid-template-columns:1fr;gap:20px}.song-nav{flex-direction:column;gap:10px}}
+      .demo-actions{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+      .demo-btn{font:11px var(--mono);letter-spacing:.04em;color:#fff;background:var(--coral);padding:10px 15px;border-radius:8px;text-decoration:none;margin-top:0;display:inline-block}
+      .demo-btn-ghost{background:transparent;border:1px solid var(--coral);color:var(--coral)}
+      .related-songs{margin-top:46px}
+      .related-songs h2{font-size:24px;letter-spacing:-.04em;margin:0 0 8px}
+      .related-sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 18px;max-width:640px}
+      .related-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      .related-card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;background:#fff;transition:.15s}
+      .related-card:hover{border-color:var(--coral);transform:translateY(-2px)}
+      .related-card-title{display:block;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:4px}
+      .related-card-meta{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.05em}
+      @media(max-width:700px){.faq-grid{grid-template-columns:1fr;gap:20px}.song-nav{flex-direction:column;gap:10px}.related-cards{grid-template-columns:1fr}.demo-btn{padding:15px 18px;flex:1 1 100%;text-align:center}}
     </style>
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K34XB9WJ"></script>
@@ -85,7 +96,11 @@
             <input class="demo-progress" id="demoProgress" type="range" min="0" max="100" value="0" aria-label="Seek" />
             <span class="demo-time" id="demoTime">0:00</span>
           </div>
-          <div class="demo-hint">◇ Plays in your browser — no upload, no account, 100% local</div>
+          <div class="demo-hint">◇ 12 notes · 6.5s · plays in your browser — no upload, no account, 100% local</div>
+          <div class="demo-actions">
+            <a class="demo-btn" href="/songs/happy-birthday/melody.mid" download="happy-birthday.mid">↓ Download MIDI (.mid)</a>
+            <a class="demo-btn demo-btn-ghost" href="/?mid=/songs/happy-birthday/melody.mid&amp;name=Happy%20Birthday%20to%20You#player">Open in piano roll →</a>
+          </div>
         </section>
 
         <article class="song-body">
@@ -100,7 +115,7 @@
           <h2>Did you know?</h2>
           <p>Before the 2015 court ruling, restaurants and businesses had to pay licensing fees to use Happy Birthday publicly. Warner/Chappell collected an estimated $2 million per year from the song. The ruling saved filmmakers, greeting card companies, and event organizers from royalty payments.</p>
           <h2>Play Happy Birthday to You in MIDI Player Online</h2>
-          <p>The demo above plays a simplified single-line melody so you can hear the tune instantly. To explore the full piece with a piano roll visualization, multi-track view, adjustable tempo control and A/B practice looping, load your own MIDI file into the main <a href="/" style="color:var(--coral)">Online MIDI Player</a>. Everything runs locally in your browser — no upload, no account, no install required. You can also browse our <a href="/songs/" style="color:var(--coral)">collection of 50 public-domain songs</a> with built-in demo players.</p>
+          <p>The demo above plays the single-line MIDI arrangement of Happy Birthday to You — 12 notes in C major at 110 BPM, generated from the same <a href="/songs/happy-birthday/melody.mid" style="color:var(--coral)">melody.mid</a> you can download. Use "Open in piano roll" to load it into the main <a href="/" style="color:var(--coral)">Online MIDI Player</a> for note-by-note visualization, adjustable tempo and A/B practice looping. Everything runs locally in your browser — no upload, no account, no install required. You can also browse our <a href="/songs/" style="color:var(--coral)">collection of 50 public-domain songs</a> and the <a href="/songs/public-domain/" style="color:var(--coral)">Public Domain MIDI</a>. For the file itself: <a href="/midi-viewer/" style="color:var(--coral)">MIDI viewer</a>, <a href="/midi-keyboard-online/" style="color:var(--coral)">online MIDI keyboard</a>, <a href="/midi-to-mp3/" style="color:var(--coral)">MIDI to MP3</a> — all in the browser, nothing uploaded.</p>
           <h2>Frequently asked questions</h2>
           <div class="faq-grid">
 
@@ -114,12 +129,44 @@
       <p>This arrangement is written in C major. The demo above uses that key so you can hear the melody as traditionally performed.</p>
 
       <h3>Is a MIDI file version of Happy Birthday to You available?</h3>
-      <p>Instead of downloading a file, you can hear the melody right here with the built-in player. To practice it, set a slow tempo and use the A/B loop to repeat a section. You can also export or record any MIDI you play from the main MIDI Player Online player.</p>
+      <p>Yes — a free single-track .mid of the melody above is generated from the same note data the demo plays: 12 notes, C major, 110 BPM. &quot;Open in piano roll&quot; loads it into the main player, or download it and drop it into any DAW or sequencer.</p>
 
       <h3>Can I use the Happy Birthday melody for free in videos or events?</h3>
       <p>Yes. 'Happy Birthday to You' was confirmed to be in the public domain in 2016, so the melody is free to perform and use. Our demo is a simplified single-line version you can play along with at any celebration.</p>
           </div>
         </article>
+
+        <section class="related-songs" aria-label="Related songs">
+          <h2>Related songs</h2>
+          <p class="related-sub">Chosen because they share Mildred J. Hill &amp; Patty S. Hill (1893, public domain), the key of C major, the beginner level, or a collection with Happy Birthday to You.</p>
+          <div class="related-cards">
+
+          <a class="related-card" href="/songs/au-clair-de-la-lune/">
+            <span class="related-card-title">Au Clair de la Lune</span>
+            <span class="related-card-meta">Traditional French melody (1761) · C major · beginner</span>
+          </a>
+          <a class="related-card" href="/songs/lavenders-blue/">
+            <span class="related-card-title">Lavender's Blue</span>
+            <span class="related-card-meta">Traditional English folk song (17th century) · C major · beginner</span>
+          </a>
+          <a class="related-card" href="/songs/london-bridge/">
+            <span class="related-card-title">London Bridge Is Falling Down</span>
+            <span class="related-card-meta">Traditional English nursery rhyme · C major · beginner</span>
+          </a>
+          <a class="related-card" href="/songs/my-bonnie/">
+            <span class="related-card-title">My Bonnie Lies over the Ocean</span>
+            <span class="related-card-meta">Traditional Scottish folk song · C major · beginner</span>
+          </a>
+          <a class="related-card" href="/songs/old-macdonald/">
+            <span class="related-card-title">Old MacDonald Had a Farm</span>
+            <span class="related-card-meta">Traditional · C major · beginner</span>
+          </a>
+          <a class="related-card" href="/songs/pop-goes-the-weasel/">
+            <span class="related-card-title">Pop Goes the Weasel</span>
+            <span class="related-card-meta">Traditional English (1850s) · C major · beginner</span>
+          </a>
+          </div>
+        </section>
 
         <nav class="song-nav">
           <span><a href="/songs/brahms-lullaby/">← Brahms' Lullaby</a></span>
@@ -127,7 +174,7 @@
         </nav>
         <div class="ad-slot" aria-hidden="true"></div>
       </main>
-      <footer><span>MIDI Player Online · play MIDI files online</span><span>100% local · free · no account · <a href="/privacy.html">Privacy</a></span></footer>
+      <footer><span>MIDI Player Online · play MIDI files online</span><span>100% local · free · no account · <a href="/privacy/">Privacy</a></span></footer>
     </div>
     <script>
       window.TRACK_DATA = {"title":"Happy Birthday to You","bpm":110,"notes":[[0,67,0.5],[0.5,67,0.5],[1,69,1],[2,67,1],[3,72,1],[4,71,2],[6,67,0.5],[6.5,67,0.5],[7,69,1],[8,67,1],[9,74,1],[10,72,2]]};

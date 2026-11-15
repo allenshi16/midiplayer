@@ -23,8 +23,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com","logo":"https://midiplayeronline.com/favicon-192.png","sameAs":["https://github.com/allenshi16/midiplayer"]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicComposition","name":"Moonlight Sonata (First Movement)","composer":{"@type":"Person","name":"Ludwig van Beethoven"},"inLanguage":"en","description":"The haunting first movement of Beethoven's Piano Sonata No. 14, 'Quasi una fantasia', composed in 1801. Its rolling broken-chord texture and slow hypnotic melody are unmistakable.","url":"https://midiplayeronline.com/songs/moonlight-sonata/","author":{"@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com"},"datePublished":"2024-01-15","dateModified":"2026-11-07"}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play Moonlight Sonata (First Movement) online in my browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the demo player above to hear this public-domain Classical / early Romantic melody instantly, or drop your own MIDI file into the MIDI Player Online tool for full piano-roll playback, tempo control and A/B practice looping. Everything runs locally in your browser — no upload, account or install."}},{"@type":"Question","name":"Who composed Moonlight Sonata (First Movement)?","acceptedAnswer":{"@type":"Answer","text":"Moonlight Sonata (First Movement) is Ludwig van Beethoven (Classical / early Romantic). It is in the public domain, so it can be freely arranged, performed and used."}},{"@type":"Question","name":"What key is Moonlight Sonata (First Movement) usually played in?","acceptedAnswer":{"@type":"Answer","text":"This arrangement is written in C♯ minor. The demo above uses that key so you can hear the melody as traditionally performed."}},{"@type":"Question","name":"Is a MIDI file version of Moonlight Sonata (First Movement) available?","acceptedAnswer":{"@type":"Answer","text":"Instead of downloading a file, you can hear the melody right here with the built-in player. To practice it, set a slow tempo and use the A/B loop to repeat a section. You can also export or record any MIDI you play from the main MIDI Player Online player."}},{"@type":"Question","name":"Is the 3rd movement (Presto agitato) included here?","acceptedAnswer":{"@type":"Answer","text":"This demo covers the famous opening of the First Movement (Adagio sostenuto) — the slow, dreamy theme the sonata is named after. The Third Movement is also public domain, but our simplified arrangement focuses on the First Movement's opening phrase."}},{"@type":"Question","name":"Is this an easy version for beginners?","acceptedAnswer":{"@type":"Answer","text":"Yes. The demo is a simplified single-line melody, so it is easy to follow on piano or any instrument. Slow the tempo down further in the main MIDI Player Online player if you want to practice note by note with the A/B loop."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicComposition","name":"Moonlight Sonata (First Movement)","composer":{"@type":"Person","name":"Ludwig van Beethoven"},"inLanguage":"en","description":"The haunting first movement of Beethoven's Piano Sonata No. 14, 'Quasi una fantasia', composed in 1801. Its rolling broken-chord texture and slow hypnotic melody are unmistakable.","url":"https://midiplayeronline.com/songs/moonlight-sonata/","author":{"@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com"},"datePublished":"2026-08-06","dateModified":"2026-11-15"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play Moonlight Sonata (First Movement) online in my browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the demo player above to hear this public-domain Classical / early Romantic melody instantly, or drop your own MIDI file into the MIDI Player Online tool for full piano-roll playback, tempo control and A/B practice looping. Everything runs locally in your browser — no upload, account or install."}},{"@type":"Question","name":"Who composed Moonlight Sonata (First Movement)?","acceptedAnswer":{"@type":"Answer","text":"Moonlight Sonata (First Movement) is Ludwig van Beethoven (Classical / early Romantic). It is in the public domain, so it can be freely arranged, performed and used."}},{"@type":"Question","name":"What key is Moonlight Sonata (First Movement) usually played in?","acceptedAnswer":{"@type":"Answer","text":"This arrangement is written in C♯ minor. The demo above uses that key so you can hear the melody as traditionally performed."}},{"@type":"Question","name":"Is a MIDI file version of Moonlight Sonata (First Movement) available?","acceptedAnswer":{"@type":"Answer","text":"Yes — a free single-track .mid of the melody above is generated from the same note data the demo plays: 12 notes, C♯ minor, 60 BPM. \"Open in piano roll\" loads it into the main player, or download it and drop it into any DAW or sequencer."}},{"@type":"Question","name":"Is the 3rd movement (Presto agitato) included here?","acceptedAnswer":{"@type":"Answer","text":"This demo covers the famous opening of the First Movement (Adagio sostenuto) — the slow, dreamy theme the sonata is named after. The Third Movement is also public domain, but our simplified arrangement focuses on the First Movement's opening phrase."}},{"@type":"Question","name":"Is this an easy version for beginners?","acceptedAnswer":{"@type":"Answer","text":"Yes. The demo is a simplified single-line melody, so it is easy to follow on piano or any instrument. Slow the tempo down further in the main MIDI Player Online player if you want to practice note by note with the A/B loop."}}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <style>
       .song-page{max-width:960px;margin:0 auto;padding:64px 24px 90px}
@@ -33,7 +33,7 @@
       .song-stats{display:flex;gap:26px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:34px;flex-wrap:wrap}
       .song-stats b{color:var(--ink);font-weight:600}
       .demo-shell{background:#242525;border-radius:14px;padding:26px;margin-bottom:40px}
-      #demoCanvas{width:100%;height:220px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#363a35 27px);border-radius:8px;display:block}
+      #demoCanvas{position:static;left:auto;right:auto;top:auto;width:100%;max-width:100%;height:220px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#363a35 27px);border-radius:8px;display:block}
       .demo-controls{display:flex;align-items:center;gap:18px;margin-top:16px;flex-wrap:wrap}
       .demo-play{width:46px;height:46px;border-radius:50%;background:var(--coral);border:0;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 0 0 5px rgba(231,109,82,.14)}
       .demo-progress{flex:1;accent-color:var(--coral);min-width:180px}
@@ -50,7 +50,18 @@
       .song-nav a:hover{text-decoration:underline}
       .back-home{display:inline-block;margin-bottom:26px;font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none}
       .back-home:hover{color:var(--coral)}
-      @media(max-width:700px){.faq-grid{grid-template-columns:1fr;gap:20px}.song-nav{flex-direction:column;gap:10px}}
+      .demo-actions{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+      .demo-btn{font:11px var(--mono);letter-spacing:.04em;color:#fff;background:var(--coral);padding:10px 15px;border-radius:8px;text-decoration:none;margin-top:0;display:inline-block}
+      .demo-btn-ghost{background:transparent;border:1px solid var(--coral);color:var(--coral)}
+      .related-songs{margin-top:46px}
+      .related-songs h2{font-size:24px;letter-spacing:-.04em;margin:0 0 8px}
+      .related-sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 18px;max-width:640px}
+      .related-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      .related-card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;background:#fff;transition:.15s}
+      .related-card:hover{border-color:var(--coral);transform:translateY(-2px)}
+      .related-card-title{display:block;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:4px}
+      .related-card-meta{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.05em}
+      @media(max-width:700px){.faq-grid{grid-template-columns:1fr;gap:20px}.song-nav{flex-direction:column;gap:10px}.related-cards{grid-template-columns:1fr}.demo-btn{padding:15px 18px;flex:1 1 100%;text-align:center}}
     </style>
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K34XB9WJ"></script>
@@ -85,7 +96,11 @@
             <input class="demo-progress" id="demoProgress" type="range" min="0" max="100" value="0" aria-label="Seek" />
             <span class="demo-time" id="demoTime">0:00</span>
           </div>
-          <div class="demo-hint">◇ Plays in your browser — no upload, no account, 100% local</div>
+          <div class="demo-hint">◇ 12 notes · 12.0s · plays in your browser — no upload, no account, 100% local</div>
+          <div class="demo-actions">
+            <a class="demo-btn" href="/songs/moonlight-sonata/melody.mid" download="moonlight-sonata.mid">↓ Download MIDI (.mid)</a>
+            <a class="demo-btn demo-btn-ghost" href="/?mid=/songs/moonlight-sonata/melody.mid&amp;name=Moonlight%20Sonata%20(First%20Movement)#player">Open in piano roll →</a>
+          </div>
         </section>
 
         <article class="song-body">
@@ -100,7 +115,7 @@
           <h2>Did you know?</h2>
           <p>Beethoven marked the score &quot;Si deve suonare tutto questo pezzo delicatissimamente e senza sordino&quot; (This entire piece should be played very delicately and without dampers) — meaning the sustain pedal should be held down for the entire first movement, creating a hazy, blurred harmonic effect that was revolutionary for its time.</p>
           <h2>Play Moonlight Sonata (First Movement) in MIDI Player Online</h2>
-          <p>The demo above plays a simplified single-line melody so you can hear the tune instantly. To explore the full piece with a piano roll visualization, multi-track view, adjustable tempo control and A/B practice looping, load your own MIDI file into the main <a href="/" style="color:var(--coral)">Online MIDI Player</a>. Everything runs locally in your browser — no upload, no account, no install required. You can also browse our <a href="/songs/" style="color:var(--coral)">collection of 50 public-domain songs</a> with built-in demo players.</p>
+          <p>The demo above plays the single-line MIDI arrangement of Moonlight Sonata (First Movement) — 12 notes in C♯ minor at 60 BPM, generated from the same <a href="/songs/moonlight-sonata/melody.mid" style="color:var(--coral)">melody.mid</a> you can download. Use "Open in piano roll" to load it into the main <a href="/" style="color:var(--coral)">Online MIDI Player</a> for note-by-note visualization, adjustable tempo and A/B practice looping. Everything runs locally in your browser — no upload, no account, no install required. You can also browse our <a href="/songs/" style="color:var(--coral)">collection of 50 public-domain songs</a> and the <a href="/songs/public-domain/" style="color:var(--coral)">Public Domain MIDI</a>. For the file itself: <a href="/midi-viewer/" style="color:var(--coral)">MIDI viewer</a>, <a href="/midi-to-piano-sheet/" style="color:var(--coral)">MIDI to piano sheet</a> — all in the browser, nothing uploaded.</p>
           <h2>Frequently asked questions</h2>
           <div class="faq-grid">
 
@@ -114,7 +129,7 @@
       <p>This arrangement is written in C♯ minor. The demo above uses that key so you can hear the melody as traditionally performed.</p>
 
       <h3>Is a MIDI file version of Moonlight Sonata (First Movement) available?</h3>
-      <p>Instead of downloading a file, you can hear the melody right here with the built-in player. To practice it, set a slow tempo and use the A/B loop to repeat a section. You can also export or record any MIDI you play from the main MIDI Player Online player.</p>
+      <p>Yes — a free single-track .mid of the melody above is generated from the same note data the demo plays: 12 notes, C♯ minor, 60 BPM. &quot;Open in piano roll&quot; loads it into the main player, or download it and drop it into any DAW or sequencer.</p>
 
       <h3>Is the 3rd movement (Presto agitato) included here?</h3>
       <p>This demo covers the famous opening of the First Movement (Adagio sostenuto) — the slow, dreamy theme the sonata is named after. The Third Movement is also public domain, but our simplified arrangement focuses on the First Movement's opening phrase.</p>
@@ -124,13 +139,45 @@
           </div>
         </article>
 
+        <section class="related-songs" aria-label="Related songs">
+          <h2>Related songs</h2>
+          <p class="related-sub">Chosen because they share Ludwig van Beethoven, the key of C♯ minor, the intermediate level, or a collection with Moonlight Sonata (First Movement).</p>
+          <div class="related-cards">
+
+          <a class="related-card" href="/songs/fur-elise/">
+            <span class="related-card-title">Für Elise</span>
+            <span class="related-card-meta">Ludwig van Beethoven · A minor · beginner to intermediate</span>
+          </a>
+          <a class="related-card" href="/songs/ode-to-joy/">
+            <span class="related-card-title">Ode to Joy</span>
+            <span class="related-card-meta">Ludwig van Beethoven · D major · beginner</span>
+          </a>
+          <a class="related-card" href="/songs/dance-of-the-sugar-plum-fairy/">
+            <span class="related-card-title">Dance of the Sugar Plum Fairy</span>
+            <span class="related-card-meta">Pyotr Ilyich Tchaikovsky (1892) · E minor · intermediate</span>
+          </a>
+          <a class="related-card" href="/songs/habanera-carmen/">
+            <span class="related-card-title">Habanera (from Carmen)</span>
+            <span class="related-card-meta">Georges Bizet (1875) · D minor · intermediate</span>
+          </a>
+          <a class="related-card" href="/songs/carol-of-the-bells/">
+            <span class="related-card-title">Carol of the Bells</span>
+            <span class="related-card-meta">Mykola Leontovych (1914) · G minor · intermediate</span>
+          </a>
+          <a class="related-card" href="/songs/beethoven-fifth-opening/">
+            <span class="related-card-title">Beethoven's Fifth — Opening Motif</span>
+            <span class="related-card-meta">Ludwig van Beethoven (1808) · C minor · beginner</span>
+          </a>
+          </div>
+        </section>
+
         <nav class="song-nav">
           <span><a href="/songs/auld-lang-syne/">← Auld Lang Syne</a></span>
           <span><a href="/songs/jingle-bells/">Jingle Bells →</a></span>
         </nav>
         <div class="ad-slot" aria-hidden="true"></div>
       </main>
-      <footer><span>MIDI Player Online · play MIDI files online</span><span>100% local · free · no account · <a href="/privacy.html">Privacy</a></span></footer>
+      <footer><span>MIDI Player Online · play MIDI files online</span><span>100% local · free · no account · <a href="/privacy/">Privacy</a></span></footer>
     </div>
     <script>
       window.TRACK_DATA = {"title":"Moonlight Sonata (First Movement)","bpm":60,"notes":[[0,61,3],[0,65,3],[0,68,3],[3,61,3],[3,65,3],[3,69,3],[6,61,3],[6,66,3],[6,70,3],[9,61,3],[9,65,3],[9,68,3]]};

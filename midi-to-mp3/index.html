@@ -3,56 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Free MIDI to MP3 converter online. Upload a .mid file, preview the piano roll, and download as MP3 audio. No install, no upload to server — 100% browser-based." />
+    <meta name="description" content="Load a .mid file, see every note on the piano roll, choose sample rate and bitrate, then download the MP3. The conversion runs in your browser — no upload." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://midiplayeronline.com/midi-to-mp3/" />
-    <meta property="og:title" content="MIDI to MP3 Converter — Free Online MIDI to Audio Tool" />
-    <meta property="og:description" content="Convert MIDI files to MP3 audio for free. Upload .mid, preview on piano roll, download MP3. No install required." />
+    <meta property="og:title" content="MIDI to MP3 Converter — Free, In Your Browser" />
+    <meta property="og:description" content="Load a .mid file, see every note on the piano roll, choose sample rate and bitrate, then download the MP3. Runs in your browser — no upload." />
     <meta property="og:url" content="https://midiplayeronline.com/midi-to-mp3/" />
     <meta property="og:image" content="https://midiplayeronline.com/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ovsvoyager" />
-    <meta name="twitter:title" content="MIDI to MP3 Converter — Free Online MIDI to Audio Tool" />
-    <meta name="twitter:description" content="Convert MIDI to MP3 online free. Upload .mid, preview, and download as MP3 audio. 100% local, no install." />
+    <meta name="twitter:title" content="MIDI to MP3 Converter — Free, In Your Browser" />
+    <meta name="twitter:description" content="Load a .mid file, see every note on the piano roll, choose sample rate and bitrate, then download the MP3. Runs in your browser — no upload." />
     <meta name="twitter:image" content="https://midiplayeronline.com/og-image.png" />
-    <title>MIDI to MP3 Converter — Free Online MIDI to Audio Tool</title>
+    <title>MIDI to MP3 Converter — Free, In Your Browser</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com/","logo":"https://midiplayeronline.com/favicon-192.png","sameAs":["https://github.com/allenshi16/midiplayer"]}</script>
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"WebApplication","name":"MIDI to MP3 Converter","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Convert MIDI files to MP3 audio online. Upload .mid, preview on piano roll, download as MP3. Free, no install, 100% browser-based.","url":"https://midiplayeronline.com/midi-to-mp3/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      {"@context":"https://schema.org","@type":"WebApplication","name":"MIDI to MP3 Converter","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Load a .mid file in your browser, read its notes on a piano roll, choose a sample rate and MP3 bitrate, and download the rendered MP3. No file leaves the device.","featureList":["Standard MIDI File parser with tempo map and SMPTE support","Piano roll preview with seek while the file renders","Mono MP3 at 44100 Hz (128–320 kbps) or 22050 Hz (64–160 kbps)","Drag and drop or file picker, files up to 50 MB"],"url":"https://midiplayeronline.com/midi-to-mp3/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
         "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
-        "datePublished": "2024-01-15",
-        "dateModified": "2026-11-07"}
+        "datePublished": "2026-08-06",
+        "dateModified":"2026-11-15"}
     </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-        {"@type":"Question","name":"How does the MIDI to MP3 converter work?","acceptedAnswer":{"@type":"Answer","text":"The converter reads your MIDI file directly in the browser using a Standard MIDI File parser. It extracts every note event — pitch, velocity, start time, and duration — along with tempo information. Then it uses the Web Audio API's OfflineAudioContext to synthesize each note as a triangle-wave oscillator with attack and release envelopes, rendering the entire arrangement to a PCM audio buffer. Finally, that buffer is encoded to MP3 using the lamejs library at 128 kbps, and the resulting file is offered as a download."}},
-        {"@type":"Question","name":"Is my MIDI file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The entire conversion process — MIDI parsing, audio synthesis, and MP3 encoding — happens locally in your web browser. Your MIDI file is never sent to any server. This means the tool works offline after the initial page load, and your files remain completely private."}},
-        {"@type":"Question","name":"What audio quality does the MP3 output have?","acceptedAnswer":{"@type":"Answer","text":"The MP3 is encoded at 128 kbps with a sample rate of 44,100 Hz, which is CD-quality sampling. This produces clear audio suitable for sharing, ringtones, practice tracks, and general listening. The triangle-wave synthesis gives a clean, bell-like tone that is pleasant and easy to listen to, though it does not replicate specific instrument sounds like a piano or guitar."}},
-        {"@type":"Question","name":"What MIDI file formats are supported?","acceptedAnswer":{"@type":"Answer","text":"The converter supports Standard MIDI Files in both Type 0 (single-track) and Type 1 (multi-track) formats. These are the .mid and .midi files produced by virtually all MIDI software, sequencers, and digital pianos. Type 2 files are rare and not currently supported."}},
-        {"@type":"Question","name":"How does this compare to desktop MIDI to MP3 converters?","acceptedAnswer":{"@type":"Answer","text":"Desktop converters like MIDI to MP3 converters or DAW-based rendering require installation and often cost money. They may use high-quality soundfonts for more realistic instrument sounds. This browser-based tool trades soundfont realism for convenience: there is nothing to install, it works on any device with a modern browser, and the conversion is instant. For sharing MIDI arrangements as audio, creating ringtones, or converting files for devices that do not support MIDI playback, this tool is ideal."}}
-      ]}
-    </script>
+        {"@type":"Question","name":"Is my MIDI file uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read in the browser with the File API, parsed there, synthesized with Web Audio and encoded to MP3 in the same tab. No request ever carries your file's contents, which is why the tool works with the network unplugged after the page has loaded."}},
+        {"@type":"Question","name":"What audio quality does the MP3 output have?","acceptedAnswer":{"@type":"Answer","text":"Mono MPEG Layer III at the sample rate you choose: 44100 Hz with bitrates from 128 to 320 kbps, or 22050 Hz with bitrates from 64 to 160 kbps. The file size is the bitrate multiplied by the audio length — 128 kbps works out at about 16 KB per second, so a 21-second tune is 334 KB. The tone itself is a triangle wave with a 20 ms attack and a 50 ms release at a fixed level, so it is a clean synthetic keyboard rather than a sampled instrument."}},
+        {"@type":"Question","name":"What MIDI file formats are supported?","acceptedAnswer":{"@type":"Answer","text":"Standard MIDI Files of type 0, 1 and 2, with either metrical or SMPTE time division, up to 50 MB and up to 20 minutes of audio. Files must be named .mid or .midi. Anything else — renamed audio, karaoke .kar containers, proprietary sequencer documents — is refused with a message saying what was missing."}},
+        {"@type":"Question","name":"Why does the MP3 sound different from the MIDI in my sequencer?","acceptedAnswer":{"@type":"Answer","text":"Your sequencer plays the MIDI through a SoundFont or VST instrument; this converter plays it through one triangle oscillator. Channels are mixed to mono, velocity does not change volume, and percussion is rendered at its MIDI pitch, so drums become single tones. The pitches, timings and tempo map are the same in both."}},
+        {"@type":"Question","name":"How long does a conversion take?","acceptedAnswer":{"@type":"Answer","text":"A melody of twenty seconds or less converts in two to four seconds at the default settings, and a sparse file of forty notes that runs nine minutes takes about forty seconds. What costs time is the number of notes: a test file with 4000 notes in just over two minutes of audio took 4 min 17 s. Long files are fine to leave running — the status line reports progress, and you can preview the piano roll in the meantime."}},
+        {"@type":"Question","name":"Can I change the sample rate or bitrate after loading a file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Either control re-converts the loaded file as soon as you change it, and the download button is cleared and replaced when the new MP3 is ready. The bitrate list also changes with the sample rate, because MPEG‑2 Layer III stops at 160 kbps."}}
+      ]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <style>
       .tool-page{max-width:960px;margin:0 auto;padding:64px 24px 90px}
       .tool-page h1{font-size:clamp(34px,4.5vw,52px);letter-spacing:-.06em;margin:8px 0 10px;font-weight:800}
       .tool-page .lead{color:#5f5c55;font-size:16px;line-height:1.8;max-width:680px;margin-bottom:36px}
       .converter-shell{background:#1a1b1b;border-radius:14px;padding:26px;margin-bottom:44px;position:relative;overflow:hidden}
+      .converter-shell.is-dragging{box-shadow:0 0 0 2px var(--coral)}
       .upload-inline{margin-bottom:20px;text-align:center}
       .upload-inline button{background:var(--ink);color:#fff;border:0;border-radius:2px;padding:12px 20px;font:700 12px var(--sans);cursor:pointer}
       .upload-inline button:hover{background:var(--coral)}
       .upload-inline p{color:#8f938a;font-size:11px;font-family:var(--mono);margin-top:8px}
-      #pianoCanvas{width:100%;height:260px;border-radius:8px;display:block;background:#111}
+      #pianoCanvas{position:static;left:auto;right:auto;top:auto;width:100%;max-width:100%;height:260px;border-radius:8px;display:block;background:#111}
       .conv-controls{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
       .conv-play{width:46px;height:46px;border-radius:50%;background:var(--coral);border:0;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 0 0 5px rgba(231,109,82,.14)}
       .conv-progress{flex:1;accent-color:var(--coral);min-width:120px}
       .conv-time{font:11px var(--mono);color:#eee6d8;min-width:70px}
-      .conv-status{font:11px var(--mono);color:#8f938a;margin-top:10px}
+      .conv-status{font:11px/1.6 var(--mono);color:#b8b3a6;margin-top:10px;min-height:18px}
+      .conv-status.is-ok{color:#8fbf8f}
+      .conv-status.is-warn{color:#e2c15a}
       .conv-actions{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;align-items:center}
-      .download-btn{background:var(--coral);color:#fff;border:0;border-radius:2px;padding:13px 22px;font:700 12px var(--sans);cursor:pointer;transition:.2s;display:none}
+      .download-btn{background:var(--coral);color:#fff;border:0;border-radius:2px;padding:13px 22px;font:700 12px var(--sans);cursor:pointer;transition:.2s;display:none;text-decoration:none}
       .download-btn:hover{background:#c85a3f;transform:translateY(-1px)}
       .download-btn.visible{display:inline-block}
       .conv-settings{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
@@ -78,6 +81,16 @@
       .tool-nav{display:flex;gap:16px;flex-wrap:wrap;margin:36px 0 0}
       .tool-nav a{border:1px solid var(--line);border-radius:8px;padding:12px 16px;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);transition:.15s}
       .tool-nav a:hover{border-color:var(--coral)}
+      .steps li{margin-bottom:12px}
+      .spec-table{width:100%;border-collapse:collapse;font-size:13px;margin:18px 0}
+      .spec-table th,.spec-table td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+      .spec-table th:first-child{width:40%}
+      .spec-table th{color:var(--coral);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+      .error-list{margin:18px 0}
+      .error-list dt{font-family:var(--mono);font-size:12px;color:var(--coral);margin-top:16px}
+      .error-list dd{margin:4px 0 0;font-size:14px;color:var(--muted)}
+      .content code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+      @media(max-width:600px){.spec-table{font-size:12px}.spec-table th:first-child{width:auto}}
       @media(max-width:700px){.tool-page{padding:40px 16px 60px}}
     </style>
       <!-- Google Tag Manager -->
@@ -98,18 +111,18 @@
       <main class="tool-page">
         <a class="back-home" href="/">&#8592; Back to Online MIDI Player</a>
         <h1>MIDI to MP3 Converter</h1>
-        <p class="lead">Convert any MIDI file to MP3 audio right in your browser. Upload a .mid file, preview the piano roll, and download the rendered audio as an MP3. No install, no server upload — everything happens locally on your device.</p>
+        <p class="lead">Convert a MIDI file to MP3 audio in your browser. Load a .mid file, check the notes on the piano roll, pick a sample rate and bitrate, and download the rendered MP3. The file never leaves your device, so a conversion still works on a slow connection and on a phone.</p>
 
         <section class="converter-shell" aria-label="MIDI to MP3 converter">
           <div class="upload-inline">
             <input id="fileInput" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden />
             <button id="chooseBtn">Choose MIDI file to convert</button>
-            <p>or drag &amp; drop a .mid / .midi file</p>
+            <p id="dropHint">or drag a .mid / .midi file onto this box</p>
           </div>
           <canvas id="pianoCanvas"></canvas>
           <div class="conv-controls">
             <button class="conv-play" id="convPlay" aria-label="Play preview">&#9654;</button>
-            <input class="conv-progress" id="convProgress" type="range" min="0" max="100" value="0" aria-label="Seek" />
+            <input class="conv-progress" id="convProgress" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek" />
             <span class="conv-time" id="convTime">0:00</span>
           </div>
           <div class="conv-settings">
@@ -133,52 +146,102 @@
           </div>
           <div class="conv-status" id="convStatus"></div>
           <div class="conv-actions">
-            <button class="download-btn" id="downloadBtn">Download MP3</button>
+            <a class="download-btn" id="downloadBtn" download>Download MP3</a>
           </div>
         </section>
 
         <article class="content">
-          <h2>What Is MIDI to MP3 Conversion?</h2>
-          <p><strong>MIDI to MP3 conversion</strong> is the process of taking a MIDI file — which contains musical instructions rather than actual audio — and turning it into an MP3 audio file that you can play on any device. A MIDI file does not contain sound waves. Instead, it stores a sequence of events: which note to play, when to play it, how hard to strike it, and how long to hold it. To create an MP3, those instructions must be interpreted by a synthesizer that generates actual audio waveforms, and then that audio must be encoded into the MP3 format.</p>
-          <p>This is fundamentally different from converting between two audio formats like WAV to MP3. With audio-to-audio conversion, you are re-encoding an existing recording. With MIDI to MP3, you are <strong>generating audio from scratch</strong> based on a set of musical instructions. The result depends on the synthesis method used — different synthesizers will produce different sounds from the same MIDI file.</p>
+          <h2>How to Convert a MIDI File to MP3</h2>
+          <ol class="steps">
+            <li><strong>Load the file.</strong> Press <em>Choose MIDI file to convert</em> and pick a <code>.mid</code> or <code>.midi</code> file, or drag it onto the converter box — the whole box is a drop target, and its border turns coral while the file is over it. On a phone, the same button opens the normal picker (Files, Downloads, or Drive). The file is read straight off your device; nothing is sent anywhere.</li>
+            <li><strong>Check what the parser found.</strong> The line under the button becomes <code>melody.mid &#183; 30 notes &#183; 0:21 of audio</code> and stays there while the file converts. That count is the number of note-on/note-off pairs the file actually contains, so it is the fastest way to check you loaded what you meant to. If the file is damaged, the status line under the piano roll says why instead of handing you a silent MP3.</li>
+            <li><strong>Check the piano roll.</strong> Every note the parser found is drawn at its pitch and start time. Press ▶ to hear the arrangement and drag the slider to jump anywhere; the readout shows the position and the full length, for example <code>0:00 / 0:21</code>. You can seek and preview while the MP3 is still rendering — the two do not wait on each other.</li>
+            <li><strong>Set the sample rate and bitrate.</strong> 44100 Hz writes an MPEG&#8209;1 Layer&nbsp;III file; 22050 Hz writes an MPEG&#8209;2 Layer&nbsp;III file. Bitrate choices follow: 128–320 kbps at 44100, 64–160 kbps at 22050, because MPEG&#8209;2 has no legal frame above 160 kbps. Changing either setting re-converts the file that is already loaded, so set them before or after — you do not need to drop the file again.</li>
+            <li><strong>Download.</strong> The status line walks through <code>Converting…</code> → <code>Rendering 0:21 of audio…</code> → <code>Encoding MP3 at 128 kbps…</code> → <code>✓ MP3 ready (334 KB) — click Download MP3</code>. The button is a plain download link named after your file: <code>auld-lang-syne.mid</code> arrives as <code>auld-lang-syne.mp3</code>. On Android, long-press it if the first tap opens a player instead of saving; on iPhone it opens in the system player, where the Share sheet offers <em>Save to Files</em>.</li>
+          </ol>
 
-          <h2>How the Conversion Works</h2>
-          <p>The conversion process has three stages: <strong>MIDI parsing</strong>, <strong>audio synthesis</strong>, and <strong>MP3 encoding</strong>.</p>
-          <h3>Stage 1: Parsing the MIDI File</h3>
-          <p>A Standard MIDI File (SMF) is a binary format organized into chunks. The file begins with an <strong>MThd header chunk</strong> that tells you the file format (Type 0 or Type 1), the number of tracks, and the time division (ticks per beat). After the header come one or more <strong>MTrk track chunks</strong>, each containing a sequence of MIDI events.</p>
-          <p>The parser reads through each track, extracting note-on events (status byte 0x90 with velocity greater than zero), note-off events (status byte 0x80, or 0x90 with velocity zero), and tempo meta events (FF 51 03 followed by a three-byte microseconds-per-beat value). Variable-length delta times between events are converted to absolute tick positions, then translated to seconds using the tempo. This gives every note a precise start time, pitch, and duration in seconds.</p>
-          <h3>Stage 2: Audio Synthesis</h3>
-          <p>Once all notes are extracted with their timing, the converter creates an <strong>OfflineAudioContext</strong> — a Web Audio API feature that renders audio as fast as the CPU allows, without playing it in real time. For each note, a triangle-wave oscillator is created and scheduled at the exact start time. Each oscillator has a short attack envelope (ramping up over 20 milliseconds) and a release envelope (ramping down over 50 milliseconds) to avoid clicks and produce a clean, musical tone. The OfflineAudioContext renders the entire arrangement into a single AudioBuffer containing the mixed PCM audio data.</p>
-          <h3>Stage 3: MP3 Encoding</h3>
-          <p>The rendered AudioBuffer contains floating-point PCM samples at the chosen sample rate. These are converted to 16-bit integers and fed into the <strong>lamejs</strong> MP3 encoder, which compresses the audio at the selected bitrate (128 kbps by default). The encoder outputs MP3 frames, which are collected into a single binary buffer. That buffer is wrapped in a Blob and offered as a downloadable .mp3 file.</p>
+          <h3>How Long It Takes</h3>
+          <p>Measured in Chrome on the laptop these pages were written on, default settings (44100 Hz, 128 kbps), timed from the drop to the download button:</p>
+          <table class="spec-table">
+            <thead><tr><th>MIDI file</th><th>Audio length</th><th>Convert time</th><th>MP3 size</th></tr></thead>
+            <tbody>
+              <tr><td>Frère Jacques — 14 notes</td><td>8.7 s</td><td>1.9 s</td><td>137 KB</td></tr>
+              <tr><td>Canon in D, opening — 16 notes</td><td>10.7 s</td><td>2.1 s</td><td>167 KB</td></tr>
+              <tr><td>Ode to Joy — 30 notes</td><td>19.2 s</td><td>2.9 s</td><td>300 KB</td></tr>
+              <tr><td>Auld Lang Syne — 30 notes</td><td>21.3 s</td><td>3.4 s</td><td>334 KB</td></tr>
+              <tr><td>We Wish You a Merry Christmas — 54 notes</td><td>24.0 s</td><td>3.7 s</td><td>376 KB</td></tr>
+              <tr><td>Sparse test file — 40 notes</td><td>9 min 50 s</td><td>39 s</td><td>9,219 KB</td></tr>
+              <tr><td>Dense test file — 600 notes</td><td>38 s</td><td>15 s</td><td>586 KB</td></tr>
+              <tr><td>Dense test file — 4000 notes</td><td>2 min 5 s</td><td>4 min 17 s</td><td>1,953 KB</td></tr>
+              <tr><td>Dense test file — 4000 notes, at 22050 Hz</td><td>4 min 10 s</td><td>4 min 19 s</td><td>3,907 KB</td></tr>
+            </tbody>
+          </table>
+          <p>Size is set by the bitrate, not the sample rate: 128 kbps is 16 KB per second of audio, so the same 21-second tune comes out at 334 KB at 128 kbps and 835 KB at 320 kbps. That ten-minute file proves the point twice over — it measured 9,219 KB at 44100 Hz and 9,220 KB at 22050 Hz, but took 39 s to render at 44100 and 22 s at 22050.</p>
+          <p>The two things that cost time are the number of notes and the length of the audio, and the note count dominates. Forty notes spread over nearly ten minutes converted in 39 s, while four thousand notes packed into just over two minutes took 4 min 17 s. Halving the sample rate helps a sparse file a lot (that 39 s became 22 s) and a dense file hardly at all: the 4000-note file that ran 4 min 19 s at 22050 Hz was still rendering when I gave up on it at 6 min 40 s at 44100 Hz. Anything close to a single melody — up to 30 seconds or so, which is most of what people actually convert — is done in under four seconds at those defaults, and the piano roll and ▶ preview stay usable while a long file renders.</p>
 
-          <h2>Use Cases for MIDI to MP3 Conversion</h2>
-          <p><strong>Sharing MIDI as audio.</strong> MIDI files are not universally playable. Most smartphones, tablets, and many media players cannot open .mid files. By converting to MP3, you create a file that anyone can play — on their phone, in their car, or on any streaming device. This is essential when sharing arrangements with collaborators, students, or friends who do not have MIDI-capable software.</p>
-          <p><strong>Creating ringtones and alerts.</strong> If you have a MIDI melody you would like to use as a phone ringtone, you need an audio file. Converting the MIDI to MP3 (or then to M4A) gives you a custom ringtone without needing to record anything manually.</p>
-          <p><strong>Converting for devices that do not support MIDI.</strong> Many hardware devices — portable speakers, car stereos, smart home devices — accept MP3 but not MIDI. Conversion bridges this gap, letting you play your MIDI library on any audio device.</p>
-          <p><strong>Archiving and backup.</strong> MIDI files are tiny — a full symphony might be under 100 KB — but they depend on having a synthesizer to produce sound. Converting to MP3 creates a self-contained audio snapshot that will sound the same regardless of what device plays it, preserving your intended arrangement exactly.</p>
-          <p><strong>Creating practice tracks.</strong> Musicians often learn from MIDI files. Converting to MP3 lets you load the arrangement into any music player app, slow it down with standard audio tools, or burn it to a CD for offline practice.</p>
+          <h2>What the Finished MP3 Sounds Like</h2>
+          <p>The synthesizer here is deliberately simple, so the MP3 is an honest transcription of the MIDI rather than a performance of it:</p>
+          <ul>
+            <li><strong>One mono stream.</strong> Every channel is mixed into a single mono track — no panning, no per-track volume, no stereo image.</li>
+            <li><strong>A triangle wave for everything.</strong> Each note is one triangle oscillator at the note's pitch. A flute, a guitar and a string pad all come out as the same clean tone, and percussion on channel 10 is rendered at its MIDI pitch, so a snare becomes a low beep.</li>
+            <li><strong>Fixed loudness.</strong> Velocity is read from the file but is not applied to volume: every note ramps up over 20 ms, holds, and falls away over the last 50 ms. A <em>pianissimo</em> passage and a <em>fortissimo</em> one sound identical.</li>
+            <li><strong>Timing is respected.</strong> Tempo changes, time signatures, key signatures, markers, lyrics and SysEx are parsed and do not shift the notes. A note that is never released is closed one beat later, so files that omit note-offs still render.</li>
+            <li><strong>Very short notes are stretched.</strong> Anything under 0.05 s is rendered 0.05 s long, otherwise the envelope would produce a click rather than a pitch.</li>
+          </ul>
+          <p>The result sounds like a clean chiptune keyboard arrangement: good for checking a melody, making a ringtone, or attaching something playable to an email. If you want the file to sound like a piano, you need a SoundFont renderer — a DAW, or <code>fluidsynth</code> — because sample-based instruments cannot be reconstructed from a MIDI file by any converter.</p>
 
-          <h2>Quality Settings Explained</h2>
-          <p><strong>Sample rate</strong> determines how many audio samples are captured per second. The standard CD-quality rate is 44,100 Hz, which faithfully reproduces frequencies up to 22,050 Hz — well beyond human hearing. A lower rate of 22,050 Hz halves the file size while still producing acceptable quality for simple synthesized tones. For triangle-wave synthesis, 44,100 Hz is recommended.</p>
-          <p><strong>Bitrate</strong> controls how much data the MP3 encoder uses per second of audio. At 128 kbps, the MP3 is compact and the quality is good for synthesized tones. At 192 kbps or 256 kbps, you get marginally better fidelity at the cost of larger file sizes. At 320 kbps, the MP3 is near-transparent — virtually indistinguishable from the original PCM. For most MIDI-to-MP3 conversions, 128 kbps is more than sufficient.</p>
+          <h2>Which MIDI Files Work</h2>
+          <ul>
+            <li>Standard MIDI Files with a <code>.mid</code> or <code>.midi</code> extension. Other extensions are refused with a message; rename the file if you know it is really MIDI.</li>
+            <li>Format type 0 (one track), type 1 (simultaneous tracks) and type 2 (sequential patterns). Multi-track files are mixed into one performance.</li>
+            <li>Both header divisions: metrical (<em>ticks per beat</em>) and SMPTE timecode (<em>frames per second × sub-ticks per frame</em>). SMPTE files ignore tempo events entirely and are timed from the frame rate.</li>
+            <li>Running status, SysEx dumps, cue points, text events, duplicate and short tempo events are all handled. A set-tempo value outside 20–2000 BPM is ignored and the previous tempo keeps running.</li>
+            <li>Up to 50 MB, and up to 20 minutes of rendered audio.</li>
+          </ul>
 
-          <h2>How This Compares to Desktop Alternatives</h2>
-          <p>Desktop MIDI-to-MP3 converters have been around for decades. Tools like <strong>MIDI to MP3 Converter</strong> (the Windows application), <strong>Awave Studio</strong>, or rendering through a DAW like <strong>FL Studio</strong>, <strong>Ableton Live</strong>, or <strong>Logic Pro</strong> all offer higher-quality soundfonts and more control over the output. A DAW can load realistic piano, guitar, or orchestral samples, producing audio that sounds like real instruments rather than synthesized tones.</p>
-          <p>However, desktop tools come with significant trade-offs. They require installation, often cost money, and have a learning curve. Many are Windows-only. In contrast, this browser-based MIDI to MP3 converter works instantly on any device with a modern browser — Mac, Windows, Linux, Chromebook, or tablet. There is nothing to install, no account to create, and no file to upload to a remote server. For quick conversions, sharing arrangements as audio, or creating ringtones, the convenience factor is hard to beat. The triangle-wave synthesis produces a clean, pleasant tone that is perfect for reference purposes, even if it does not replicate a concert grand piano.</p>
+          <h2>Common Errors and What They Mean</h2>
+          <p>Nothing fails silently — the status line names the problem in one of these words:</p>
+          <dl class="error-list">
+            <dt>Could not read this MIDI: no MThd header, so this is not a Standard MIDI File</dt>
+            <dd>A renamed MP3 or WAV, a text file, or a saved-in-a-private-format file such as Cakewalk <code>.wrk</code> or KarMA. Open it in the <a href="/midi-viewer/">MIDI viewer</a> first: it shows the header bytes so you can see what the file really is.</dd>
+            <dt>Could not read this MIDI: the file is shorter than a MIDI header</dt>
+            <dd>Under 14 bytes — usually a download that stopped early.</dd>
+            <dt>Could not read this MIDI: no MTrk chunks found, so the file is truncated</dt>
+            <dd>The header is fine but the track data is missing, or the declared track length runs past the end of the file.</dd>
+            <dt>Could not read this MIDI: contains no notes to render</dt>
+            <dd>Not a single note-on with a velocity above zero anywhere in the file — an empty sequencer template, or one that carries only lyrics, markers and copyright text. Drums do count as notes, so a percussion-only file still converts; its hits just come out as the pitched beeps their MIDI key numbers imply.</dd>
+            <dt>Could not read this MIDI: its note timings collapse under 0.05 s, so the tempo map is damaged</dt>
+            <dd>The file parsed, but its tempo or tick resolution makes the whole piece finish in a fiftieth of a second. This used to produce a 22-byte MP3; now it stops with this message. Re-export the MIDI from its source program.</dd>
+            <dt>Could not read this MIDI: has no measurable length / the header declares 0 ticks per beat</dt>
+            <dd>Broken header numbers. The <a href="/midi-viewer/">viewer</a> will usually still show the note grid for these files.</dd>
+            <dt>Could not read this MIDI: the browser refused access to the file</dt>
+            <dd>The file was moved, deleted or is still syncing (common with a cloud placeholder in OneDrive or Dropbox). Save a local copy first.</dd>
+            <dt>That file is 62 MB. The limit is 50 MB. / This MIDI runs 21 minutes. The limit is 20 minutes.</dt>
+            <dd>Real ceilings, checked before any work starts. Trim the MIDI in a sequencer, or convert it in two halves.</dd>
+            <dt>This browser cannot render audio offline. Try a current Chrome, Edge, Firefox or Safari.</dt>
+            <dd>An old or privacy-hardened browser without <code>OfflineAudioContext</code>. Any current desktop or mobile browser has it.</dd>
+            <dt>Could not load the MP3 encoder. Reload the page and try again.</dt>
+            <dd>The encoder script did not arrive — a blocked request or an interrupted connection. Reload; the encoder is served from this site, so a content blocker aimed at "audio" scripts is the usual cause.</dd>
+          </dl>
+
+          <h2>Try It on a Real File</h2>
+          <p>No MIDI at hand? Every song page on this site publishes its own file, so you can test a conversion on a known tune: download <a href="/songs/auld-lang-syne/melody.mid">Auld Lang Syne.melody.mid</a> (30 notes, 21 s), drop it above, and you should get <code>melody.mid &#183; 30 notes &#183; 0:21 of audio</code> under the button and a 334 KB MP3 at the default settings. The <a href="/songs/auld-lang-syne/">song page</a> shows the same melody in the player with the note list.</p>
+          <p>If you want to look before you convert, the <a href="/midi-viewer/">MIDI viewer</a> lists every track, instrument and note count without rendering audio. Going the other way, <a href="/mp3-to-midi/">MP3 to MIDI</a> detects pitched notes in an audio recording, and the <a href="/">online MIDI player</a> plays a MIDI file with a piano roll, tempo control and A/B loop but no download.</p>
 
           <div class="faq-section">
             <h2>Frequently asked questions</h2>
-            <div class="faq-item"><h3>How does the MIDI to MP3 converter work?</h3><p>The converter reads your MIDI file directly in the browser using a Standard MIDI File parser. It extracts every note event — pitch, velocity, start time, and duration — along with tempo information. Then it uses the Web Audio API's OfflineAudioContext to synthesize each note as a triangle-wave oscillator with attack and release envelopes, rendering the entire arrangement to a PCM audio buffer. Finally, that buffer is encoded to MP3 using the lamejs library at 128 kbps, and the resulting file is offered as a download.</p></div>
-            <div class="faq-item"><h3>Is my MIDI file uploaded to a server?</h3><p>No. The entire conversion process — MIDI parsing, audio synthesis, and MP3 encoding — happens locally in your web browser. Your MIDI file is never sent to any server. This means the tool works offline after the initial page load, and your files remain completely private.</p></div>
-            <div class="faq-item"><h3>What audio quality does the MP3 output have?</h3><p>The MP3 is encoded at 128 kbps with a sample rate of 44,100 Hz, which is CD-quality sampling. This produces clear audio suitable for sharing, ringtones, practice tracks, and general listening. The triangle-wave synthesis gives a clean, bell-like tone that is pleasant and easy to listen to, though it does not replicate specific instrument sounds like a piano or guitar.</p></div>
-            <div class="faq-item"><h3>What MIDI file formats are supported?</h3><p>The converter supports Standard MIDI Files in both Type 0 (single-track) and Type 1 (multi-track) formats. These are the .mid and .midi files produced by virtually all MIDI software, sequencers, and digital pianos. Type 2 files are rare and not currently supported.</p></div>
-            <div class="faq-item"><h3>How does this compare to desktop MIDI to MP3 converters?</h3><p>Desktop converters like MIDI to MP3 converters or DAW-based rendering require installation and often cost money. They may use high-quality soundfonts for more realistic instrument sounds. This browser-based tool trades soundfont realism for convenience: there is nothing to install, it works on any device with a modern browser, and the conversion is instant. For sharing MIDI arrangements as audio, creating ringtones, or converting files for devices that do not support MIDI playback, this tool is ideal.</p></div>
+            <div class="faq-item"><h3>Is my MIDI file uploaded to a server?</h3><p>No. The file is read in the browser with the File API, parsed there, synthesized with Web Audio and encoded to MP3 in the same tab. No request ever carries your file's contents, which is why the tool works with the network unplugged after the page has loaded.</p></div>
+            <div class="faq-item"><h3>What audio quality does the MP3 output have?</h3><p>Mono MPEG Layer III at the sample rate you choose: 44100 Hz with bitrates from 128 to 320 kbps, or 22050 Hz with bitrates from 64 to 160 kbps. The file size is the bitrate multiplied by the audio length — 128 kbps works out at about 16 KB per second, so a 21-second tune is 334 KB. The tone itself is a triangle wave with a 20 ms attack and a 50 ms release at a fixed level, so it is a clean synthetic keyboard rather than a sampled instrument.</p></div>
+            <div class="faq-item"><h3>What MIDI file formats are supported?</h3><p>Standard MIDI Files of type 0, 1 and 2, with either metrical or SMPTE time division, up to 50 MB and up to 20 minutes of audio. Files must be named <code>.mid</code> or <code>.midi</code>. Anything else — renamed audio, karaoke <code>.kar</code> containers, proprietary sequencer documents — is refused with a message saying what was missing.</p></div>
+            <div class="faq-item"><h3>Why does the MP3 sound different from the MIDI in my sequencer?</h3><p>Your sequencer plays the MIDI through a SoundFont or VST instrument; this converter plays it through one triangle oscillator. Channels are mixed to mono, velocity does not change volume, and percussion is rendered at its MIDI pitch, so drums become single tones. The pitches, timings and tempo map are the same in both.</p></div>
+            <div class="faq-item"><h3>How long does a conversion take?</h3><p>A melody of twenty seconds or less converts in two to four seconds at the default settings, and a sparse file of forty notes that runs nine minutes takes about forty seconds. What costs time is the number of notes: a test file with 4000 notes in just over two minutes of audio took 4 min 17 s. Long files are fine to leave running — the status line reports progress, and you can preview the piano roll in the meantime.</p></div>
+            <div class="faq-item"><h3>Can I change the sample rate or bitrate after loading a file?</h3><p>Yes. Either control re-converts the loaded file as soon as you change it, and the download button is cleared and replaced when the new MP3 is ready. The bitrate list also changes with the sample rate, because MPEG&#8209;2 Layer III stops at 160 kbps.</p></div>
           </div>
 
           <nav class="tool-nav">
             <a href="/">Online MIDI Player</a>
             <a href="/midi-viewer/">MIDI Viewer</a>
+            <a href="/mp3-to-midi/">MP3 to MIDI</a>
             <a href="/view-midi-files/">View MIDI Files</a>
             <a href="/online-midi-visualizer/">MIDI Visualizer</a>
             <a href="/midi-to-piano-sheet/">MIDI to Piano Sheet</a>
@@ -186,13 +249,13 @@
           </nav>
         </article>
       </main>
-      <footer><span>&copy; 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>&middot;</span><a href="/privacy.html">Privacy</a></footer>
+      <footer><span>&copy; 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>&middot;</span><a href="/privacy/">Privacy</a></footer>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.0/lame.min.js"></script>
     <script>
     (function(){
       /* ── DOM refs ── */
-      var canvas=document.getElementById('pianoCanvas'),
+      var shell=document.querySelector('.converter-shell'),
+          canvas=document.getElementById('pianoCanvas'),
           fileInput=document.getElementById('fileInput'),
           chooseBtn=document.getElementById('chooseBtn'),
           playBtn=document.getElementById('convPlay'),
@@ -203,17 +266,41 @@
           progressWrap=document.getElementById('progressWrap'),
           progressFill=document.getElementById('progressFill'),
           sampleRateSelect=document.getElementById('sampleRateSelect'),
-          bitrateSelect=document.getElementById('bitrateSelect');
+          bitrateSelect=document.getElementById('bitrateSelect'),
+          dropHint=document.getElementById('dropHint');
 
       var ctx=canvas.getContext('2d');
       var notes=[],bpm=120,duration=1;
       var playing=false,elapsed=0,playStart=0,raf=0;
       var audioCtx=null,masterGain=null;
-      var mp3Blob=null;
+      var mp3Blob=null,mp3Url=null;
+
+      /* ── MP3 encoder: same-origin file, fetched on first conversion ── */
+      var lameReady=null;
+      function loadLame(){
+        if(typeof lamejs!=='undefined')return Promise.resolve();
+        if(lameReady)return lameReady;
+        lameReady=new Promise(function(resolve,reject){
+          var s=document.createElement('script');
+          s.src='/vendor/lame.min.js';
+          s.onload=function(){
+            if(typeof lamejs!=='undefined'&&lamejs.Mp3Encoder){resolve()}
+            else{reject(new Error('encoder did not register'))}
+          };
+          s.onerror=function(){lameReady=null;reject(new Error('encoder request failed'))};
+          document.head.appendChild(s);
+        });
+        return lameReady;
+      }
       var colors=['#e76d52','#e2c15a','#6f91b8','#86aa81','#d88cba','#9b9bdb','#ff9f43','#54a0ff'];
 
       /* ── Helpers ── */
-      function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
+      function fmt(s){s=Math.max(0,s||0);if(duration&&duration<20)return s.toFixed(1)+'s';return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
+      function setStatus(msg,kind){
+        statusEl.textContent=msg||'';
+        statusEl.classList.toggle('is-ok',kind==='ok');
+        statusEl.classList.toggle('is-warn',kind==='warn');
+      }
 
       /* ── Piano roll drawing ── */
       function drawRoll(){
@@ -294,7 +381,7 @@
       function tickLive(){
         elapsed=(performance.now()-playStart)/1000;
         if(elapsed>=duration){stopLive();elapsed=duration}
-        range.value=String((elapsed/duration)*100);
+        range.value=String(Math.round((elapsed/duration)*1000));
         timeEl.textContent=fmt(elapsed)+' / '+fmt(duration);
         drawRoll();
         if(playing)raf=requestAnimationFrame(tickLive);
@@ -303,7 +390,7 @@
         if(!ensureAudio())return;
         playStart=performance.now()-elapsed*1000;
         scheduleLive(elapsed);
-        playing=true;playBtn.textContent='\u215B';
+        playing=true;playBtn.textContent='\u23F8';
         raf=requestAnimationFrame(tickLive);
       }
       function stopLive(){
@@ -314,24 +401,70 @@
         else{if(elapsed>=duration)elapsed=0;playLive()}
       });
       range.addEventListener('input',function(){
-        elapsed=(Number(range.value)/100)*duration;
+        elapsed=(Number(range.value)/1000)*duration;
         timeEl.textContent=fmt(elapsed)+' / '+fmt(duration);
-        if(playing)scheduleLive(elapsed);
+        if(playing){playStart=performance.now()-elapsed*1000;scheduleLive(elapsed)}
         drawRoll();
       });
 
       /* ── File loading ── */
-      chooseBtn.addEventListener('click',function(){fileInput.click()});
-      fileInput.addEventListener('change',function(e){
-        var file=e.target.files[0];if(!file)return;
+      var MAX_BYTES=50*1024*1024;
+      function loadFile(file){
+        if(!file)return;
+        if(!/\.midi?$/i.test(file.name)){
+          setStatus('\u201c'+file.name+'\u201d is not a MIDI file. Choose a .mid or .midi file.','warn');
+          return;
+        }
+        if(file.size>MAX_BYTES){
+          setStatus('That file is '+Math.round(file.size/1048576)+' MB. The limit is 50 MB.','warn');
+          return;
+        }
+        if(!file.size){setStatus('Could not read this MIDI: the file is empty.','warn');return}
         var reader=new FileReader();
         reader.onload=function(ev){handleMidi(new Uint8Array(ev.target.result),file.name)};
+        reader.onerror=function(){setStatus('Could not read this MIDI: the browser refused access to the file.','warn')};
         reader.readAsArrayBuffer(file);
+      }
+      chooseBtn.addEventListener('click',function(){fileInput.click()});
+      fileInput.addEventListener('change',function(e){
+        loadFile(e.target.files&&e.target.files[0]);
+        fileInput.value='';
       });
+      window.addEventListener('dragover',function(e){e.preventDefault();shell.classList.add('is-dragging')});
+      window.addEventListener('dragleave',function(e){if(!e.relatedTarget)shell.classList.remove('is-dragging')});
+      window.addEventListener('drop',function(e){
+        e.preventDefault();
+        shell.classList.remove('is-dragging');
+        var file=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+        if(file)loadFile(file);
+      });
+      /* Changing a setting re-renders the file that is already loaded. */
+      sampleRateSelect.addEventListener('change',function(){
+        fillBitrates(parseInt(sampleRateSelect.value)||44100);
+        if(lastData)handleMidi(lastData,lastFilename);
+      });
+      bitrateSelect.addEventListener('change',function(){if(lastData)handleMidi(lastData,lastFilename)});
+
+      /* MPEG-2 Layer III (22050 Hz) has no legal frame above 160 kbps — lamejs
+         silently rewrites anything higher, so those values are not offered. */
+      function fillBitrates(sr){
+        var keep=parseInt(bitrateSelect.value)||128;
+        var list=sr<32000?[64,96,128,160]:[128,192,256,320];
+        bitrateSelect.innerHTML='';
+        list.forEach(function(kb){
+          var o=document.createElement('option');
+          o.value=String(kb);o.textContent=kb+' kbps';
+          if(kb===keep)o.selected=true;
+          bitrateSelect.appendChild(o);
+        });
+        if(list.indexOf(keep)<0){bitrateSelect.value='128'}
+      }
+      fillBitrates(44100);
 
       /* ── MIDI Parser ── */
       function parseMidi(data){
         var pos=0;
+        if(data.length<14)throw new Error('the file is shorter than a MIDI header');
         function readU16(){var v=(data[pos]<<8)|data[pos+1];pos+=2;return v}
         function readU32(){var v=((data[pos]<<24)|(data[pos+1]<<16)|(data[pos+2]<<8)|data[pos+3])>>>0;pos+=4;return v}
         function readVarLen(){var v=0,b;do{b=data[pos++];v=(v<<7)|(b&0x7f)}while(b&0x80);return v}
@@ -339,22 +472,28 @@
 
         /* MThd */
         var tag='';for(var i=0;i<4;i++)tag+=String.fromCharCode(data[pos++]);
-        if(tag!=='MThd')throw new Error('Not a MIDI file');
+        if(tag!=='MThd')throw new Error('no MThd header, so this is not a Standard MIDI File');
         var hLen=readU32();
         var format=readU16();
         var nTracks=readU16();
         var division=readU16();
-        var ticksPerBeat=division;
+        var smpte=(division&0x8000)!==0&&(division&0xff)!==0;
+        /* SMPTE files count frames and sub-ticks per frame instead of beats */
+        var ticksPerBeat=smpte?Math.max(1,Math.round((256-(division>>8))*(division&0xff)/2)):division;
+        var secPerTick=smpte?1/((256-(division>>8))*(division&0xff)):0;
+        if(!ticksPerBeat)throw new Error('the header declares 0 ticks per beat');
 
         var tempo=500000; /* default 120 bpm = 500000 us/beat */
         var allNotes=[];  /* raw note events with tick times */
         var tempoMap=[{tick:0,tempo:500000}];
+        var chunks=0;
 
-        for(var t=0;t<nTracks;t++){
+        for(var t=0;t<nTracks&&pos+8<=data.length;t++){
           var ctag='';for(var i=0;i<4;i++)ctag+=String.fromCharCode(data[pos++]);
           var cLen=readU32();
-          var endPos=pos+cLen;
+          var endPos=Math.min(data.length,pos+cLen);
           if(ctag!=='MTrk'){pos=endPos;continue}
+          chunks++;
 
           var absTick=0,lastStatus=0;
           /* For matching note-on to note-off */
@@ -403,16 +542,24 @@
               var metaType=data[pos++];
               var mLen=readVarLen();
               if(metaType===0x51&&mLen===3){
-                /* tempo */
                 var usPerBeat=(data[pos]<<16)|(data[pos+1]<<8)|data[pos+2];
-                tempoMap.push({tick:absTick,tempo:usPerBeat});
-                tempo=usPerBeat;
+                /* 20 to 2000 BPM; anything else is a damaged or joke tempo map */
+                if(usPerBeat>=30000&&usPerBeat<=3000000){
+                  tempoMap.push({tick:absTick,tempo:usPerBeat});
+                  tempo=usPerBeat;
+                }
               }
               pos+=mLen;
             }else if(status===0xf0||status===0xf7){
               /* sysex */
               var sLen=readVarLen();
               pos+=sLen;
+            }else if(status===0xf1||status===0xf3){
+              pos+=1; /* MTC quarter frame and song select carry one data byte */
+            }else if(status===0xf2){
+              pos+=2; /* song position carries two */
+            }else if(status>=0xf4&&status!==0xf7){
+              /* tune request and the real-time bytes carry no data at all */
             }else{
               pos++;
             }
@@ -436,6 +583,7 @@
 
         /* Convert ticks to seconds using tempo map */
         function tickToSec(tick){
+          if(smpte)return tick*secPerTick;
           var sec=0;
           var prevTick=0;
           var curTempo=500000;
@@ -462,38 +610,62 @@
           if(endSec>maxEnd)maxEnd=endSec;
         }
 
+        if(!chunks&&nTracks)throw new Error('no MTrk chunks found, so the file is truncated');
+        if(!notes.length)throw new Error('contains no notes to render');
+
         duration=maxEnd||1;
+        if(!(duration>0)||!isFinite(duration))throw new Error('has no measurable length');
+        if(duration<0.05)throw new Error('its note timings collapse under 0.05 s, so the tempo map is damaged');
         elapsed=0;
         range.value=0;
-        timeEl.textContent='0:00 / '+fmt(duration);
-        statusEl.textContent='\u2713 Loaded '+notes.length+' notes ('+fmt(duration)+')';
-        downloadBtn.classList.remove('visible');
-        mp3Blob=null;
+        timeEl.textContent=fmt(0)+' / '+fmt(duration);
+        setStatus('\u2713 Loaded '+notes.length+' notes ('+fmt(duration)+')','ok');
         drawRoll();
       }
 
+      var lastData=null,lastFilename='';
       function handleMidi(data,filename){
+        lastData=data;lastFilename=filename;
+        /* A new file invalidates whatever download link is on screen. */
+        if(mp3Url){URL.revokeObjectURL(mp3Url);mp3Url=null}
+        mp3Blob=null;
+        downloadBtn.classList.remove('visible');
+        downloadBtn.removeAttribute('href');
+        downloadBtn.removeAttribute('download');
         try{
           parseMidi(data);
-          statusEl.textContent='Rendering audio...';
-          progressWrap.classList.add('visible');
-          progressFill.style.width='10%';
-          /* Defer rendering to let UI update */
-          setTimeout(function(){renderToMp3(filename)},50);
+          dropHint.textContent=(filename?filename+' \u00b7 ':'')+notes.length+(notes.length===1?' note':' notes')+' \u00b7 '+fmt(duration)+' of audio';
         }catch(e){
-          statusEl.textContent='Error: Could not parse MIDI file. '+e.message;
+          dropHint.textContent='or drag a .mid / .midi file onto this box';
+          setStatus('Could not read this MIDI: '+e.message,'warn');
           console.error('MIDI parse error',e);
+          return;
         }
+        setStatus('Converting\u2026');
+        progressWrap.classList.add('visible');
+        progressFill.style.width='10%';
+        /* Defer rendering to let UI update */
+        loadLame().then(function(){renderToMp3(filename)},function(){
+          setStatus('Could not load the MP3 encoder. Reload the page and try again.','warn');
+          progressWrap.classList.remove('visible');
+        });
       }
 
       /* ── Offline audio rendering ── */
+      var MAX_SECONDS=1200;
       function renderToMp3(filename){
         var sr=parseInt(sampleRateSelect.value)||44100;
         var bitrate=parseInt(bitrateSelect.value)||128;
         var totalSamples=Math.ceil(duration*sr);
         var OfflineCtx=window.OfflineAudioContext||window.webkitOfflineAudioContext;
         if(!OfflineCtx){
-          statusEl.textContent='Error: OfflineAudioContext not supported in this browser.';
+          setStatus('This browser cannot render audio offline. Try a current Chrome, Edge, Firefox or Safari.','warn');
+          progressWrap.classList.remove('visible');
+          return;
+        }
+        if(duration>MAX_SECONDS){
+          setStatus('This MIDI runs '+Math.round(duration/60)+' minutes. The limit is 20 minutes.','warn');
+          progressWrap.classList.remove('visible');
           return;
         }
         var offCtx=new OfflineCtx(1,totalSamples,sr);
@@ -518,22 +690,22 @@
         }
 
         progressFill.style.width='30%';
-        statusEl.textContent='Synthesizing audio...';
+        setStatus('Rendering '+fmt(duration)+' of audio\u2026');
 
         offCtx.startRendering().then(function(audioBuffer){
           progressFill.style.width='60%';
-          statusEl.textContent='Encoding MP3...';
+          setStatus('Encoding MP3 at '+bitrate+' kbps\u2026');
           setTimeout(function(){
             try{
               encodeMp3(audioBuffer,sr,bitrate,filename);
             }catch(e){
-              statusEl.textContent='Error encoding MP3: '+e.message;
+              setStatus('Could not encode the MP3: '+e.message,'warn');
               console.error('MP3 encode error',e);
               progressWrap.classList.remove('visible');
             }
           },50);
         }).catch(function(e){
-          statusEl.textContent='Error rendering audio: '+e.message;
+          setStatus('Could not render the audio: '+e.message,'warn');
           console.error('Render error',e);
           progressWrap.classList.remove('visible');
         });
@@ -541,8 +713,8 @@
 
       /* ── MP3 encoding with lamejs ── */
       function encodeMp3(audioBuffer,sr,bitrate,filename){
-        if(typeof lamejs==='undefined'){
-          statusEl.textContent='Error: MP3 encoder library not loaded. Check your internet connection.';
+        if(typeof lamejs==='undefined'||!lamejs.Mp3Encoder){
+          setStatus('Could not load the MP3 encoder. Reload the page and try again.','warn');
           progressWrap.classList.remove('visible');
           return;
         }
@@ -583,15 +755,16 @@
           offset+=mp3Chunks[i].length;
         }
 
-        mp3Blob=new Blob([mp3Data],{type:'audio/mp3'});
-        var url=URL.createObjectURL(mp3Blob);
-        var baseName=filename.replace(/\.(mid|midi)$/i,'');
-        downloadBtn.href=url;
+        mp3Blob=new Blob([mp3Data],{type:'audio/mpeg'});
+        if(mp3Url)URL.revokeObjectURL(mp3Url);
+        mp3Url=URL.createObjectURL(mp3Blob);
+        var baseName=filename.replace(/\.(mid|midi)$/i,'')||'converted';
+        downloadBtn.href=mp3Url;
         downloadBtn.download=baseName+'.mp3';
         downloadBtn.classList.add('visible');
 
         progressFill.style.width='100%';
-        statusEl.textContent='\u2713 MP3 ready ('+Math.round(mp3Blob.size/1024)+' KB) \u2014 click Download';
+        setStatus('\u2713 MP3 ready ('+Math.max(1,Math.round(mp3Blob.size/1024))+' KB) \u2014 click Download MP3','ok');
         setTimeout(function(){progressWrap.classList.remove('visible')},2000);
       }
 

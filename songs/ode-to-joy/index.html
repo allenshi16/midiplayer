@@ -23,8 +23,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com","logo":"https://midiplayeronline.com/favicon-192.png","sameAs":["https://github.com/allenshi16/midiplayer"]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicComposition","name":"Ode to Joy","composer":{"@type":"Person","name":"Ludwig van Beethoven"},"inLanguage":"en","description":"The famous final movement of Beethoven's Ninth Symphony. The 'Ode to Joy' theme, set to Schiller's poem, has become a universal anthem of brotherhood and is heard worldwide every New Year.","url":"https://midiplayeronline.com/songs/ode-to-joy/","author":{"@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com"},"datePublished":"2024-01-15","dateModified":"2026-11-07"}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play Ode to Joy online in my browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the demo player above to hear this public-domain Classical melody instantly, or drop your own MIDI file into the MIDI Player Online tool for full piano-roll playback, tempo control and A/B practice looping. Everything runs locally in your browser — no upload, account or install."}},{"@type":"Question","name":"Who composed Ode to Joy?","acceptedAnswer":{"@type":"Answer","text":"Ode to Joy is Ludwig van Beethoven (Classical). It is in the public domain, so it can be freely arranged, performed and used."}},{"@type":"Question","name":"What key is Ode to Joy usually played in?","acceptedAnswer":{"@type":"Answer","text":"This arrangement is written in D major. The demo above uses that key so you can hear the melody as traditionally performed."}},{"@type":"Question","name":"Is a MIDI file version of Ode to Joy available?","acceptedAnswer":{"@type":"Answer","text":"Instead of downloading a file, you can hear the melody right here with the built-in player. To practice it, set a slow tempo and use the A/B loop to repeat a section. You can also export or record any MIDI you play from the main MIDI Player Online player."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicComposition","name":"Ode to Joy","composer":{"@type":"Person","name":"Ludwig van Beethoven"},"inLanguage":"en","description":"The famous final movement of Beethoven's Ninth Symphony. The 'Ode to Joy' theme, set to Schiller's poem, has become a universal anthem of brotherhood and is heard worldwide every New Year.","url":"https://midiplayeronline.com/songs/ode-to-joy/","author":{"@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com"},"datePublished":"2026-08-06","dateModified":"2026-11-15"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play Ode to Joy online in my browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the demo player above to hear this public-domain Classical melody instantly, or drop your own MIDI file into the MIDI Player Online tool for full piano-roll playback, tempo control and A/B practice looping. Everything runs locally in your browser — no upload, account or install."}},{"@type":"Question","name":"Who composed Ode to Joy?","acceptedAnswer":{"@type":"Answer","text":"Ode to Joy is Ludwig van Beethoven (Classical). It is in the public domain, so it can be freely arranged, performed and used."}},{"@type":"Question","name":"What key is Ode to Joy usually played in?","acceptedAnswer":{"@type":"Answer","text":"This arrangement is written in D major. The demo above uses that key so you can hear the melody as traditionally performed."}},{"@type":"Question","name":"Is a MIDI file version of Ode to Joy available?","acceptedAnswer":{"@type":"Answer","text":"Yes — a free single-track .mid of the melody above is generated from the same note data the demo plays: 30 notes, D major, 100 BPM. \"Open in piano roll\" loads it into the main player, or download it and drop it into any DAW or sequencer."}}]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <style>
       .song-page{max-width:960px;margin:0 auto;padding:64px 24px 90px}
@@ -33,7 +33,7 @@
       .song-stats{display:flex;gap:26px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:34px;flex-wrap:wrap}
       .song-stats b{color:var(--ink);font-weight:600}
       .demo-shell{background:#242525;border-radius:14px;padding:26px;margin-bottom:40px}
-      #demoCanvas{width:100%;height:220px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#363a35 27px);border-radius:8px;display:block}
+      #demoCanvas{position:static;left:auto;right:auto;top:auto;width:100%;max-width:100%;height:220px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#363a35 27px);border-radius:8px;display:block}
       .demo-controls{display:flex;align-items:center;gap:18px;margin-top:16px;flex-wrap:wrap}
       .demo-play{width:46px;height:46px;border-radius:50%;background:var(--coral);border:0;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 0 0 5px rgba(231,109,82,.14)}
       .demo-progress{flex:1;accent-color:var(--coral);min-width:180px}
@@ -50,7 +50,18 @@
       .song-nav a:hover{text-decoration:underline}
       .back-home{display:inline-block;margin-bottom:26px;font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none}
       .back-home:hover{color:var(--coral)}
-      @media(max-width:700px){.faq-grid{grid-template-columns:1fr;gap:20px}.song-nav{flex-direction:column;gap:10px}}
+      .demo-actions{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+      .demo-btn{font:11px var(--mono);letter-spacing:.04em;color:#fff;background:var(--coral);padding:10px 15px;border-radius:8px;text-decoration:none;margin-top:0;display:inline-block}
+      .demo-btn-ghost{background:transparent;border:1px solid var(--coral);color:var(--coral)}
+      .related-songs{margin-top:46px}
+      .related-songs h2{font-size:24px;letter-spacing:-.04em;margin:0 0 8px}
+      .related-sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 18px;max-width:640px}
+      .related-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      .related-card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;background:#fff;transition:.15s}
+      .related-card:hover{border-color:var(--coral);transform:translateY(-2px)}
+      .related-card-title{display:block;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:4px}
+      .related-card-meta{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.05em}
+      @media(max-width:700px){.faq-grid{grid-template-columns:1fr;gap:20px}.song-nav{flex-direction:column;gap:10px}.related-cards{grid-template-columns:1fr}.demo-btn{padding:15px 18px;flex:1 1 100%;text-align:center}}
     </style>
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K34XB9WJ"></script>
@@ -74,8 +85,8 @@
         <div class="song-stats">
           <span>Key <b>D major</b></span>
           <span>Tempo <b>100 BPM</b></span>
-          <span>Duration <b>6.8s</b></span>
-          <span>Melody <b>14 notes</b></span>
+          <span>Duration <b>19.2s</b></span>
+          <span>Melody <b>30 notes</b></span>
         </div>
 
         <section class="demo-shell" aria-label="Ode to Joy demo player">
@@ -85,7 +96,11 @@
             <input class="demo-progress" id="demoProgress" type="range" min="0" max="100" value="0" aria-label="Seek" />
             <span class="demo-time" id="demoTime">0:00</span>
           </div>
-          <div class="demo-hint">◇ Plays in your browser — no upload, no account, 100% local</div>
+          <div class="demo-hint">◇ 30 notes · 19.2s · plays in your browser — no upload, no account, 100% local</div>
+          <div class="demo-actions">
+            <a class="demo-btn" href="/songs/ode-to-joy/melody.mid" download="ode-to-joy.mid">↓ Download MIDI (.mid)</a>
+            <a class="demo-btn demo-btn-ghost" href="/?mid=/songs/ode-to-joy/melody.mid&amp;name=Ode%20to%20Joy#player">Open in piano roll →</a>
+          </div>
         </section>
 
         <article class="song-body">
@@ -93,14 +108,14 @@
           <p>Ode to Joy is one of the most beloved public-domain melodies available to play online. Ode to Joy is the choral finale of Beethoven's Symphony No. 9 in D minor, Op. 125, completed in 1824. The melody is based on &quot;An die Freude&quot; (To Joy), a poem by Friedrich Schiller written in 1785. Beethoven's setting has become one of the most recognized melodies in Western music. It serves as the anthem of the European Union and is performed annually at the Proms Last Night. The theme appears in the final movement after the orchestra builds through the preceding three movements.</p>
           <p>As a public-domain composition, Ode to Joy can be freely performed, arranged, and studied by musicians of all levels. The melody has endured for generations because of its memorable contour and emotional resonance.</p>
           <h2>Musical structure and analysis</h2>
-          <p>This arrangement is written in D major at 100 BPM. The theme is a simple, hymn-like melody in D major with a two-part structure. The first phrase ascends stepwise (F♯–G–A–B–A–G–F♯–E–D) creating a sense of rising optimism. The second phrase mirrors this with a gentle descent. The melody is designed to be singable by a full choir, which is why it translates so naturally to any instrument.</p>
+          <p>This arrangement is written in D major at 100 BPM. The theme is a simple, hymn-like melody in D major built from four-bar phrases. The first phrase rises stepwise to its peak on A (F♯–F♯–G–A, then A–G–F♯–E), and the second answers from the tonic upward and settles back on it (D–D–E–F♯, then F♯–E–E). Beethoven repeats these two phrases with a one-note variation instead of adding new material, which is why the whole theme is so easy to remember. The melody was written to be singable by a full choir, which is why it translates so naturally to any instrument.</p>
           <h2>Difficulty level and practice tips</h2>
-          <p>Beginner. The melody uses primarily stepwise motion within a narrow range (D4 to D5), making it comfortable for the right hand. The rhythm is straightforward quarter notes and half notes. An ideal first piece for piano students learning to read music.</p>
+          <p>Beginner. The melody moves almost entirely by step within a narrow range (D4 to A4), making it comfortable for the right hand. The rhythm is steady quarter notes and half notes, with only a handful of dotted descents (A–G, F♯–E, E–D) to smooth out. An ideal first piece for piano students learning to read music.</p>
           <p>Play the melody hands separately first, focusing on even tone and steady rhythm. Once comfortable, add simple left-hand whole notes on the root (D) and dominant (A). Try transposing to other keys — the stepwise pattern is the same in every key. Use our MIDI player's tempo control to slow down and practice clean finger transitions.</p>
           <h2>Did you know?</h2>
           <p>Beethoven was completely deaf when he conducted the premiere of the Ninth Symphony on May 7, 1824, in Vienna. He stood on stage beating time, unaware that the audience was applauding behind him. A soloist had to turn him around so he could see the ovation.</p>
           <h2>Play Ode to Joy in MIDI Player Online</h2>
-          <p>The demo above plays a simplified single-line melody so you can hear the tune instantly. To explore the full piece with a piano roll visualization, multi-track view, adjustable tempo control and A/B practice looping, load your own MIDI file into the main <a href="/" style="color:var(--coral)">Online MIDI Player</a>. Everything runs locally in your browser — no upload, no account, no install required. You can also browse our <a href="/songs/" style="color:var(--coral)">collection of 50 public-domain songs</a> with built-in demo players.</p>
+          <p>The demo above plays the single-line MIDI arrangement of Ode to Joy — 30 notes in D major at 100 BPM, generated from the same <a href="/songs/ode-to-joy/melody.mid" style="color:var(--coral)">melody.mid</a> you can download. Use "Open in piano roll" to load it into the main <a href="/" style="color:var(--coral)">Online MIDI Player</a> for note-by-note visualization, adjustable tempo and A/B practice looping. Everything runs locally in your browser — no upload, no account, no install required. You can also browse our <a href="/songs/" style="color:var(--coral)">collection of 50 public-domain songs</a> and the <a href="/songs/public-domain/" style="color:var(--coral)">Public Domain MIDI</a>. For the file itself: <a href="/midi-viewer/" style="color:var(--coral)">MIDI viewer</a>, <a href="/midi-keyboard-online/" style="color:var(--coral)">online MIDI keyboard</a>, <a href="/midi-to-piano-sheet/" style="color:var(--coral)">MIDI to piano sheet</a> — all in the browser, nothing uploaded.</p>
           <h2>Frequently asked questions</h2>
           <div class="faq-grid">
 
@@ -114,9 +129,41 @@
       <p>This arrangement is written in D major. The demo above uses that key so you can hear the melody as traditionally performed.</p>
 
       <h3>Is a MIDI file version of Ode to Joy available?</h3>
-      <p>Instead of downloading a file, you can hear the melody right here with the built-in player. To practice it, set a slow tempo and use the A/B loop to repeat a section. You can also export or record any MIDI you play from the main MIDI Player Online player.</p>
+      <p>Yes — a free single-track .mid of the melody above is generated from the same note data the demo plays: 30 notes, D major, 100 BPM. &quot;Open in piano roll&quot; loads it into the main player, or download it and drop it into any DAW or sequencer.</p>
           </div>
         </article>
+
+        <section class="related-songs" aria-label="Related songs">
+          <h2>Related songs</h2>
+          <p class="related-sub">Chosen because they share Ludwig van Beethoven, the key of D major, the beginner level, or a collection with Ode to Joy.</p>
+          <div class="related-cards">
+
+          <a class="related-card" href="/songs/auld-lang-syne/">
+            <span class="related-card-title">Auld Lang Syne</span>
+            <span class="related-card-meta">Traditional Scottish song · D major · beginner</span>
+          </a>
+          <a class="related-card" href="/songs/fur-elise/">
+            <span class="related-card-title">Für Elise</span>
+            <span class="related-card-meta">Ludwig van Beethoven · A minor · beginner to intermediate</span>
+          </a>
+          <a class="related-card" href="/songs/moonlight-sonata/">
+            <span class="related-card-title">Moonlight Sonata (First Movement)</span>
+            <span class="related-card-meta">Ludwig van Beethoven · C♯ minor · intermediate</span>
+          </a>
+          <a class="related-card" href="/songs/beethoven-fifth-opening/">
+            <span class="related-card-title">Beethoven's Fifth — Opening Motif</span>
+            <span class="related-card-meta">Ludwig van Beethoven (1808) · C minor · beginner</span>
+          </a>
+          <a class="related-card" href="/songs/brahms-lullaby/">
+            <span class="related-card-title">Brahms' Lullaby</span>
+            <span class="related-card-meta">Johannes Brahms (1868) · C major · beginner</span>
+          </a>
+          <a class="related-card" href="/songs/canon-in-d/">
+            <span class="related-card-title">Canon in D</span>
+            <span class="related-card-meta">Johann Pachelbel · D major · beginner to intermediate</span>
+          </a>
+          </div>
+        </section>
 
         <nav class="song-nav">
           <span><a href="/songs/fur-elise/">← Für Elise</a></span>
@@ -124,10 +171,10 @@
         </nav>
         <div class="ad-slot" aria-hidden="true"></div>
       </main>
-      <footer><span>MIDI Player Online · play MIDI files online</span><span>100% local · free · no account · <a href="/privacy.html">Privacy</a></span></footer>
+      <footer><span>MIDI Player Online · play MIDI files online</span><span>100% local · free · no account · <a href="/privacy/">Privacy</a></span></footer>
     </div>
     <script>
-      window.TRACK_DATA = {"title":"Ode to Joy","bpm":100,"notes":[[0,62,0.75],[0.75,62,0.75],[1.5,63,0.75],[1.5,67,0.75],[3,67,0.75],[3.75,65,0.75],[4.5,64,0.75],[5.25,63,0.75],[6,62,0.75],[6.75,60,0.75],[7.5,60,0.75],[8.25,64,0.75],[9,62,0.75],[9.75,60,1.5]]};
+      window.TRACK_DATA = {"title":"Ode to Joy","bpm":100,"notes":[[0,66,1],[1,66,1],[2,67,1],[3,69,1],[4,69,1.5],[5.5,67,0.5],[6,66,1],[7,64,1],[8,62,1],[9,62,1],[10,64,1],[11,66,1],[12,66,1.5],[13.5,64,0.5],[14,64,2],[16,66,1],[17,66,1],[18,67,1],[19,69,1],[20,69,1.5],[21.5,67,0.5],[22,66,1],[23,64,1],[24,62,1],[25,62,1],[26,64,1],[27,66,1],[28,64,1.5],[29.5,62,0.5],[30,62,2]]};
     </script>
     <script src="/songs/demo-player.js"></script>
     <script src="/ads.js" defer></script>

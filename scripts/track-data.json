@@ -120,78 +120,158 @@
       "notes": [
         [
           0,
-          62,
-          0.75
+          66,
+          1
         ],
         [
-          0.75,
-          62,
-          0.75
+          1,
+          66,
+          1
         ],
         [
-          1.5,
-          63,
-          0.75
-        ],
-        [
-          1.5,
+          2,
           67,
-          0.75
+          1
         ],
         [
           3,
+          69,
+          1
+        ],
+        [
+          4,
+          69,
+          1.5
+        ],
+        [
+          5.5,
           67,
-          0.75
-        ],
-        [
-          3.75,
-          65,
-          0.75
-        ],
-        [
-          4.5,
-          64,
-          0.75
-        ],
-        [
-          5.25,
-          63,
-          0.75
+          0.5
         ],
         [
           6,
-          62,
-          0.75
+          66,
+          1
         ],
         [
-          6.75,
-          60,
-          0.75
-        ],
-        [
-          7.5,
-          60,
-          0.75
-        ],
-        [
-          8.25,
+          7,
           64,
-          0.75
+          1
+        ],
+        [
+          8,
+          62,
+          1
         ],
         [
           9,
           62,
-          0.75
+          1
         ],
         [
-          9.75,
-          60,
+          10,
+          64,
+          1
+        ],
+        [
+          11,
+          66,
+          1
+        ],
+        [
+          12,
+          66,
           1.5
+        ],
+        [
+          13.5,
+          64,
+          0.5
+        ],
+        [
+          14,
+          64,
+          2
+        ],
+        [
+          16,
+          66,
+          1
+        ],
+        [
+          17,
+          66,
+          1
+        ],
+        [
+          18,
+          67,
+          1
+        ],
+        [
+          19,
+          69,
+          1
+        ],
+        [
+          20,
+          69,
+          1.5
+        ],
+        [
+          21.5,
+          67,
+          0.5
+        ],
+        [
+          22,
+          66,
+          1
+        ],
+        [
+          23,
+          64,
+          1
+        ],
+        [
+          24,
+          62,
+          1
+        ],
+        [
+          25,
+          62,
+          1
+        ],
+        [
+          26,
+          64,
+          1
+        ],
+        [
+          27,
+          66,
+          1
+        ],
+        [
+          28,
+          64,
+          1.5
+        ],
+        [
+          29.5,
+          62,
+          0.5
+        ],
+        [
+          30,
+          62,
+          2
         ]
       ],
       "background": "Ode to Joy is the choral finale of Beethoven's Symphony No. 9 in D minor, Op. 125, completed in 1824. The melody is based on \"An die Freude\" (To Joy), a poem by Friedrich Schiller written in 1785. Beethoven's setting has become one of the most recognized melodies in Western music. It serves as the anthem of the European Union and is performed annually at the Proms Last Night. The theme appears in the final movement after the orchestra builds through the preceding three movements.",
-      "structure": "The theme is a simple, hymn-like melody in D major with a two-part structure. The first phrase ascends stepwise (F♯–G–A–B–A–G–F♯–E–D) creating a sense of rising optimism. The second phrase mirrors this with a gentle descent. The melody is designed to be singable by a full choir, which is why it translates so naturally to any instrument.",
-      "difficulty": "Beginner. The melody uses primarily stepwise motion within a narrow range (D4 to D5), making it comfortable for the right hand. The rhythm is straightforward quarter notes and half notes. An ideal first piece for piano students learning to read music.",
+      "structure": "The theme is a simple, hymn-like melody in D major built from four-bar phrases. The first phrase rises stepwise to its peak on A (F♯–F♯–G–A, then A–G–F♯–E), and the second answers from the tonic upward and settles back on it (D–D–E–F♯, then F♯–E–E). Beethoven repeats these two phrases with a one-note variation instead of adding new material, which is why the whole theme is so easy to remember. The melody was written to be singable by a full choir, which is why it translates so naturally to any instrument.",
+      "difficulty": "Beginner. The melody moves almost entirely by step within a narrow range (D4 to A4), making it comfortable for the right hand. The rhythm is steady quarter notes and half notes, with only a handful of dotted descents (A–G, F♯–E, E–D) to smooth out. An ideal first piece for piano students learning to read music.",
       "practiceTips": "Play the melody hands separately first, focusing on even tone and steady rhythm. Once comfortable, add simple left-hand whole notes on the root (D) and dominant (A). Try transposing to other keys — the stepwise pattern is the same in every key. Use our MIDI player's tempo control to slow down and practice clean finger transitions.",
       "funFact": "Beethoven was completely deaf when he conducted the premiere of the Ninth Symphony on May 7, 1824, in Vienna. He stood on stage beating time, unaware that the audience was applauding behind him. A soloist had to turn him around so he could see the ovation."
     },
@@ -450,62 +530,157 @@
       "notes": [
         [
           0,
-          62,
+          57,
           1
         ],
         [
           1,
-          60,
-          1
-        ],
-        [
-          2,
           62,
-          0.5
+          1.5
         ],
         [
           2.5,
-          64,
+          61,
           0.5
         ],
         [
           3,
-          65,
-          1
-        ],
-        [
-          4,
-          65,
-          0.5
-        ],
-        [
-          4.5,
-          64,
-          0.5
-        ],
-        [
-          5,
           62,
           1
         ],
         [
-          6,
-          60,
+          4,
+          66,
           1
         ],
         [
+          5,
+          64,
+          1.5
+        ],
+        [
+          6.5,
+          62,
+          0.5
+        ],
+        [
           7,
-          59,
+          64,
           1
         ],
         [
           8,
+          66,
+          0.5
+        ],
+        [
+          8.5,
+          64,
+          0.5
+        ],
+        [
+          9,
+          62,
+          1.5
+        ],
+        [
+          10.5,
+          62,
+          0.5
+        ],
+        [
+          11,
+          66,
+          1
+        ],
+        [
+          12,
+          69,
+          1
+        ],
+        [
+          13,
+          71,
+          3
+        ],
+        [
+          16,
+          71,
+          1
+        ],
+        [
+          17,
+          69,
+          1.5
+        ],
+        [
+          18.5,
+          66,
+          0.5
+        ],
+        [
+          19,
+          66,
+          1
+        ],
+        [
+          20,
+          62,
+          1
+        ],
+        [
+          21,
+          64,
+          1.5
+        ],
+        [
+          22.5,
+          62,
+          0.5
+        ],
+        [
+          23,
+          64,
+          1
+        ],
+        [
+          24,
+          66,
+          0.5
+        ],
+        [
+          24.5,
+          64,
+          0.5
+        ],
+        [
+          25,
+          62,
+          1.5
+        ],
+        [
+          26.5,
+          59,
+          0.5
+        ],
+        [
+          27,
+          59,
+          1
+        ],
+        [
+          28,
           57,
-          2
+          1
+        ],
+        [
+          29,
+          62,
+          3
         ]
       ],
       "background": "Auld Lang Syne is a Scottish song synonymous with New Year's Eve celebrations worldwide. The lyrics were compiled by Robert Burns in 1788, based on older Scottish folk traditions. The title translates roughly as \"old long since\" or \"for the sake of old times.\" The melody we know today was first associated with Burns's words in 1799. The song asks whether old acquaintances and experiences should be forgotten, and urges remembering them with warmth.",
-      "structure": "The melody is in a simple strophic form — the same music repeats for each verse. It uses a pentatonic-like scale in D major with a range of just a ninth (D4 to E5). The phrasing follows a question-and-answer pattern: the first two lines rise (question), and the last two lines resolve downward (answer).",
+      "structure": "The melody is in a simple strophic form — the same music repeats for each verse. It leans on a pentatonic frame in D major (D, E, F♯, A, B), touched once by the leading tone C♯ as a passing note, and covers a modest thirteenth from A3 up to B4. The phrasing follows a question-and-answer pattern: the first two lines rise (question), and the last two lines resolve downward (answer).",
       "difficulty": "Beginner. The melody uses only notes from the D major scale with simple rhythms. The range is comfortable for most instruments. The main challenge is maintaining the characteristic swing feel of Scottish folk music.",
       "practiceTips": "Play the melody with a slight swing — the first beat of each pair should be slightly longer than the second. This gives it the authentic Scottish feel. Practice the rising phrases separately from the resolving phrases. The song is ideal for practicing phrasing and musical expression at a beginner level.",
       "funFact": "Auld Lang Syne is sung at the stroke of midnight in dozens of countries, though many singers know only the first verse and chorus. The full song has five verses, but the additional verses are rarely performed. In Scotland, it is traditional to cross your arms during the final chorus."
@@ -1216,22 +1391,12 @@
         [
           0,
           62,
-          0.5
-        ],
-        [
-          0.5,
-          67,
-          0.5
+          1
         ],
         [
           1,
           67,
-          0.5
-        ],
-        [
-          1.5,
-          69,
-          0.5
+          1
         ],
         [
           2,
@@ -1240,68 +1405,258 @@
         ],
         [
           2.5,
-          66,
+          69,
           0.5
         ],
         [
           3,
-          64,
-          1.5
-        ],
-        [
-          4.5,
-          72,
-          0.5
-        ],
-        [
-          5,
-          72,
-          0.5
-        ],
-        [
-          5.5,
-          71,
-          0.5
-        ],
-        [
-          6,
           67,
           0.5
         ],
         [
-          7,
-          64,
-          1.5
-        ],
-        [
-          8.5,
-          64,
-          0.5
-        ],
-        [
-          9,
-          64,
-          0.5
-        ],
-        [
-          9.5,
-          65,
-          0.5
-        ],
-        [
-          10,
-          67,
-          0.5
-        ],
-        [
-          11,
+          3.5,
           66,
           0.5
         ],
         [
-          11.5,
+          4,
           64,
-          1.5
+          1
+        ],
+        [
+          5,
+          64,
+          1
+        ],
+        [
+          6,
+          64,
+          1
+        ],
+        [
+          7,
+          69,
+          1
+        ],
+        [
+          8,
+          69,
+          0.5
+        ],
+        [
+          8.5,
+          71,
+          0.5
+        ],
+        [
+          9,
+          69,
+          0.5
+        ],
+        [
+          9.5,
+          67,
+          0.5
+        ],
+        [
+          10,
+          66,
+          1
+        ],
+        [
+          11,
+          62,
+          1
+        ],
+        [
+          12,
+          62,
+          1
+        ],
+        [
+          13,
+          71,
+          1
+        ],
+        [
+          14,
+          71,
+          0.5
+        ],
+        [
+          14.5,
+          72,
+          0.5
+        ],
+        [
+          15,
+          71,
+          0.5
+        ],
+        [
+          15.5,
+          69,
+          0.5
+        ],
+        [
+          16,
+          67,
+          1
+        ],
+        [
+          17,
+          64,
+          1
+        ],
+        [
+          18,
+          62,
+          0.5
+        ],
+        [
+          18.5,
+          62,
+          0.5
+        ],
+        [
+          19,
+          64,
+          1
+        ],
+        [
+          20,
+          69,
+          1
+        ],
+        [
+          21,
+          66,
+          1
+        ],
+        [
+          22,
+          67,
+          2
+        ],
+        [
+          24,
+          62,
+          1
+        ],
+        [
+          25,
+          67,
+          1
+        ],
+        [
+          26,
+          67,
+          1
+        ],
+        [
+          27,
+          67,
+          1
+        ],
+        [
+          28,
+          66,
+          2
+        ],
+        [
+          30,
+          66,
+          1
+        ],
+        [
+          31,
+          67,
+          1
+        ],
+        [
+          32,
+          66,
+          1
+        ],
+        [
+          33,
+          64,
+          1
+        ],
+        [
+          34,
+          62,
+          2
+        ],
+        [
+          36,
+          69,
+          1
+        ],
+        [
+          37,
+          71,
+          1
+        ],
+        [
+          38,
+          69,
+          0.5
+        ],
+        [
+          38.5,
+          69,
+          0.5
+        ],
+        [
+          39,
+          67,
+          0.5
+        ],
+        [
+          39.5,
+          67,
+          0.5
+        ],
+        [
+          40,
+          74,
+          1
+        ],
+        [
+          41,
+          62,
+          1
+        ],
+        [
+          42,
+          62,
+          0.5
+        ],
+        [
+          42.5,
+          62,
+          0.5
+        ],
+        [
+          43,
+          64,
+          1
+        ],
+        [
+          44,
+          69,
+          1
+        ],
+        [
+          45,
+          66,
+          1
+        ],
+        [
+          46,
+          67,
+          2
         ]
       ],
       "background": "We Wish You a Merry Christmas is a traditional English West Country carol dating to the 16th century. It originated from the British custom of wealthy households giving Christmas treats to carolers on Christmas Eve — the song's demands for \"figgy pudding\" and refusal to leave until receiving some reflect this tradition. The melody was first published in 1935 by Arthur Warrell, though the tune and words had been passed down orally for centuries in the western counties of England.",

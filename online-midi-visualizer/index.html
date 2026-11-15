@@ -23,24 +23,22 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"WebApplication","name":"Online MIDI Visualizer","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Visualize MIDI files in real time with piano roll animation. Free, no upload, 100% local.","url":"https://midiplayeronline.com/online-midi-visualizer/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
         "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
-        "datePublished": "2024-01-15",
-        "dateModified": "2026-11-07"}
+        "datePublished": "2026-08-06",
+        "dateModified":"2026-11-15"}
     </script>
-    <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-        {"@type":"Question","name":"What is an online MIDI visualizer?","acceptedAnswer":{"@type":"Answer","text":"An online MIDI visualizer is a web-based tool that takes a MIDI file and renders its notes as a real-time visual animation — typically a scrolling piano roll where each note appears as a colored bar moving across the screen in sync with playback. Unlike a static image, a visualizer animates the notes as the music plays, giving you a dynamic, engaging view of the arrangement."}},
-        {"@type":"Question","name":"How does a MIDI visualizer work?","acceptedAnswer":{"@type":"Answer","text":"A MIDI visualizer reads the note data from a .mid file — pitch, start time, duration, and channel — and draws each note as a rectangle on an HTML5 Canvas. During playback, the canvas scrolls horizontally to follow the music, with a playhead line showing the current position. Notes are color-coded by track or channel so you can distinguish instruments visually."}},
-        {"@type":"Question","name":"Can I use a MIDI visualizer for performances or videos?","acceptedAnswer":{"@type":"Answer","text":"Yes. Many musicians and content creators use MIDI visualizers to create engaging videos of their music. The scrolling piano roll is visually appealing and helps viewers follow the melody. You can screen-record the visualizer while it plays your MIDI file, then add the audio in post-production for a polished result."}},
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":"What is an online MIDI visualizer?","acceptedAnswer":{"@type":"Answer","text":"An online MIDI visualizer is a web-based tool that takes a MIDI file and renders its notes as a real-time visual animation — typically a scrolling piano roll where each note appears as a colored bar moving across the screen in sync with playback. Unlike a static image, a visualizer animates the notes as the music plays."}},
+        {"@type":"Question","name":"How does a MIDI visualizer work?","acceptedAnswer":{"@type":"Answer","text":"A MIDI visualizer reads the note data from a .mid file — pitch, start time, duration, and channel — and draws each note as a rectangle on an HTML5 Canvas. During playback, the canvas scrolls to follow the music, with a playhead line showing the current position. Notes are color-coded by track so you can distinguish instruments visually."}},
+        {"@type":"Question","name":"Can I use a MIDI visualizer for performances or videos?","acceptedAnswer":{"@type":"Answer","text":"Yes. Many musicians and content creators use MIDI visualizers to create engaging videos. The scrolling piano roll is visually appealing and helps viewers follow the melody. You can screen-record the visualizer while it plays your MIDI file, then add the audio in post-production."}},
         {"@type":"Question","name":"Is this MIDI visualizer free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The online MIDI visualizer is completely free with no account required, no usage limits, and no watermarks. Your MIDI files are processed locally in your browser — nothing is uploaded."}}
-      ]}
-    </script>
+      ]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <style>
       .tool-page{max-width:960px;margin:0 auto;padding:64px 24px 90px}
       .tool-page h1{font-size:clamp(34px,4.5vw,52px);letter-spacing:-.06em;margin:8px 0 10px;font-weight:800}
       .tool-page .lead{color:#5f5c55;font-size:16px;line-height:1.8;max-width:680px;margin-bottom:36px}
       .viz-shell{background:#1a1b1b;border-radius:14px;padding:26px;margin-bottom:44px;position:relative;overflow:hidden}
-      #vizCanvas{width:100%;height:300px;border-radius:8px;display:block;background:#111}
+      #vizCanvas{position:static;left:auto;right:auto;top:auto;width:100%;max-width:100%;height:300px;border-radius:8px;display:block;background:#111}
       .viz-controls{display:flex;align-items:center;gap:18px;margin-top:16px;flex-wrap:wrap}
       .viz-play{width:46px;height:46px;border-radius:50%;background:var(--coral);border:0;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 0 0 5px rgba(231,109,82,.14)}
       .viz-progress{flex:1;accent-color:var(--coral);min-width:180px}
@@ -146,7 +144,7 @@
           </nav>
         </article>
       </main>
-      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="/privacy.html">Privacy</a></footer>
+      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="/privacy/">Privacy</a></footer>
     </div>
     <script>
     (function(){
@@ -195,9 +193,14 @@
       function play(){if(!ensureAudio())return;playStart=performance.now()-elapsed*1000;schedule(elapsed);playing=true;btn.textContent='Ⅱ';raf=requestAnimationFrame(tick)}
       function stop(){playing=false;cancelAnimationFrame(raf);btn.textContent='▶'}
       btn.addEventListener('click',function(){if(playing)stop();else{if(elapsed>=duration)elapsed=0;play()}});
-      range.addEventListener('input',function(){elapsed=(Number(range.value)/100)*duration;timeEl.textContent=fmt(elapsed)+' / '+fmt(duration);if(playing)schedule(elapsed);draw()});
+      range.addEventListener('input',function(){elapsed=(Number(range.value)/100)*duration;timeEl.textContent=fmt(elapsed)+' / '+fmt(duration);if(playing){playStart=performance.now()-elapsed*1000;schedule(elapsed)}draw()});
       chooseBtn.addEventListener('click',function(){fileInput.click()});
-      fileInput.addEventListener('change',function(e){var file=e.target.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(ev){parseMidi(new Uint8Array(ev.target.result))};reader.readAsArrayBuffer(file)});
+      function readFile(file){if(!file)return;var reader=new FileReader();reader.onload=function(ev){parseMidi(new Uint8Array(ev.target.result))};reader.readAsArrayBuffer(file)}
+      fileInput.addEventListener('change',function(e){readFile(e.target.files[0])});
+      var vizShell=document.querySelector('.viz-shell');
+      vizShell.addEventListener('dragover',function(e){e.preventDefault();vizShell.style.outline='2px dashed var(--coral)'});
+      vizShell.addEventListener('dragleave',function(){vizShell.style.outline=''});
+      vizShell.addEventListener('drop',function(e){e.preventDefault();vizShell.style.outline='';readFile(e.dataTransfer.files[0])});
       document.querySelectorAll('.viz-modes button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.viz-modes button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');mode=b.dataset.mode;draw()})});
       function parseMidi(data){try{var pos=0;function read(n){var r=data.slice(pos,pos+n);pos+=n;return r}function readU16(){var v=(data[pos]<<8)|data[pos+1];pos+=2;return v}function readU32(){var v=((data[pos]<<24)|(data[pos+1]<<16)|(data[pos+2]<<8)|data[pos+3])>>>0;pos+=4;return v}function readVarLen(){var v=0,b;do{b=data[pos++];v=(v<<7)|(b&0x7f)}while(b&0x80);return v}var header=read(4);if(String.fromCharCode.apply(null,header)!=='MThd')return;var hLen=readU32(),format=readU16(),nTracks=readU16(),division=readU16(),ticksPerBeat=division;notes=[];var maxEnd=0;for(var t=0;t<nTracks;t++){var chunkType=read(4),chunkLen=readU32(),endPos=pos+chunkLen;if(String.fromCharCode.apply(null,chunkType)!=='MTrk'){pos=endPos;continue}var absTick=0,lastStatus=0;while(pos<endPos){var delta=readVarLen();absTick+=delta;var status=data[pos];if(status&0x80){lastStatus=status;pos++}else{status=lastStatus}var type=status&0xf0;if(type===0x90){var note=data[pos++],vel=data[pos++];if(vel>0){var startSec=(absTick/ticksPerBeat)*(60/bpm);notes.push({pitch:note,start:startSec,dur:0.25,track:t})}}else if(type===0x80)pos+=2;else if(type===0xa0||type===0xb0||type===0xe0)pos+=2;else if(type===0xc0||type===0xd0)pos+=1;else if(status===0xff){var metaType=data[pos++],mLen=readVarLen();pos+=mLen}else if(status===0xf0||status===0xf7){var sLen=readVarLen();pos+=sLen}else pos++}pos=endPos}if(notes.length>0){notes.forEach(function(n){maxEnd=Math.max(maxEnd,n.start+n.dur)});duration=maxEnd||1}else duration=1;elapsed=0;range.value=0;timeEl.textContent='0:00 / '+fmt(duration);draw()}catch(e){console.error('MIDI parse error',e)}}
       function resize(){var dpr=window.devicePixelRatio||1,rect=canvas.getBoundingClientRect();canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.scale(dpr,dpr);draw()}

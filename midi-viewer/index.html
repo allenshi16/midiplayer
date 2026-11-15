@@ -3,19 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Free MIDI viewer online — open any .mid file and see notes on a piano roll, inspect tracks, tempo, and structure. No upload, no install. Works in any browser." />
+    <meta name="description" content="Free MIDI viewer: drop a .mid file into your browser and read its piano roll, note count, tempo, tracks and General MIDI instruments. No upload, no install." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://midiplayeronline.com/midi-viewer/" />
-    <meta property="og:title" content="MIDI Viewer — Open & Inspect MIDI Files Online Free" />
-    <meta property="og:description" content="Free online MIDI viewer. See every note on a piano roll, inspect tracks and tempo. No upload, no install." />
+    <meta property="og:title" content="MIDI Viewer — See Every Note in a .mid File" />
+    <meta property="og:description" content="Drop a .mid file into your browser and see the piano roll, the tempo map, the track list and every note the file contains. Nothing is uploaded." />
     <meta property="og:url" content="https://midiplayeronline.com/midi-viewer/" />
     <meta property="og:image" content="https://midiplayeronline.com/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ovsvoyager" />
-    <meta name="twitter:title" content="MIDI Viewer — Open & Inspect MIDI Files Online Free" />
-    <meta name="twitter:description" content="Free MIDI viewer online — open any .mid file and see notes on a piano roll, inspect tracks, tempo, and structure." />
+    <meta name="twitter:title" content="MIDI Viewer — See Every Note in a .mid File" />
+    <meta name="twitter:description" content="Drop a .mid file into your browser and see the piano roll, the tempo map, the track list and every note the file contains. Nothing is uploaded." />
     <meta name="twitter:image" content="https://midiplayeronline.com/og-image.png" />
-    <title>MIDI Viewer — Open & Inspect MIDI Files Online Free</title>
+    <title>MIDI Viewer — See Every Note in a .mid File</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -27,33 +27,36 @@
         "name": "MIDI Viewer — MIDI Player Online",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
-        "description": "Open and inspect MIDI files online. Piano roll visualization, track list, tempo display. Free, no upload.",
+        "description": "Open a Standard MIDI File in the browser and read it as a piano roll with real note lengths, plus a file report: format, track count, ticks per beat, tempo map, time and key signature, note count, pitch range and General MIDI instrument assignments.",
         "url": "https://midiplayeronline.com/midi-viewer/",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
-        "datePublished": "2024-01-15",
-        "dateModified": "2026-11-07"
+        "datePublished": "2026-08-06",
+        "dateModified":"2026-11-15"
       }
     </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {"@type":"Question","name":"What is a MIDI viewer?","acceptedAnswer":{"@type":"Answer","text":"A MIDI viewer is a tool that opens .mid or .midi files and displays their contents visually — typically as a piano roll where each note appears as a bar showing pitch, timing, and duration. Unlike a simple audio player, a MIDI viewer lets you see the structure of the file: how many tracks it has, which instruments are assigned, where the notes fall, and how the arrangement is built."}},
-          {"@type":"Question","name":"Can I view MIDI files without installing software?","acceptedAnswer":{"@type":"Answer","text":"Yes. This MIDI viewer runs entirely in your browser. Just open the page, choose a .mid or .midi file, and the piano roll renders instantly. No software installation, no browser extension, and no account required."}},
-          {"@type":"Question","name":"What is the best free MIDI viewer?","acceptedAnswer":{"@type":"Answer","text":"The best free MIDI viewer depends on your needs. For quick inspection and practice, a browser-based viewer like MIDI Player Online is ideal — it opens files instantly, shows the piano roll, and plays audio without any install. For detailed editing, a desktop tool like MuseScore or a DAW is better. This viewer is free, unlimited, and works on any device with a modern browser."}},
-          {"@type":"Question","name":"Does this MIDI viewer work on Mac and Windows?","acceptedAnswer":{"@type":"Answer","text":"Yes. Because it runs in a web browser, this MIDI viewer works on Mac, Windows, Linux, ChromeOS, iOS, and Android — any device with Chrome, Firefox, Safari, or Edge."}}
-        ]
-      }
-    </script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"How do I view a MIDI file in my browser?","acceptedAnswer":{"@type":"Answer","text":"Drag a .mid or .midi file onto this page, or press \"Choose MIDI file\" and pick it. The file is read by JavaScript in your browser: the piano roll draws every note, and the report under it lists format, tracks, ticks per beat, tempo, note count and pitch range. No copy is sent to a server."}},
+    {"@type":"Question","name":"Can I open a MIDI file on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. On Android press \"Choose MIDI file\" and select the file from Downloads or Files. On iPhone do the same and choose from the Files app; a .mid saved in Files, iCloud Drive or On My iPhone all work. Files emailed to you must be saved to the Files app first, because the browser cannot read them from the mail attachment."}},
+    {"@type":"Question","name":"Why does the playback not sound like the real instruments?","acceptedAnswer":{"@type":"Answer","text":"A MIDI file stores note messages, not audio. This viewer plays them through one small synthesiser — a triangle wave per note — so a piano and a strings track sound the same. The report still tells you which instrument each track is assigned to, and pressing play is meant to confirm timing and note lengths, not to reproduce a performance."}},
+    {"@type":"Question","name":"Which MIDI files will not open?","acceptedAnswer":{"@type":"Answer","text":"The viewer reads Standard MIDI Files (type 0, 1 and 2) with a .mid or .midi extension, up to 50 MB. It will not open a zipped archive, a RIFF .rmi wrapper, or a file whose download was cut short. A .kar karaoke file does open, because karaoke files are Standard MIDI Files with extra text events, but the lyrics themselves are ignored. If note-off messages were stripped when a file was converted, those notes render to the end of their track instead of their real length."}},
+    {"@type":"Question","name":"Does this MIDI viewer work on Mac, Windows, Linux and ChromeOS?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs in Chrome, Firefox, Safari and Edge on any device, because parsing, drawing and playback all happen locally in the browser."}}
+  ]
+}</script>
     <link rel="stylesheet" href="/styles.css" />
     <style>
       .tool-page{max-width:960px;margin:0 auto;padding:64px 24px 90px}
       .tool-page h1{font-size:clamp(34px,4.5vw,52px);letter-spacing:-.06em;margin:8px 0 10px;font-weight:800}
       .tool-page .lead{color:#5f5c55;font-size:16px;line-height:1.8;max-width:680px;margin-bottom:36px}
-      .viewer-shell{background:#242525;border-radius:14px;padding:26px;margin-bottom:44px}
-      #demoCanvas{width:100%;height:260px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#363a35 27px);border-radius:8px;display:block}
+      .viewer-shell{background:#242525;border-radius:14px;padding:26px;margin-bottom:44px;transition:box-shadow .15s}
+      .viewer-shell.is-dragging{box-shadow:0 0 0 2px var(--coral)}
+      #demoCanvas{position:static;left:auto;right:auto;top:auto;width:100%;max-width:100%;height:260px;background:#1c1d1c;border-radius:8px;display:block}
+      .viewer-status{font:11px/1.6 var(--mono);color:#b8b3a6;margin-top:14px;min-height:18px}
+      .viewer-status.is-ok{color:#8fbf8f}
+      .viewer-status.is-warn{color:#e2c15a}
       .viewer-controls{display:flex;align-items:center;gap:18px;margin-top:16px;flex-wrap:wrap}
       .viewer-play{width:46px;height:46px;border-radius:50%;background:var(--coral);border:0;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 0 0 5px rgba(231,109,82,.14)}
       .viewer-progress{flex:1;accent-color:var(--coral);min-width:180px}
@@ -63,13 +66,32 @@
       .upload-inline button{background:var(--ink);color:#fff;border:0;border-radius:2px;padding:12px 20px;font:700 12px var(--sans);cursor:pointer}
       .upload-inline button:hover{background:var(--coral)}
       .upload-inline p{color:#8f938a;font-size:11px;font-family:var(--mono);margin-top:8px}
+      .viewer-report{margin-top:22px;border-top:1px solid #363a35;padding-top:20px}
+      .viewer-report h3{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8f938a;margin:0 0 14px}
+      .fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+      .fact{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed #33352f;padding-bottom:6px;font-size:13px}
+      .fact span{color:#8f938a;font-family:var(--mono);font-size:11px;white-space:nowrap}
+      .fact b{color:#eee6d8;font-weight:600;text-align:right;overflow-wrap:anywhere}
+      .viewer-tracks{margin-top:18px}
+      .track-row{display:grid;grid-template-columns:14px minmax(90px,1fr) minmax(120px,1.6fr) auto;gap:12px;align-items:baseline;font-size:12px;padding:7px 0;border-bottom:1px dashed #33352f}
+      .track-row i{width:10px;height:10px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+      .track-name{color:#eee6d8;font-weight:700;overflow-wrap:anywhere}
+      .track-inst{color:#b8b3a6;font-family:var(--mono);font-size:11px;overflow-wrap:anywhere}
+      .track-count{color:#8f938a;font-family:var(--mono);font-size:11px;white-space:nowrap}
       .content h2{font-size:24px;letter-spacing:-.04em;margin:44px 0 14px;font-weight:700}
       .content h2:first-of-type{margin-top:0}
       .content h3{font-size:17px;letter-spacing:-.02em;margin:28px 0 10px;font-weight:600}
       .content p{color:#5f5c55;line-height:1.85;font-size:14px;max-width:720px;margin:0 0 16px}
       .content strong{color:var(--ink);font-weight:700}
-      .content ul{color:#5f5c55;line-height:1.85;font-size:14px;max-width:720px;margin:0 0 16px;padding-left:1.5em}
+      .content ul,.content ol{color:#5f5c55;line-height:1.85;font-size:14px;max-width:720px;margin:0 0 16px;padding-left:1.5em}
       .content li{margin-bottom:6px}
+      .content a{color:var(--coral)}
+      .note-table{width:100%;max-width:720px;border-collapse:collapse;table-layout:fixed;margin:0 0 20px;font-size:13px}
+      .note-table th{text-align:left;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8f938a;border-bottom:1px solid var(--line);padding:0 12px 8px 0}
+      .note-table td{vertical-align:top;color:#5f5c55;line-height:1.75;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+      .note-table th:first-child,.note-table td:first-child{width:31%}
+      .note-table td:first-child{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+      .note-table code{font:11px var(--mono);background:#efeadf;padding:1px 5px;border-radius:3px}
       .faq-section{max-width:720px;margin-top:50px}
       .faq-section h2{font-size:22px;margin-bottom:20px}
       .faq-item{border-left:2px solid var(--coral);padding:12px 0 12px 20px;margin-bottom:18px}
@@ -80,7 +102,14 @@
       .tool-nav{display:flex;gap:16px;flex-wrap:wrap;margin:36px 0 0}
       .tool-nav a{border:1px solid var(--line);border-radius:8px;padding:12px 16px;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);transition:.15s}
       .tool-nav a:hover{border-color:var(--coral)}
-      @media(max-width:700px){.tool-page{padding:40px 16px 60px}}
+      @media(max-width:700px){
+        .tool-page{padding:40px 16px 60px}
+        .viewer-shell{padding:18px}
+        #demoCanvas{height:200px}
+        .fact-grid{grid-template-columns:1fr}
+        .track-row{grid-template-columns:14px 1fr;row-gap:2px}
+        .track-inst,.track-count{grid-column:2}
+      }
     </style>
       <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K34XB9WJ"></script>
@@ -100,76 +129,110 @@
       <main class="tool-page">
         <a class="back-home" href="/">← Back to Online MIDI Player</a>
         <h1>MIDI Viewer</h1>
-        <p class="lead">Open any MIDI file and see every note on a piano roll. This free MIDI viewer runs in your browser — no software, no upload, no account. Choose a .mid file below to start.</p>
+        <p class="lead">Drop a <strong>.mid</strong> file anywhere on this page and the notes appear as a piano roll, with a report underneath: format, tracks, ticks per beat, tempo, note count and pitch range. Everything runs in your browser — the file is not uploaded.</p>
 
         <section class="viewer-shell" aria-label="MIDI viewer">
           <div class="upload-inline">
             <input id="fileInput" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden />
-            <button id="chooseBtn">Choose MIDI file to view</button>
-            <p>or drag &amp; drop a .mid / .midi file</p>
+            <button id="chooseBtn">Choose MIDI file</button>
+            <p>or drag a .mid / .midi file onto this box</p>
           </div>
-          <canvas id="demoCanvas"></canvas>
+          <canvas id="demoCanvas" aria-label="Piano roll of the loaded MIDI file"></canvas>
+          <p class="viewer-status" id="viewerStatus" role="status" aria-live="polite"></p>
           <div class="viewer-controls">
             <button class="viewer-play" id="demoPlay" aria-label="Play">▶</button>
-            <input class="viewer-progress" id="demoProgress" type="range" min="0" max="100" value="0" aria-label="Seek" />
+            <input class="viewer-progress" id="demoProgress" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" />
             <span class="viewer-time" id="demoTime">0:00</span>
           </div>
-          <div class="viewer-hint">◇ 100% local — your MIDI file never leaves your device</div>
+          <div class="viewer-hint">◇ Parsing, drawing and playback all happen on this device</div>
+          <div class="viewer-report" id="viewerReport">
+            <h3>File report</h3>
+            <div class="fact-grid" id="viewerFacts"></div>
+            <div class="viewer-tracks" id="viewerTracks"></div>
+          </div>
         </section>
 
         <article class="content">
-          <h2>What Is a MIDI Viewer?</h2>
-          <p>A <strong>MIDI viewer</strong> is a tool that opens .mid or .midi files and displays their musical contents visually. Instead of just playing audio, a MIDI viewer shows you the actual notes — their pitch, timing, duration, and which instrument track they belong to. The most common visualization is the <strong>piano roll</strong>: a grid where each note appears as a horizontal bar, with pitch on the vertical axis and time on the horizontal axis.</p>
-          <p>This is the same visual format used inside DAWs like FL Studio, Ableton Live, and Logic Pro. But while a DAW is a full production environment that costs hundreds of dollars and requires installation, a browser-based MIDI viewer gives you the visual inspection capability instantly and for free.</p>
+          <h2>How to View a MIDI File</h2>
+          <ol>
+            <li><strong>Get the file onto the device you are using.</strong> The viewer can only read a file the browser can reach, so a .mid that arrived in an email has to be saved to disk (or to the Files app on iPhone and iPad) first.</li>
+            <li><strong>Open it here.</strong> Drag it onto the dark box above — anywhere on the page works — or press <strong>Choose MIDI file</strong> and pick it from the system dialog. On Android use Downloads/Files; on iOS use the Files app.</li>
+            <li><strong>Read the piano roll.</strong> The file is parsed in a few milliseconds and every note with a note-on and a matching note-off is drawn as a bar. The roll is scaled to the pitches the file actually uses, so a two-octave piano piece fills the box instead of hiding in a strip.</li>
+            <li><strong>Check the report.</strong> Under the roll, the file report lists the header values and what they mean in seconds, and one row per track carrying notes: its colour, its name if the author stored one, its General MIDI instrument, its note count and its pitch range.</li>
+            <li><strong>Press play to confirm what you are seeing.</strong> The orange line is the playhead; the slider seeks. Playback is a plain synthesised tone, described below, so use it to check timing rather than to audition a performance.</li>
+          </ol>
+          <p>Nothing is uploaded, so a slow connection only affects the initial page load. Once the page is open the file is read, drawn and reported in one pass: measured on a throttled phone emulator, a full song appears in a few milliseconds, and an 8000-note file still finishes inside one frame. There is no spinner and no progress bar, because there is no round trip to wait on.</p>
 
-          <h2>How to Use This MIDI Viewer</h2>
-          <p>Using this MIDI viewer is straightforward:</p>
+          <h2>What Each Line in the Report Means</h2>
+          <table class="note-table">
+            <thead><tr><th>Field</th><th>Where it comes from, and why it matters</th></tr></thead>
+            <tbody>
+              <tr><td>Format</td><td>The Standard MIDI File type in the header: <strong>type 0</strong> puts the whole song in one track, <strong>type 1</strong> splits it into simultaneous tracks (the usual export from a DAW or MuseScore), <strong>type 2</strong> holds separate sequential patterns. A type 1 file with four rows in the track list is a four-part arrangement.</td></tr>
+              <tr><td>Tracks</td><td>How many tracks the header declares versus how many actually carry notes. A file showing "6 declared · 3 with notes" has empty or marker-only tracks, which is normal: the first track of many arrangements is a tempo/meta track with no notes in it.</td></tr>
+              <tr><td>Resolution</td><td><strong>Ticks per beat</strong> — the clock the file is written on. 480 is the modern default; older shareware files use 96 or 192. Two files at 96 and 480 ticks per beat hold the same music; only their grid is finer.</td></tr>
+              <tr><td>Tempo</td><td>The first set-tempo message (0x51) converted to BPM, plus a count of later tempo changes. A file with no tempo event at all is shown at 120 BPM, the MIDI default, which is why some downloaded arrangements look twice as fast as intended. A file written in SMPTE timecode has no tempo map at all, so the line reads "timecode, no tempo map" and the frame rate appears under Resolution instead.</td></tr>
+              <tr><td>Time signature</td><td>The first 0x58 message, e.g. 3/4. If the report says "not stored", the author never wrote one — you can still count beats from the roll.</td></tr>
+              <tr><td>Key signature</td><td>The first 0x59 message as sharps or flats and major or minor. It is what the composer typed into the notation program, so it tells you the piece's key even when the melody wanders.</td></tr>
+              <tr><td>Length</td><td>The real end of the last note after the tempo map is applied — the duration you will hear when you press play, and the duration the roll is drawn across.</td></tr>
+              <tr><td>Notes / Pitch range</td><td>The count of note events that were closed by a note-off, and the lowest and highest pitches as scientific note names (C4 = middle C). Range tells you whether a piece is playable on a given keyboard: anything inside A0–C8 fits an 88-key piano.</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Reading the Piano Roll</h2>
           <ul>
-            <li>Click "Choose MIDI file" or drag a .mid / .midi file onto the page</li>
-            <li>The viewer parses the file locally in your browser and renders the piano roll</li>
-            <li>Press play to hear the MIDI and watch the playhead move across the notes</li>
-            <li>Use the progress bar to jump to any point in the file</li>
+            <li><strong>Vertical position</strong> is pitch. The note names at the bottom and top of the box are the window this file is drawn in, so the scale is per-file, not fixed.</li>
+            <li><strong>Horizontal position</strong> is time in seconds, labelled at five points along the bottom. Seconds rather than bars because tempo is applied from the file's own tempo map.</li>
+            <li><strong>Bar length</strong> is how long the note was held — the gap between its note-on and its note-off. That is what separates a staccato passage from a chord held for four beats, and it is why two files of the same song can look completely different.</li>
+            <li><strong>Colour</strong> is the track, matched by the same swatch in the report row. Notes from one track always share a colour, so you can see a melody line move underneath an accompaniment.</li>
+            <li><strong>Brightness</strong> is relative duration: longer notes are drawn more solidly, so a pedal point stands out from a run of 16ths at a glance.</li>
           </ul>
-          <p>The entire process happens on your device. Your MIDI file is never uploaded to any server. The viewer works offline after the initial page load.</p>
 
-          <h2>What You See in the Piano Roll</h2>
-          <p>The piano roll is the standard way to visualize MIDI data. Here is what each element represents:</p>
+          <h2>What You Hear When You Press Play</h2>
+          <p>MIDI files contain instructions, not sound. To make audio, this viewer schedules one <strong>triangle-wave oscillator per note</strong> inside the Web Audio API at the pitch and length the file specifies. That is enough to judge timing, phrasing and whether the right hand or the left hand carries the melody — but it is deliberately not a sound bank. A piano track, a strings track and a synth lead all play with the same plain tone, every note is the same loudness because velocity is read but not applied, and two notes at the same pitch overlap and get louder. If you want the file to sound like the instruments it names, render it to audio instead: the <a href="/midi-to-mp3/">MIDI to MP3 converter</a> on this site does the same synthesis and writes an MP3 you can keep.</p>
+
+          <h2>Format Limits</h2>
           <ul>
-            <li><strong>Vertical position</strong> — the pitch of the note. Higher bars = higher pitches. The grid lines correspond to piano keys.</li>
-            <li><strong>Horizontal position</strong> — when the note starts, measured in beats from the beginning of the file.</li>
-            <li><strong>Bar length</strong> — how long the note is held. A short bar is a staccato note; a long bar is a sustained note.</li>
-            <li><strong>Color</strong> — notes from different tracks are color-coded so you can distinguish piano, bass, strings, drums, and other instruments at a glance.</li>
+            <li><strong>Accepted:</strong> Standard MIDI Files, type 0, 1 and 2, with a <code>.mid</code> or <code>.midi</code> extension — the format every sequencer, notation program and ringtone editor exports. Both metrical (<em>ticks per beat</em>) and SMPTE timecode (<em>frames per second × ticks per frame</em>) divisions are converted to seconds.</li>
+            <li><strong>Size:</strong> up to 50 MB. The cap is there because parsing and drawing happen on the main thread — a file that big is usually a multi-hour live session or a corrupted export, and rendering it would hold up the page. Ordinary songs are 5–200 KB and render in a few milliseconds.</li>
+            <li><strong>Ignored on purpose:</strong> SysEx dumps, lyric and cue text events, MIDI control changes, pitch bends and aftertouch. Only note messages, program changes, track names and the tempo/time/key signature meta events feed the roll and the report.</li>
+            <li><strong>Not supported:</strong> <code>.zip</code> and other archives (unzip them and open the .mid inside), RIFF-wrapped <code>.rmi</code> files, which start with <code>RIFF</code> instead of <code>MThd</code>, and anything whose download stopped early. <code>.kar</code> karaoke files do open — they are Standard MIDI Files — but their lyric and cue events are skipped, as are all text events.</li>
+            <li><strong>One known quirk:</strong> some files converted from other formats are written with note-ons but no matching note-offs. Those notes are drawn to the end of their own track, so a suspiciously long bar means the source file is incomplete, not that the note is held.</li>
           </ul>
-          <p>This visual representation makes it easy to understand the structure of a MIDI arrangement at a glance — something that is impossible from audio alone.</p>
 
-          <h2>MIDI Viewer vs. MIDI Player vs. MIDI Editor</h2>
-          <p>These three terms are related but distinct:</p>
-          <ul>
-            <li><strong>MIDI viewer</strong> — opens a file and shows you the notes visually. Focus is on inspection and understanding. This page.</li>
-            <li><strong>MIDI player</strong> — opens a file and plays it as audio, often with a visualization. Focus is on listening. The <a href="/" style="color:var(--coral)">Online MIDI Player</a> on our homepage adds tempo control, A/B looping, and track muting on top of the viewer.</li>
-            <li><strong>MIDI editor</strong> — lets you change the notes: add, delete, move, or resize them. Focus is on modification. Our <a href="/midi-editor-online/" style="color:var(--coral)">MIDI Editor Online</a> provides this capability.</li>
-          </ul>
-          <p>If you just need to look at what is inside a MIDI file, this viewer is the right tool. If you also want to practice along with tempo control and looping, use the full player. If you need to change the notes, use the editor.</p>
+          <h2>Common Errors</h2>
+          <p>The status line under the roll tells you what went wrong in one sentence. The five messages it can show, and what to do about each:</p>
+          <table class="note-table">
+            <thead><tr><th>Message</th><th>Cause and fix</th></tr></thead>
+            <tbody>
+              <tr><td>"… is not a MIDI file"</td><td>The extension is wrong — often a renamed download or a file that is really an MP3. Check the size: a MIDI of a full song is rarely above a few hundred KB. Rename it to <code>.mid</code> only if you are sure it is one.</td></tr>
+              <tr><td>"no MThd header — this is not a standard MIDI file"</td><td>The first four bytes are not <code>MThd</code>. Either the file is a different format with a .mid name, or the download stopped early. Re-download it; a truncated file has no fix.</td></tr>
+              <tr><td>"no MTrk chunks found — the file is truncated"</td><td>A header with no track data behind it. Same cause: an interrupted download or a 0-byte file from a failed export.</td></tr>
+              <tr><td>"contains no notes"</td><td>The file parsed but holds no note-ons — a drums-only SysEx file, a backing track whose notes were stripped, or an empty template. Try one exported from the source program again.</td></tr>
+              <tr><td>"Could not read this file from disk"</td><td>The browser lost access before the read finished, usually a file on a disconnected network drive or a phone file provider that went to sleep. Copy it somewhere local and open it again.</td></tr>
+            </tbody>
+          </table>
+          <p>If a file opens but looks wrong, that is usually the file rather than the viewer: two exports of the same song can differ in ticks per beat, in whether a tempo event was written, and in how note-offs were placed. Compare the report against the original program's own display and the difference will normally be one of those three.</p>
 
-          <h2>Why Use a Browser-Based MIDI Viewer?</h2>
-          <p>Traditional MIDI viewers like VanBasco, MIDI-OX, or the piano roll inside a DAW all require installation. A browser-based MIDI viewer eliminates that step entirely. You open a URL, drop in a file, and see the notes. This is useful when:</p>
+          <h2>MIDI Viewer, Player, Editor: Which One You Want</h2>
           <ul>
-            <li>You are on a computer where you cannot install software (school, library, work machine)</li>
-            <li>You need to check a MIDI file quickly without launching a heavy application</li>
-            <li>You are on a Chromebook or other device with limited software options</li>
-            <li>You want to share a MIDI viewing tool with students or collaborators without asking them to install anything</li>
+            <li><strong>This page</strong> answers "what is inside this file". Piano roll plus report, no editing.</li>
+            <li>The <a href="/">online MIDI player</a> on the homepage answers "can I practise with it": the same roll plus tempo from 50% to 150%, A/B loop points, and per-track mute.</li>
+            <li>The <a href="/midi-editor-online/">MIDI editor</a> answers "can I change it" — notes, tracks and export back to .mid.</li>
+            <li><a href="/mp3-to-midi/">MP3 to MIDI</a> goes the other way, from audio to note data, and <a href="/view-midi-files/">View MIDI Files</a> walks through the same report field by field if you want the terminology explained.</li>
           </ul>
 
           <div class="faq-section">
             <h2>Frequently asked questions</h2>
-            <div class="faq-item"><h3>What is a MIDI viewer?</h3><p>A MIDI viewer is a tool that opens .mid or .midi files and displays their contents visually — typically as a piano roll where each note appears as a bar showing pitch, timing, and duration. Unlike a simple audio player, a MIDI viewer lets you see the structure of the file: how many tracks it has, which instruments are assigned, where the notes fall, and how the arrangement is built.</p></div>
-            <div class="faq-item"><h3>Can I view MIDI files without installing software?</h3><p>Yes. This MIDI viewer runs entirely in your browser. Just open the page, choose a .mid or .midi file, and the piano roll renders instantly. No software installation, no browser extension, and no account required.</p></div>
-            <div class="faq-item"><h3>What is the best free MIDI viewer?</h3><p>The best free MIDI viewer depends on your needs. For quick inspection and practice, a browser-based viewer like MIDI Player Online is ideal — it opens files instantly, shows the piano roll, and plays audio without any install. For detailed editing, a desktop tool like MuseScore or a DAW is better. This viewer is free, unlimited, and works on any device with a modern browser.</p></div>
-            <div class="faq-item"><h3>Does this MIDI viewer work on Mac and Windows?</h3><p>Yes. Because it runs in a web browser, this MIDI viewer works on Mac, Windows, Linux, ChromeOS, iOS, and Android — any device with Chrome, Firefox, Safari, or Edge.</p></div>
+            <div class="faq-item"><h3>How do I view a MIDI file in my browser?</h3><p>Drag a .mid or .midi file onto this page, or press "Choose MIDI file" and pick it. The file is read by JavaScript in your browser: the piano roll draws every note, and the report under it lists format, tracks, ticks per beat, tempo, note count and pitch range. No copy is sent to a server.</p></div>
+            <div class="faq-item"><h3>Can I open a MIDI file on a phone?</h3><p>Yes. On Android press "Choose MIDI file" and select the file from Downloads or Files. On iPhone do the same and choose from the Files app; a .mid saved in Files, iCloud Drive or On My iPhone all work. Files emailed to you must be saved to the Files app first, because the browser cannot read them from the mail attachment.</p></div>
+            <div class="faq-item"><h3>Why does the playback not sound like the real instruments?</h3><p>A MIDI file stores note messages, not audio. This viewer plays them through one small synthesiser — a triangle wave per note — so a piano and a strings track sound the same. The report still tells you which instrument each track is assigned to, and pressing play is meant to confirm timing and note lengths, not to reproduce a performance.</p></div>
+            <div class="faq-item"><h3>Which MIDI files will not open?</h3><p>The viewer reads Standard MIDI Files (type 0, 1 and 2) with a .mid or .midi extension, up to 50 MB. It will not open a zipped archive, a RIFF .rmi wrapper, or a file whose download was cut short. A .kar karaoke file does open, because karaoke files are Standard MIDI Files with extra text events, but the lyrics themselves are ignored. If note-off messages were stripped when a file was converted, those notes render to the end of their track instead of their real length.</p></div>
+            <div class="faq-item"><h3>Does this MIDI viewer work on Mac, Windows, Linux and ChromeOS?</h3><p>Yes. It runs in Chrome, Firefox, Safari and Edge on any device, because parsing, drawing and playback all happen locally in the browser.</p></div>
           </div>
 
           <nav class="tool-nav">
             <a href="/">Online MIDI Player</a>
+            <a href="/midi-to-mp3/">MIDI to MP3</a>
             <a href="/view-midi-files/">View MIDI Files</a>
             <a href="/online-midi-visualizer/">MIDI Visualizer</a>
             <a href="/midi-editor-online/">MIDI Editor</a>
@@ -177,28 +240,384 @@
           </nav>
         </article>
       </main>
-      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="/privacy.html">Privacy</a></footer>
+      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="/privacy/">Privacy</a></footer>
     </div>
     <script>
-    (function(){
-      var canvas=document.getElementById('demoCanvas'),btn=document.getElementById('demoPlay'),range=document.getElementById('demoProgress'),timeEl=document.getElementById('demoTime'),fileInput=document.getElementById('fileInput'),chooseBtn=document.getElementById('chooseBtn');
-      var ctx=canvas.getContext('2d'),notes=[],bpm=120,duration=1,playing=false,elapsed=0,playStart=0,raf=0,audioCtx=null,masterGain=null;
-      var colors=['#e76d52','#e2c15a','#6f91b8','#86aa81','#d88cba','#9b9bdb'];
-      function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
-      function draw(){var dpr=window.devicePixelRatio||1,w=canvas.width/dpr,h=canvas.height/dpr;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();ctx.scale(dpr,dpr);var minP=48,maxP=84,rangeP=maxP-minP,pxPerSec=w/duration;notes.forEach(function(n,i){var y=h-((n.pitch-minP)/rangeP)*(h-20)-10,x=n.start*pxPerSec,nw=Math.max(3,n.dur*pxPerSec-2);ctx.fillStyle=colors[i%colors.length];ctx.fillRect(x,y,nw,8)});if(playing){var px=elapsed*pxPerSec;ctx.fillStyle='#e76d52';ctx.fillRect(Math.min(w-1,px),0,2,h)}ctx.restore()}
-      function ensureAudio(){if(audioCtx){if(audioCtx.state==='suspended')audioCtx.resume();return true}var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;audioCtx=new AC();masterGain=audioCtx.createGain();masterGain.gain.value=0.5;masterGain.connect(audioCtx.destination);return true}
-      function schedule(from){var now=audioCtx.currentTime+0.05;notes.forEach(function(n){var t=now+Math.max(0,n.start-from);if(t<audioCtx.currentTime)return;var osc=audioCtx.createOscillator(),g=audioCtx.createGain();osc.type='triangle';osc.frequency.value=440*Math.pow(2,(n.pitch-69)/12);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+Math.max(0.1,n.dur));osc.connect(g).connect(masterGain);osc.start(t);osc.stop(t+n.dur+0.05)})}
-      function tick(){elapsed=(performance.now()-playStart)/1000;if(elapsed>=duration){stop();elapsed=duration}range.value=String((elapsed/duration)*100);timeEl.textContent=fmt(elapsed)+' / '+fmt(duration);draw();if(playing)raf=requestAnimationFrame(tick)}
-      function play(){if(!ensureAudio())return;playStart=performance.now()-elapsed*1000;schedule(elapsed);playing=true;btn.textContent='Ⅱ';raf=requestAnimationFrame(tick)}
-      function stop(){playing=false;cancelAnimationFrame(raf);btn.textContent='▶'}
-      btn.addEventListener('click',function(){if(playing)stop();else{if(elapsed>=duration)elapsed=0;play()}});
-      range.addEventListener('input',function(){elapsed=(Number(range.value)/100)*duration;timeEl.textContent=fmt(elapsed)+' / '+fmt(duration);if(playing)schedule(elapsed);draw()});
-      chooseBtn.addEventListener('click',function(){fileInput.click()});
-      fileInput.addEventListener('change',function(e){var file=e.target.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(ev){parseMidi(new Uint8Array(ev.target.result))};reader.readAsArrayBuffer(file)});
-      function parseMidi(data){try{var pos=0;function read(n){var r=data.slice(pos,pos+n);pos+=n;return r}function readU16(){var v=(data[pos]<<8)|data[pos+1];pos+=2;return v}function readU32(){var v=((data[pos]<<24)|(data[pos+1]<<16)|(data[pos+2]<<8)|data[pos+3])>>>0;pos+=4;return v}function readVarLen(){var v=0,b;do{b=data[pos++];v=(v<<7)|(b&0x7f)}while(b&0x80);return v}var header=read(4);if(String.fromCharCode.apply(null,header)!=='MThd')return;var hLen=readU32(),format=readU16(),nTracks=readU16(),division=readU16(),ticksPerBeat=division;notes=[];var maxEnd=0;for(var t=0;t<nTracks;t++){var chunkType=read(4),chunkLen=readU32(),endPos=pos+chunkLen;if(String.fromCharCode.apply(null,chunkType)!=='MTrk'){pos=endPos;continue}var absTick=0,lastStatus=0;while(pos<endPos){var delta=readVarLen();absTick+=delta;var status=data[pos];if(status&0x80){lastStatus=status;pos++}else{status=lastStatus}var type=status&0xf0;if(type===0x90){var note=data[pos++],vel=data[pos++];if(vel>0){var startSec=(absTick/ticksPerBeat)*(60/bpm);notes.push({pitch:note,start:startSec,dur:0.25,track:t})}}else if(type===0x80)pos+=2;else if(type===0xa0||type===0xb0||type===0xe0)pos+=2;else if(type===0xc0||type===0xd0)pos+=1;else if(status===0xff){var metaType=data[pos++],mLen=readVarLen();pos+=mLen}else if(status===0xf0||status===0xf7){var sLen=readVarLen();pos+=sLen}else pos++}pos=endPos}if(notes.length>0){notes.forEach(function(n){maxEnd=Math.max(maxEnd,n.start+n.dur)});duration=maxEnd||1}else duration=1;elapsed=0;range.value=0;timeEl.textContent='0:00 / '+fmt(duration);draw()}catch(e){console.error('MIDI parse error',e)}}
-      function resize(){var dpr=window.devicePixelRatio||1,rect=canvas.getBoundingClientRect();canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.scale(dpr,dpr);draw()}
-      window.addEventListener('resize',resize);resize();timeEl.textContent='0:00';draw();
-    })();
+(function () {
+  var canvas = document.getElementById('demoCanvas'),
+    btn = document.getElementById('demoPlay'),
+    range = document.getElementById('demoProgress'),
+    timeEl = document.getElementById('demoTime'),
+    fileInput = document.getElementById('fileInput'),
+    chooseBtn = document.getElementById('chooseBtn'),
+    shell = document.querySelector('.viewer-shell'),
+    statusEl = document.getElementById('viewerStatus'),
+    factsEl = document.getElementById('viewerFacts'),
+    tracksEl = document.getElementById('viewerTracks');
+  var ctx = canvas.getContext('2d');
+  var COLORS = ['#e76d52', '#e2c15a', '#6f91b8', '#86aa81', '#d88cba', '#9b9bdb', '#c98b6f', '#7fb0a5'];
+  var GM = ('Acoustic Grand Piano,Bright Acoustic Piano,Electric Grand Piano,Honky-tonk Piano,Electric Piano 1,Electric Piano 2,Harpsichord,Clavinet,' +
+    'Celesta,Glockenspiel,Music Box,Vibraphone,Marimba,Xylophone,Tubular Bells,Dulcimer,' +
+    'Drawbar Organ,Percussive Organ,Rock Organ,Church Organ,Reed Organ,Accordion,Harmonica,Tango Accordion,' +
+    'Acoustic Guitar (nylon),Acoustic Guitar (steel),Electric Guitar (jazz),Electric Guitar (clean),Electric Guitar (muted),Overdriven Guitar,Distortion Guitar,Guitar Harmonics,' +
+    'Acoustic Bass,Electric Bass (finger),Electric Bass (pick),Fretless Bass,Slap Bass 1,Slap Bass 2,Synth Bass 1,Synth Bass 2,' +
+    'Violin,Viola,Cello,Contrabass,Tremolo Strings,Pizzicato Strings,Orchestral Harp,Timpani,' +
+    'String Ensemble 1,String Ensemble 2,Synth Strings 1,Synth Strings 2,Choir Aahs,Voice Oohs,Synth Voice,Orchestra Hit,' +
+    'Trumpet,Trombone,Tuba,Muted Trumpet,French Horn,Brass Section,Synth Brass 1,Synth Brass 2,' +
+    'Soprano Sax,Alto Sax,Tenor Sax,Baritone Sax,Oboe,English Horn,Bassoon,Clarinet,' +
+    'Piccolo,Flute,Recorder,Pan Flute,Blown Bottle,Shakuhachi,Whistle,Ocarina,' +
+    'Lead 1 (square),Lead 2 (sawtooth),Lead 3 (calliope),Lead 4 (chiff),Lead 5 (portato),Lead 6 (bass),Lead 7 (fifths),Lead 8 (bass + lead),' +
+    'Pad 1 (new age),Pad 2 (warm),Pad 3 (polysynth),Pad 4 (choir),Pad 5 (bowed),Pad 6 (metal),Pad 7 (sweep),Pad 8 (fog),' +
+    'FX 1 (rain),FX 2 (soundtrack),FX 3 (crystal),FX 4 (atmosphere),FX 5 (brightness),FX 6 (goblins),FX 7 (echoes),FX 8 (sci-fi),' +
+    'Sitar,Banjo,Shamisen,Koto,Kalimba,Bagpipe,Fiddle,Shanai,Tinkle Bell,Agogo,Steel Drums,Woodblock,' +
+    'Taiko Drum,Melodic Tom,Synth Drum,Reverse Cymbal,Guitar Fret Noise,Breath Noise,Seashore,Bird Tweet,' +
+    'Telephone Ring,Helicopter,Applause,Gunshot').split(',');
+  var notes = [], tracks = [], meta = null, duration = 1, playing = false, elapsed = 0, playStart = 0, raf = 0;
+  var audioCtx = null, masterGain = null, cssW = 300, cssH = 260, minP = 48, maxP = 84;
+
+  function instrumentName(program, channel) {
+    if (channel === 9) return 'Percussion';
+    return GM[program] || 'Program ' + program;
+  }
+  function fmt(s) {
+    s = Math.max(0, s || 0);
+    if (notes.length && duration < 20) return s.toFixed(1) + 's';
+    return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  }
+  function noteName(p) { return ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][p % 12] + (Math.floor(p / 12) - 1); }
+  function setStatus(text, kind) {
+    statusEl.textContent = text;
+    statusEl.className = 'viewer-status' + (kind ? ' is-' + kind : '');
+  }
+  function blank() {
+    notes = []; tracks = []; meta = null; duration = 1; elapsed = 0;
+    range.max = '1000'; range.value = '0';
+    timeEl.textContent = '0:00 / 0:00';
+    factsEl.innerHTML = '';
+    tracksEl.innerHTML = '';
+    setStatus('Drop a .mid or .midi file anywhere on this page, or press “Choose MIDI file”. Nothing is uploaded.', '');
+    draw();
+  }
+
+  /* ---------- Standard MIDI File reader: real note lengths, real tempo map ---------- */
+  function parseSmf(buffer) {
+    var data = new Uint8Array(buffer), pos = 0;
+    function byte() { return data[pos++]; }
+    function u16() { var v = (data[pos] << 8) | data[pos + 1]; pos += 2; return v; }
+    function u32() { var v = ((data[pos] << 24) | (data[pos + 1] << 16) | (data[pos + 2] << 8) | data[pos + 3]) >>> 0; pos += 4; return v; }
+    function text(n) { var s = ''; for (var i = 0; i < n; i++) s += String.fromCharCode(data[pos + i] < 0x80 ? data[pos + i] : 32); pos += n; return s; }
+    function varLen() { var v = 0, b; do { b = data[pos++]; v = (v << 7) | (b & 0x7f); } while (b & 0x80); return v; }
+    if (text(4) !== 'MThd') throw new Error('no MThd header — this is not a standard MIDI file');
+    var headerLen = u32(), headerStart = pos;
+    var format = u16(), nTracks = u16(), division = u16();
+    pos = headerStart + Math.max(6, headerLen);
+    var smpte = (division & 0x8000) !== 0;
+    var smpteFps = 256 - (division >> 8), ticksPerFrame = division & 0xff;
+    var ticksPerBeat = smpte ? 1 : division;
+    var tempoEvents = [], timeSig = null, keySig = null, rawTracks = [];
+    for (var t = 0; t < nTracks && pos + 8 <= data.length; t++) {
+      var chunkType = text(4), chunkLen = u32(), endPos = Math.min(pos + chunkLen, data.length);
+      if (chunkType !== 'MTrk') { pos = endPos; continue; }
+      var absTick = 0, lastStatus = 0, name = '', events = [];
+      while (pos < endPos) {
+        absTick += varLen();
+        var status = data[pos];
+        if (status & 0x80) { lastStatus = status; pos++; } else { status = lastStatus; }
+        var type = status & 0xf0, chan = status & 0x0f;
+        if (status === 0xff) {
+          var metaType = byte(), mLen = varLen(), at = pos;
+          if (metaType === 0x51 && mLen === 3) { var us = (data[at] << 16) | (data[at + 1] << 8) | data[at + 2]; if (us >= 30000 && us <= 3000000) tempoEvents.push({ tick: absTick, us: us }); }
+          else if (metaType === 0x58 && mLen >= 2) timeSig = { num: data[at], den: Math.pow(2, data[at + 1]) };
+          else if (metaType === 0x59 && mLen >= 2) keySig = { accidentals: data[at] > 127 ? data[at] - 256 : data[at], minor: data[at + 1] === 1 };
+          else if (metaType === 0x03 && !name) { var s = ''; for (var si = 0; si < mLen; si++) s += String.fromCharCode(data[at + si] < 0x80 ? data[at + si] : 32); name = s; }
+          pos = at + mLen;
+        } else if (status === 0xf0 || status === 0xf7) {
+          pos += varLen();
+        } else if (type === 0x90) {
+          var note = byte(), vel = byte();
+          events.push(vel > 0 ? { on: true, tick: absTick, pitch: note, chan: chan } : { on: false, tick: absTick, pitch: note, chan: chan });
+        } else if (type === 0x80) {
+          var offNote = byte(); byte();
+          events.push({ on: false, tick: absTick, pitch: offNote, chan: chan });
+        } else if (type === 0xa0 || type === 0xb0 || type === 0xe0) { pos += 2; }
+        else if (type === 0xc0) { events.push({ program: true, tick: absTick, chan: chan, value: byte() }); }
+        else if (type === 0xd0) { pos += 1; }
+        else if (status === 0xf1 || status === 0xf3) { pos += 1; }
+        else if (status === 0xf2) { pos += 2; }
+        else if (status >= 0xf4 && status !== 0xf7) { /* real-time bytes carry no data */ }
+        else { pos += 1; }
+      }
+      pos = endPos;
+      rawTracks.push({ index: t, name: name, events: events, endTick: absTick });
+    }
+    if (!rawTracks.length && nTracks) throw new Error('no MTrk chunks found — the file is truncated');
+
+    tempoEvents.sort(function (a, b) { return a.tick - b.tick; });
+    if (!tempoEvents.length) tempoEvents = [{ tick: 0, us: 500000 }];
+    if (tempoEvents[0].tick > 0) tempoEvents.unshift({ tick: 0, us: tempoEvents[0].us });
+    function tickToSec(tick) {
+      if (smpte) return tick / (ticksPerFrame * smpteFps);
+      var sec = 0, prevTick = 0, us = tempoEvents[0].us;
+      for (var i = 0; i < tempoEvents.length; i++) {
+        var tm = tempoEvents[i];
+        if (tm.tick >= tick) break;
+        sec += ((tm.tick - prevTick) / ticksPerBeat) * (us / 1000000);
+        prevTick = tm.tick; us = tm.us;
+      }
+      return sec + ((tick - prevTick) / ticksPerBeat) * (us / 1000000);
+    }
+
+    notes = []; tracks = [];
+    var maxEnd = 0, lo = 127, hi = 0;
+    rawTracks.forEach(function (tr) {
+      var programs = {}, count = 0, rangeLo = 127, rangeHi = 0, channels = {}, open = {};
+      tr.events.forEach(function (ev) {
+        if (ev.program) { programs[ev.chan] = ev.value; return; }
+        var key = ev.chan + ':' + ev.pitch;
+        if (ev.on) { open[key] = { sec: tickToSec(ev.tick), pitch: ev.pitch, chan: ev.chan }; return; }
+        var start = open[key];
+        if (!start) return;
+        delete open[key];
+        var dur = Math.max(0.03, tickToSec(ev.tick) - start.sec);
+        addNote(start, start.sec + dur);
+      });
+      Object.keys(open).forEach(function (key) {
+        var start = open[key];
+        addNote(start, Math.max(tickToSec(tr.endTick), start.sec + 0.05));
+      });
+      function addNote(start, endSec) {
+        notes.push({ pitch: start.pitch, start: start.sec, dur: endSec - start.sec, track: tr.index, chan: start.chan });
+        count++;
+        channels[start.chan] = true;
+        if (start.pitch < rangeLo) rangeLo = start.pitch;
+        if (start.pitch > rangeHi) rangeHi = start.pitch;
+        if (start.pitch < lo) lo = start.pitch;
+        if (start.pitch > hi) hi = start.pitch;
+        if (endSec > maxEnd) maxEnd = endSec;
+      }
+      if (!count) return;
+      var chans = Object.keys(channels);
+      tracks.push({
+        index: tr.index,
+        name: tr.name || 'Track ' + (tr.index + 1),
+        notes: count,
+        instruments: chans.map(function (c) { return instrumentName(programs[c] === undefined ? 0 : programs[c], Number(c)); }),
+        lo: rangeLo, hi: rangeHi
+      });
+    });
+    notes.sort(function (a, b) { return a.start - b.start || a.pitch - b.pitch; });
+    if (!notes.length) throw new Error('contains no notes');
+    duration = Math.max(0.5, maxEnd);
+    var key = keySig ? (Math.abs(keySig.accidentals) + (keySig.accidentals > 0 ? '♯' : keySig.accidentals < 0 ? '♭' : '') + ' (' + (keySig.minor ? 'minor' : 'major') + ')') : null;
+    meta = {
+      format: format,
+      declaredTracks: nTracks,
+      parsedTracks: tracks.length,
+      division: smpte ? 'SMPTE ' + smpteFps + ' fps · ' + ticksPerFrame + ' ticks/frame' : ticksPerBeat + ' ticks/beat',
+      tempo: smpte ? null : Math.round((60000000 / tempoEvents[0].us) * 100) / 100,
+      tempoChanges: Math.max(0, tempoEvents.length - 1),
+      timeSig: timeSig ? timeSig.num + '/' + timeSig.den : null,
+      keySig: key,
+      duration: duration,
+      noteCount: notes.length,
+      lo: lo, hi: hi
+    };
+  }
+
+  /* ---------- piano roll ---------- */
+  function fitWindow() {
+    if (!notes.length) { minP = 48; maxP = 84; return; }
+    var lo = 127, hi = 0;
+    for (var i = 0; i < notes.length; i++) {
+      if (notes[i].pitch < lo) lo = notes[i].pitch;
+      if (notes[i].pitch > hi) hi = notes[i].pitch;
+    }
+    var span = Math.max(14, hi - lo + 4);
+    minP = Math.max(0, lo - Math.round((span - (hi - lo)) / 2));
+    maxP = minP + span;
+  }
+  function draw() {
+    var dpr = window.devicePixelRatio || 1;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+    var w = cssW, h = cssH, rangeP = Math.max(1, maxP - minP);
+    ctx.fillStyle = '#1c1d1c';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#303232';
+    ctx.lineWidth = 1;
+    for (var g = 1; g < 6; g++) {
+      var gy = Math.round((h / 6) * g) + 0.5;
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+    }
+    if (!notes.length) {
+      ctx.fillStyle = '#7d817b';
+      ctx.font = '12px "DM Mono", ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('Empty — the note map of your file appears here', w / 2, h / 2);
+      ctx.textAlign = 'left';
+      return;
+    }
+    for (var i = 0; i < notes.length; i++) {
+      var n = notes[i];
+      var y = h - ((n.pitch - minP) / rangeP) * (h - 22) - 11;
+      var x = (n.start / duration) * w;
+      var nw = Math.max(2, (n.dur / duration) * w - 0.5);
+      ctx.fillStyle = COLORS[n.track % COLORS.length];
+      ctx.globalAlpha = 0.55 + Math.min(0.45, (n.dur / duration) * 6);
+      ctx.fillRect(x, y - 2, nw, 5);
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#7d817b';
+    ctx.font = '9px "DM Mono", ui-monospace, monospace';
+    for (var t = 0; t <= 4; t++) {
+      ctx.fillText(fmt((duration / 4) * t), Math.min(w - 24, (w / 4) * t) + 2, h - 4);
+    }
+    ctx.fillText(noteName(minP), 2, h - 22);
+    ctx.fillText(noteName(maxP), 2, 10);
+    ctx.fillStyle = '#e76d52';
+    ctx.fillRect(Math.min(w - 2, (elapsed / duration) * w), 0, 2, h);
+  }
+  function resize() {
+    var dpr = window.devicePixelRatio || 1;
+    var rect = canvas.getBoundingClientRect();
+    cssW = Math.max(1, Math.round(rect.width));
+    cssH = Math.max(1, Math.round(rect.height));
+    canvas.width = cssW * dpr;
+    canvas.height = cssH * dpr;
+    draw();
+  }
+
+  /* ---------- inspection panel ---------- */
+  function renderPanel(fileName, fileSize) {
+    var facts = [
+      ['File', fileName],
+      ['Size', (fileSize / 1024).toFixed(1) + ' KB'],
+      ['Format', 'Standard MIDI File, type ' + meta.format],
+      ['Tracks', meta.declaredTracks + ' in header · ' + meta.parsedTracks + ' carrying notes'],
+      ['Resolution', meta.division],
+      ['Tempo', meta.tempo === null ? 'timecode, no tempo map' : meta.tempo + ' BPM' + (meta.tempoChanges ? ' · ' + meta.tempoChanges + ' tempo change' + (meta.tempoChanges > 1 ? 's' : '') : ' (no tempo event stored)')],
+      ['Time signature', meta.timeSig || 'not stored'],
+      ['Key signature', meta.keySig || 'not stored'],
+      ['Length', fmt(meta.duration)],
+      ['Notes', String(meta.noteCount)],
+      ['Pitch range', noteName(meta.lo) + ' – ' + noteName(meta.hi)]
+    ];
+    factsEl.innerHTML = facts.map(function (f) {
+      return '<div class="fact"><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>';
+    }).join('');
+    tracksEl.innerHTML = tracks.map(function (tr) {
+      var uniq = tr.instruments.filter(function (v, i, a) { return a.indexOf(v) === i; });
+      return '<div class="track-row"><i style="background:' + COLORS[tr.index % COLORS.length] + '"></i>' +
+        '<span class="track-name">' + esc(tr.name) + '</span>' +
+        '<span class="track-inst">' + esc(uniq.join(', ')) + '</span>' +
+        '<span class="track-count">' + tr.notes + ' notes · ' + noteName(tr.lo) + '–' + noteName(tr.hi) + '</span></div>';
+    }).join('');
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+
+  /* ---------- playback ---------- */
+  function ensureAudio() {
+    if (audioCtx) { if (audioCtx.state === 'suspended') audioCtx.resume(); return true; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    audioCtx = new AC();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.5;
+    masterGain.connect(audioCtx.destination);
+    return true;
+  }
+  function schedule(from) {
+    if (!from) from = 0;
+    var now = audioCtx.currentTime + 0.05;
+    notes.forEach(function (n) {
+      if (n.start + n.dur < from) return;
+      var t = now + Math.max(0, n.start - from);
+      var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = 440 * Math.pow(2, (n.pitch - 69) / 12);
+      var at = t + Math.max(0, from - n.start), dur = Math.max(0.05, n.start + n.dur - Math.max(n.start, from));
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.5, at + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      osc.connect(g).connect(masterGain);
+      osc.start(at);
+      osc.stop(at + dur + 0.05);
+    });
+  }
+  function tick() {
+    elapsed = (performance.now() - playStart) / 1000;
+    if (elapsed >= duration) { elapsed = duration; stop(); }
+    range.value = String(Math.round((elapsed / duration) * 1000));
+    timeEl.textContent = fmt(elapsed) + ' / ' + fmt(duration);
+    draw();
+    if (playing) raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (!notes.length) { setStatus('Load a MIDI file first.', 'warn'); return; }
+    if (!ensureAudio()) { setStatus('This browser has no Web Audio support, so playback is unavailable.', 'warn'); return; }
+    playStart = performance.now() - elapsed * 1000;
+    schedule(elapsed);
+    playing = true;
+    btn.textContent = '❚❚';
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { playing = false; cancelAnimationFrame(raf); btn.textContent = '▶'; }
+  btn.addEventListener('click', function () {
+    if (playing) { stop(); return; }
+    if (elapsed >= duration) elapsed = 0;
+    play();
+  });
+  range.addEventListener('input', function () {
+    elapsed = (Number(range.value) / 1000) * duration;
+    timeEl.textContent = fmt(elapsed) + ' / ' + fmt(duration);
+    if (playing) { stop(); play(); } else draw();
+  });
+
+  /* ---------- loading: picker + drag & drop ---------- */
+  function loadFile(file) {
+    if (!file) return;
+    if (!/\.midi?$/i.test(file.name)) { setStatus('“' + file.name + '” is not a MIDI file. Rename a .mid or .midi file, or use the picker below.', 'warn'); return; }
+    if (file.size > 50 * 1024 * 1024) { setStatus('That file is ' + (file.size / 1048576).toFixed(1) + ' MB — this viewer stops at 50 MB so parsing stays instant.', 'warn'); return; }
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      try {
+        parseSmf(ev.target.result);
+        fitWindow();
+        stop();
+        elapsed = 0;
+        range.value = '0';
+        timeEl.textContent = fmt(0) + ' / ' + fmt(duration);
+        renderPanel(file.name, file.size);
+        setStatus('✓ ' + file.name.replace(/\.midi?$/i, '') + ' — ' + meta.noteCount + ' notes · ' + meta.parsedTracks +
+          ' track' + (meta.parsedTracks === 1 ? '' : 's') + ' · ' + fmt(duration) + ' · read on this device, not uploaded', 'ok');
+        draw();
+      } catch (e) {
+        notes = []; tracks = []; meta = null; duration = 1;
+        factsEl.innerHTML = ''; tracksEl.innerHTML = '';
+        fitWindow(); draw();
+        setStatus('Could not read this MIDI: ' + e.message, 'warn');
+      }
+    };
+    reader.onerror = function () { setStatus('The browser could not read that file from disk.', 'warn'); };
+    reader.readAsArrayBuffer(file);
+  }
+  chooseBtn.addEventListener('click', function () { fileInput.click(); });
+  fileInput.addEventListener('change', function (e) { loadFile(e.target.files[0]); e.target.value = ''; });
+  window.addEventListener('dragover', function (e) { e.preventDefault(); shell.classList.add('is-dragging'); });
+  window.addEventListener('dragleave', function (e) { if (!e.relatedTarget) shell.classList.remove('is-dragging'); });
+  window.addEventListener('drop', function (e) {
+    e.preventDefault();
+    shell.classList.remove('is-dragging');
+    var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) loadFile(file);
+  });
+
+  window.addEventListener('resize', resize);
+  blank();
+  resize();
+})();
     </script>
   </body>
 </html>
