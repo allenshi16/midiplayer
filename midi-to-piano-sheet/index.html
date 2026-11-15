@@ -283,6 +283,8 @@
         midiFormat=rU16();
         var nTracks=rU16();
         ticksPerBeat=rU16();
+        if(ticksPerBeat&0x8000)throw new Error('SMPTE timecode MIDI is not supported by this converter');
+        if(!ticksPerBeat)throw new Error('the header declares 0 ticks per beat');
 
         notes=[];
         tempoMap=[{tick:0,bpm:120}];
@@ -331,8 +333,9 @@
               var metaType=data[pos++];
               var mLen=rVar();
               if(metaType===0x51&&mLen===3){ // tempo
-                var bpm_val=60000000/((data[pos]<<16)|(data[pos+1]<<8)|data[pos+2]);
-                tempoMap.push({tick:absTick,bpm:bpm_val});
+                var usPerBeat=(data[pos]<<16)|(data[pos+1]<<8)|data[pos+2];
+                /* 20 to 2000 BPM; anything else is a damaged or joke tempo map */
+                if(usPerBeat>=30000&&usPerBeat<=3000000) tempoMap.push({tick:absTick,bpm:60000000/usPerBeat});
               } else if(metaType===0x58&&mLen>=2){ // time sig
                 timeSig={num:data[pos],den:Math.pow(2,data[pos+1])};
               } else if(metaType===0x59&&mLen>=1){ // key sig
@@ -341,7 +344,10 @@
               pos+=mLen;
             } else if(status===0xf0||status===0xf7){
               var sLen=rVar();pos+=sLen;
-            } else {pos++}
+            } else if(status===0xf1||status===0xf3){pos+=1}
+            else if(status===0xf2){pos+=2}
+            else if(status>=0xf4){/* real-time bytes carry no data */}
+            else {pos++}
           }
           pos=endPos;
         }
@@ -355,6 +361,7 @@
 
         // Sort by start time, then pitch
         notes.sort(function(a,b){return a.start-b.start||a.pitch-b.pitch});
+        if(!notes.length)throw new Error('this file contains no notes to render');
 
         // Quantize durations
         var beatSec=60/tempoMap[0].bpm;
@@ -753,7 +760,7 @@
           try{
             parseMidi(new Uint8Array(ev.target.result));
           }catch(err){
-            statusLine.textContent='Error: Could not parse this MIDI file.';
+            statusLine.textContent='Error: '+err.message;
             console.error(err);
           }
         };
@@ -795,7 +802,7 @@
         var reader=new FileReader();
         reader.onload=function(ev){
           try{parseMidi(new Uint8Array(ev.target.result))}
-          catch(err){statusLine.textContent='Error: Could not parse this MIDI file.';console.error(err)}
+          catch(err){statusLine.textContent='Error: '+err.message;console.error(err)}
         };
         reader.readAsArrayBuffer(file);
       });

@@ -103,11 +103,10 @@ function parseMidi(buffer) {
         const metaLength = readVar(view, state);
         if (state.offset + metaLength > end) throw new Error('Truncated MIDI meta event');
         if (metaType === 0x03 && metaLength > 0) trackName = readString(view, state.offset, metaLength).replace(/[\0\x01-\x1f]/g, '').trim() || trackName;
-        if (metaType === 0x51 && metaLength !== 3) throw new Error('Invalid MIDI tempo event');
         if (metaType === 0x51 && metaLength === 3) {
           const microseconds = (view.getUint8(state.offset) << 16) | (view.getUint8(state.offset + 1) << 8) | view.getUint8(state.offset + 2);
-          if (microseconds === 0) throw new Error('Invalid MIDI tempo');
-          tempoEvents.push({ tick, microseconds });
+          // 20 to 2000 BPM; anything else is a damaged or joke tempo map
+          if (microseconds >= 30000 && microseconds <= 3000000) tempoEvents.push({ tick, microseconds });
         }
         state.offset += metaLength;
         if (metaType === 0x2f) { if (metaLength !== 0) throw new Error('Invalid end-of-track event'); hasEndOfTrack = true; break; }

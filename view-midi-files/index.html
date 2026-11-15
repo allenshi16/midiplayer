@@ -120,7 +120,7 @@
             <input class="viewer-progress" id="demoProgress" type="range" min="0" max="100" value="0" aria-label="Seek" />
             <span class="viewer-time" id="demoTime">0:00</span>
           </div>
-          <div class="viewer-hint">◇ 100% local — your MIDI file never leaves your browser</div>
+          <div class="viewer-hint" id="viewerHint">◇ 100% local — your MIDI file never leaves your browser</div>
         </section>
 
         <article class="content">
@@ -248,7 +248,8 @@
       var fileInput=document.getElementById('fileInput');
       var chooseBtn=document.getElementById('chooseBtn');
       var ctx=canvas.getContext('2d');
-      var notes=[],bpm=120,duration=1,playing=false,elapsed=0,playStart=0,raf=0;
+      var notes=[],duration=1,playing=false,elapsed=0,playStart=0,raf=0;
+      var hint=document.getElementById('viewerHint'),loadedName='';
       var audioCtx=null,masterGain=null;
       var colors=['#e76d52','#e2c15a','#6f91b8','#86aa81','#d88cba','#9b9bdb'];
 
@@ -315,6 +316,7 @@
       chooseBtn.addEventListener('click',function(){fileInput.click()});
       function readFile(file){
         if(!file)return;
+        loadedName=file.name;
         var reader=new FileReader();
         reader.onload=function(ev){parseMidi(new Uint8Array(ev.target.result))};
         reader.readAsArrayBuffer(file);
@@ -333,49 +335,77 @@
           function readU32(){var v=((data[pos]<<24)|(data[pos+1]<<16)|(data[pos+2]<<8)|data[pos+3])>>>0;pos+=4;return v}
           function readVarLen(){var v=0,b;do{b=data[pos++];v=(v<<7)|(b&0x7f)}while(b&0x80);return v}
           var header=read(4);
-          if(String.fromCharCode.apply(null,header)!=='MThd')return;
+          if(String.fromCharCode.apply(null,header)!=='MThd')throw new Error('Not a MIDI file: missing MThd header');
           var hLen=readU32(),format=readU16(),nTracks=readU16(),division=readU16();
+          if(division&0x8000)throw new Error('SMPTE timecode MIDI is not supported by this viewer');
           var ticksPerBeat=division;
-          notes=[];var maxEnd=0;
+          if(!ticksPerBeat)throw new Error('The header declares 0 ticks per beat');
+          var tempoMap=[{tick:0,us:500000}],raw=[];
           for(var t=0;t<nTracks;t++){
             var chunkType=read(4);var chunkLen=readU32();
             var endPos=pos+chunkLen;
             if(String.fromCharCode.apply(null,chunkType)!=='MTrk'){pos=endPos;continue}
-            var absTick=0,lastStatus=0;
+            var absTick=0,lastStatus=0,active={};
             while(pos<endPos){
               var delta=readVarLen();absTick+=delta;
               var status=data[pos];
               if(status&0x80){lastStatus=status;pos++}else{status=lastStatus}
               var type=status&0xf0,channel=status&0x0f;
-              if(type===0x90){var note=data[pos++];var vel=data[pos++];
-                if(vel>0){var startSec=(absTick/ticksPerBeat)*(60/bpm);notes.push({pitch:note,start:startSec,dur:0.25,track:t})}
-              }else if(type===0x80){pos+=2}
-              else if(type===0xa0){pos+=2}
-              else if(type===0xb0){pos+=2}
-              else if(type===0xc0){pos+=1}
-              else if(type===0xd0){pos+=1}
-              else if(type===0xe0){pos+=2}
-              else if(status===0xff){var metaType=data[pos++];var mLen=readVarLen();pos+=mLen}
+              if(type===0x90||type===0x80){
+                var note=data[pos++],vel=data[pos++],key=channel+'-'+note;
+                if(type===0x90&&vel>0){active[key]={tick:absTick,pitch:note}}
+                else if(active[key]){raw.push({pitch:note,st:active[key].tick,en:absTick,track:t});delete active[key]}
+              }
+              else if(type===0xa0||type===0xb0||type===0xe0){pos+=2}
+              else if(type===0xc0||type===0xd0){pos+=1}
+              else if(status===0xff){
+                var metaType=data[pos++],mLen=readVarLen();
+                if(metaType===0x51&&mLen===3){
+                  var us=(data[pos]<<16)|(data[pos+1]<<8)|data[pos+2];
+                  /* 20 to 2000 BPM; anything else is a damaged or joke tempo map */
+                  if(us>=30000&&us<=3000000)tempoMap.push({tick:absTick,us:us});
+                }
+                pos+=mLen;
+              }
               else if(status===0xf0||status===0xf7){var sLen=readVarLen();pos+=sLen}
+              else if(status===0xf1||status===0xf3){pos+=1}
+              else if(status===0xf2){pos+=2}
+              else if(status>=0xf4){/* real-time bytes carry no data */}
               else{pos++}
             }
+            for(var k in active)raw.push({pitch:active[k].pitch,st:active[k].tick,en:active[k].tick+ticksPerBeat,track:t});
             pos=endPos;
           }
-          // estimate duration from note-off events (simplified: use fixed duration)
-          if(notes.length>0){
-            notes.forEach(function(n){maxEnd=Math.max(maxEnd,n.start+n.dur)});
-            duration=maxEnd||1;
-          }else{duration=1}
+          tempoMap.sort(function(a,b){return a.tick-b.tick});
+          function tickToSec(tick){
+            var sec=0,prevTick=0,us=tempoMap[0].us;
+            for(var i=1;i<tempoMap.length;i++){
+              if(tempoMap[i].tick>tick)break;
+              sec+=(tempoMap[i].tick-prevTick)*us/1000000/ticksPerBeat;
+              prevTick=tempoMap[i].tick;us=tempoMap[i].us;
+            }
+            return sec+(tick-prevTick)*us/1000000/ticksPerBeat;
+          }
+          notes=raw.map(function(r){
+            var start=tickToSec(r.st);
+            return {pitch:r.pitch,start:start,dur:Math.max(0.05,tickToSec(r.en)-start),track:r.track};
+          });
+          if(!notes.length)throw new Error('This file contains no notes to show');
+          duration=notes.reduce(function(m,n){return Math.max(m,n.start+n.dur)},0)||1;
           elapsed=0;range.value=0;timeEl.textContent='0:00 / '+fmt(duration);
+          hint.style.color='';hint.textContent=loadedName+' · '+notes.length+(notes.length===1?' note':' notes')+' · '+fmt(duration);
           draw();
-        }catch(e){console.error('MIDI parse error',e)}
+        }catch(e){
+          stop();notes=[];duration=1;elapsed=0;range.value=0;timeEl.textContent='0:00';
+          hint.style.color='#e76d52';hint.textContent=e.message;draw();
+        }
       }
 
       function resize(){
         var dpr=window.devicePixelRatio||1;
         var rect=canvas.getBoundingClientRect();
         canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;
-        ctx.scale(dpr,dpr);draw();
+        draw();
       }
       window.addEventListener('resize',resize);resize();
       timeEl.textContent='0:00';draw();
