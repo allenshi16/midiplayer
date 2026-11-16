@@ -167,7 +167,8 @@ function buildRelated(list) {
       .map((b, j) => ({ j, s: relatedScore(a, b) }))
       .filter((x) => x.j !== i)
       .sort((x, y) => y.s - x.s || list[x.j].slug.localeCompare(list[y.j].slug))
-      .slice(0, RELATED_SONG_LIMIT)
+      // leave one slot per row free so the inbound repair pass below can add links
+      .slice(0, RELATED_SONG_LIMIT - 1)
   );
   const inbound = new Array(n).fill(0);
   picks.forEach((row) => row.forEach((x) => inbound[x.j]++));
