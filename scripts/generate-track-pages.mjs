@@ -356,7 +356,7 @@ function renderPage(track, prev, next, related) {
       .song-stats{display:flex;gap:26px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:34px;flex-wrap:wrap}
       .song-stats b{color:var(--ink);font-weight:600}
       .demo-shell{background:#242525;border-radius:14px;padding:26px;margin-bottom:40px}
-      #demoCanvas{position:static;left:auto;right:auto;top:auto;width:100%;max-width:100%;height:220px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#363a35 27px);border-radius:8px;display:block}
+      #demoCanvas{width:100%;max-width:100%;height:220px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#363a35 27px);border-radius:8px;display:block}
       .demo-controls{display:flex;align-items:center;gap:18px;margin-top:16px;flex-wrap:wrap}
       .demo-play{width:46px;height:46px;border-radius:50%;background:var(--coral);border:0;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 0 0 5px rgba(231,109,82,.14)}
       .demo-progress{flex:1;accent-color:var(--coral);min-width:180px}
