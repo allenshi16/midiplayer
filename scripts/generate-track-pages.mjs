@@ -316,8 +316,10 @@ function renderPage(track, prev, next, related) {
     }))
   };
   const faqHtml = faq(track).map((f) => `
-      <h3>${esc(f.q)}</h3>
-      <p>${esc(f.a)}</p>`).join('\n');
+      <div class="faq-item">
+        <h3>${esc(f.q)}</h3>
+        <p>${esc(f.a)}</p>
+      </div>`).join('\n');
   const nav = [prev, next].filter(Boolean).map((t) =>
     `<a class="song-nav-link" href="/songs/${t.slug}/">${esc(t.title)}</a>`).join(' · ');
 
