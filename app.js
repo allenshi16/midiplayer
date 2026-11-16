@@ -169,6 +169,14 @@ function parseMidi(buffer) {
         if (starts.length === 0) open.delete(key);
       }
     });
+    // notes that never get a note-off still sound: close them one beat after their start, as the converter does
+    open.forEach((starts) => {
+      for (const start of starts) {
+        notes.push({ start: tickToSeconds(start.tick), duration: Math.max(0.04, tickToSeconds(start.tick + ticksPerBeat) - tickToSeconds(start.tick)), pitch: start.note, velocity: start.velocity / 127, channel: start.channel, color: colors[index % colors.length] });
+        noteCount += 1;
+        if (noteCount > MAX_NOTES) throw new Error('MIDI file contains too many notes');
+      }
+    });
     const isDrumTrack = raw.events.some((event) => event.channel === 9);
     return { name: raw.name, instrument: isDrumTrack ? 'Drum Kit' : `Program ${raw.program}`, color: colors[index % colors.length], notes, muted: false };
   }).filter((track) => track.notes.length > 0);
