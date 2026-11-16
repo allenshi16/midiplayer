@@ -335,13 +335,15 @@ async function setPlaying(next) {
 }
 
 function drawNotes() {
-  context.clearRect(0, 0, canvas.width, canvas.height);
+  const W = canvas.clientWidth;
+  const H = canvas.clientHeight;
+  context.clearRect(0, 0, W, H);
   if (!activeData) return;
   const noteHeight = 9;
   activeData.tracks.forEach((track, trackIndex) => track.notes.forEach((note) => {
-    const x = note.start / activeData.duration * canvas.width * zoomScale;
-    const width = Math.max(3, note.duration / activeData.duration * canvas.width * zoomScale);
-    const y = Math.max(8, Math.min(canvas.height - noteHeight - 5, (108 - note.pitch) / 48 * (canvas.height - 20)));
+    const x = note.start / activeData.duration * W * zoomScale;
+    const width = Math.max(3, note.duration / activeData.duration * W * zoomScale);
+    const y = Math.max(8, Math.min(H - noteHeight - 5, (108 - note.pitch) / 48 * (H - 20)));
     context.globalAlpha = mutedTracks.has(trackIndex) ? 0.16 : 0.92;
     context.fillStyle = track.color;
     context.fillRect(x, y, width, noteHeight);
@@ -353,6 +355,15 @@ function drawNotes() {
   }));
   context.globalAlpha = 1;
 }
+
+function resizeCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(canvas.clientWidth * dpr);
+  canvas.height = Math.round(canvas.clientHeight * dpr);
+  context.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawNotes();
+}
+window.addEventListener('resize', resizeCanvas);
 
 function renderTracks() {
   if (!activeData) return;
@@ -465,6 +476,7 @@ document.addEventListener('keydown', (event) => {
   if (event.key.toLowerCase() === 'b') $('#setBBtn').click();
 });
 
+resizeCanvas();
 applyData(makeDemoData());
 
 // Deep link from song pages: /?mid=/songs/<slug>/melody.mid&name=<title>
