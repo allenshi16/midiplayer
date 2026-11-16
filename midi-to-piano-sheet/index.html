@@ -312,7 +312,7 @@
                   var startTick=activeNotes[note].tick;
                   var durTicks=absTick-startTick;
                   var startSec=tickToSec(startTick);
-                  var durSec=tickToSec(durTicks,ticksPerBeat,tempoMap);
+                  var durSec=tickToSec(startTick+durTicks)-startSec;
                   notes.push({pitch:note,start:startSec,dur:durSec,tick:startTick,durTicks:durTicks});
                   delete activeNotes[note];
                 }
@@ -323,7 +323,7 @@
                 var startTick2=activeNotes[note2].tick;
                 var durTicks2=absTick-startTick2;
                 var startSec2=tickToSec(startTick2);
-                var durSec2=tickToSec(durTicks2,ticksPerBeat,tempoMap);
+                var durSec2=tickToSec(startTick2+durTicks2)-startSec2;
                 notes.push({pitch:note2,start:startSec2,dur:durSec2,tick:startTick2,durTicks:durTicks2});
                 delete activeNotes[note2];
               }
@@ -356,17 +356,16 @@
         for(var p in activeNotes){
           var st=activeNotes[p].tick;
           var dt=ticksPerBeat; // default quarter
-          notes.push({pitch:parseInt(p),start:tickToSec(st),dur:tickToSec(dt,ticksPerBeat,tempoMap),tick:st,durTicks:dt});
+          notes.push({pitch:parseInt(p),start:tickToSec(st),dur:tickToSec(st+dt)-tickToSec(st),tick:st,durTicks:dt});
         }
 
         // Sort by start time, then pitch
         notes.sort(function(a,b){return a.start-b.start||a.pitch-b.pitch});
         if(!notes.length)throw new Error('this file contains no notes to render');
 
-        // Quantize durations
-        var beatSec=60/tempoMap[0].bpm;
+        // Quantize in beats (tempo-independent) so mid-file tempo changes don't skew note values
         notes.forEach(function(n){
-          var q=quantizeDuration(n.dur,beatSec);
+          var q=quantizeDuration(n.durTicks/ticksPerBeat,1);
           n.quantIdx=q.idx;
           n.quantName=q.name;
           n.quantBeats=q.beats;
