@@ -30,6 +30,7 @@ let loopA = null;
 let loopB = null;
 let zoomScale = 1;
 let soundProfile = 'piano';
+let practiceStep = 0;
 const MAX_EVENTS = 500000;
 const MAX_NOTES = 100000;
 const MAX_SCHEDULED_SOURCES = 12000;
@@ -401,6 +402,7 @@ function renderTracks() {
 }
 
 function applyData(data, fileName = 'Nocturne in E♭ Major') {
+  resetPractice();
   activeData = data;
   mutedTracks.clear();
   loopA = null;
@@ -428,6 +430,7 @@ function applyData(data, fileName = 'Nocturne in E♭ Major') {
 async function loadFile(file) {
   if (!file) return;
   const request = ++loadRequest;
+  resetPractice();
   if (!/\.midi?$/i.test(file.name)) { $('#uploadTitle').textContent = 'MIDI files only'; $('#uploadSub').textContent = 'Try a .mid or .midi file'; return; }
   if (file.size > 50 * 1024 * 1024) { $('#uploadTitle').textContent = 'File is too large'; $('#uploadSub').textContent = 'Please choose a MIDI file under 50MB'; return; }
   try {
@@ -474,6 +477,92 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowRight') { progress.value = String(Math.min(Number(progress.max), Number(progress.value) + 5)); progress.dispatchEvent(new Event('input')); }
   if (event.key.toLowerCase() === 'a') $('#setABtn').click();
   if (event.key.toLowerCase() === 'b') $('#setBBtn').click();
+});
+
+// Practice uses the existing transport; analytics contain no uploaded file metadata.
+function practiceEvent(event, step) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event, practice_id: 'twinkle-opening-v1', example_slug: 'twinkle-twinkle', step });
+}
+
+function resetPractice() {
+  practiceStep = 0;
+  $('#practiceNext').hidden = true;
+  $('#practiceStatus').textContent = 'Starting loads the example in place of the current song. Step completion is self-reported.';
+}
+
+$('#practiceStart').addEventListener('click', async () => {
+  const request = ++loadRequest;
+  resetPractice();
+  stopPlayback();
+  $('#practiceStatus').textContent = 'Loading the example…';
+  try {
+    // Unlock audio in the click gesture before fetching the local example.
+    await ensureAudio();
+    const response = await fetch('/songs/twinkle-twinkle/melody.mid');
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = parseMidi(await response.arrayBuffer());
+    if (request !== loadRequest) return;
+    applyData(data, 'Twinkle, Twinkle, Little Star');
+    tempo.value = '100';
+    tempo.dispatchEvent(new Event('input'));
+    loopEnabled = false;
+    $('#loopBtn').classList.remove('active');
+    $('#loopBtn').setAttribute('aria-pressed', 'false');
+    await setPlaying(true);
+    if (request !== loadRequest) return;
+    if (!playing) throw new Error('Audio could not start. Try again.');
+    practiceStep = 1;
+    $('#practiceNext').hidden = false;
+    $('#practiceNext').textContent = 'I listened — slow down';
+    $('#practiceStatus').textContent = 'Step 1 of 3: Listen and follow the notes. Continue when you are ready.';
+    practiceEvent('practice_start', 1);
+  } catch (error) {
+    if (request !== loadRequest) return;
+    resetPractice();
+    $('#practiceStatus').textContent = `Could not start practice: ${error.message} Your upload controls remain available.`;
+  }
+});
+
+$('#practiceNext').addEventListener('click', async () => {
+  if (!practiceStep) return;
+  const step = practiceStep;
+  const request = loadRequest;
+  $('#practiceNext').disabled = true;
+  try {
+    stopPlayback('Paused');
+    if (step < 3) {
+      tempo.value = step === 1 ? '70' : '100';
+      tempo.dispatchEvent(new Event('input'));
+      // The stored example is 100 BPM; its opening phrase spans eight beats (4.8s).
+      progress.value = '0';
+      updateProgress();
+      $('#setABtn').click();
+      progress.value = '4.8';
+      updateProgress();
+      $('#setBBtn').click();
+      $('#prevBtn').click();
+      await setPlaying(true);
+      if (request !== loadRequest) return;
+      if (!playing) {
+        $('#practiceStatus').textContent = 'Playback could not start. Press the step button again to retry.';
+        return;
+      }
+      practiceStep = step + 1;
+      $('#practiceNext').textContent = step === 1 ? 'I practiced — try full speed' : 'Mark practice complete';
+      $('#practiceStatus').textContent = step === 1
+        ? 'Step 2 of 3: Play or hum along at 70%. A–B repeats the opening phrase; adjust the existing controls whenever you like.'
+        : 'Step 3 of 3: Try the phrase at 100%. Mark complete when you feel ready; no microphone or performance scoring is used.';
+    } else {
+      practiceStep = 0;
+      $('#practiceNext').hidden = true;
+      $('#practiceStatus').textContent = 'Practice complete — well done taking time to repeat the phrase. Start again, explore the song, or choose your own MIDI.';
+    }
+    practiceEvent('practice_step_complete', step);
+    if (step === 3) practiceEvent('practice_complete', 3);
+  } finally {
+    $('#practiceNext').disabled = false;
+  }
 });
 
 resizeCanvas();

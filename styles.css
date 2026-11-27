@@ -4,3 +4,5 @@
 
 .ad-slot{display:block}.ad-slot:empty{display:none}
 @media(max-width:700px){#chooseBtn,.primary-btn,.demo-btn,.loop-btn,#setABtn,#setBBtn,#clearLoopBtn,.editor-toolbar button,.viz-modes button,.kb-toolbar button,.kb-toolbar select,#sampleRateSelect,#bitrateSelect{min-height:44px}#setABtn,#setBBtn,#clearLoopBtn{min-width:44px}.icon-btn,.more-btn,.track-mute,.volume-btn,.transport-btn,#zoomOut,#zoomIn,.play-btn,.tab{min-width:44px;min-height:44px}.visual-tabs{flex-wrap:wrap;height:auto;gap:10px;padding:6px 0}.zoom{padding-right:0}}
+
+.example-practice{margin:0 5% 28px;padding:24px;border:1px solid var(--line);border-radius:12px}.example-practice h2{margin:0 0 12px;font-size:22px}.example-practice p,.example-practice li{font-size:14px;line-height:1.7}.example-practice ol{padding-left:22px}.practice-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.practice-actions [hidden]{display:none}

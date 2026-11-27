@@ -88,10 +88,13 @@ const COLLECTIONS = [
     cardSub: 'Free no-copyright classical & folk melodies',
     h1: 'Public Domain MIDI',
     pageTitle: 'Public Domain MIDI — Free No-Copyright Classical & Folk Music | MIDI Player Online',
-    metaDescription: 'Browse 50+ public-domain MIDI melodies — classical, folk and carols by Beethoven, Mozart, Bach and traditional composers. Free, no copyright, plays instantly in your browser.',
-    ogDescription: 'Free no-copyright public-domain melodies — play instantly in your browser.',
-    sub: 'Looking for MIDI music with no copyright restrictions? Every melody in this library is in the public domain — composed by Beethoven, Mozart, Pachelbel, Grieg and traditional folk writers whose work is free for anyone to play, arrange and perform. Each song page has an instant in-browser demo, a free .mid of that melody to download, and a one-click link that opens it in the main player with piano roll, tempo control and A/B looping — all locally, with nothing uploaded to a server.',
+    metaDescription: `Browse ${tracks.length} public-domain MIDI melodies with a verifiable SMF Type 0 specification table, direct .mid downloads, and instant browser playback — classical, folk and carols by Beethoven, Mozart, Bach and traditional composers.`,
+    ogDescription: 'Free no-copyright public-domain melodies — specification table, direct .mid downloads, and instant browser playback.',
+    sub: `Looking for MIDI music with no copyright restrictions? Every melody in this ${tracks.length}-track library is in the public domain — composed by Beethoven, Mozart, Pachelbel, Grieg and traditional folk writers whose work is free for anyone to play, arrange and perform. Compare exact file specs in the table below, download any single-track melody.mid directly, or open it in the main player with piano roll, tempo control and A/B looping — all locally, with nothing uploaded to a server.`,
     trackSlugs: null, // null = all tracks
+    dateModified: '2026-11-27',
+    includeSpecTable: true,
+    includeCitationBlock: true,
     faqs: [
       {
         q: 'What is public domain MIDI music?',
@@ -104,6 +107,14 @@ const COLLECTIONS = [
       {
         q: 'Do you offer free MIDI file downloads?',
         a: 'Yes. Every song page publishes melody.mid — a format-0, single-track MIDI built from the same notes the on-page demo plays — free to download, and a link that loads it straight into the main player. Playback and parsing happen in your browser; no account and no upload.'
+      },
+      {
+        q: 'How are the MIDI specifications in the table calculated?',
+        a: 'Every SMF format, track count, note count, tempo (BPM), duration and byte size in the specification table is parsed directly from the checked-in melody.mid binary files and verified against scripts/track-data.json during page generation. No values are estimated or hand-entered.'
+      },
+      {
+        q: 'How should I cite or attribute this public-domain MIDI library?',
+        a: 'Use either the plain-text or HTML snippet in the "How to cite & reuse" section above and link to https://midiplayeronline.com/songs/public-domain/. Both snippets are rendered in static HTML so you can copy them with one click or manually without JavaScript.'
       }
     ]
   }
@@ -248,6 +259,90 @@ function encodeMidi(track) {
     ...str('MThd'), ...len(6), 0, 0, 0, 1, (MIDI_TPQ >> 8) & 0xff, MIDI_TPQ & 0xff,
     ...str('MTrk'), ...len(body.length), ...body
   ]);
+}
+
+function readMidiVlq(bytes, state) {
+  let value = 0;
+  let byte = 0;
+  let count = 0;
+  do {
+    if (state.offset >= state.end || count >= 4) throw new Error('Invalid MIDI VLQ');
+    byte = bytes[state.offset++];
+    value = (value << 7) | (byte & 0x7f);
+    count += 1;
+  } while (byte & 0x80);
+  return value;
+}
+
+function inspectMidi(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const magic = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
+  if (magic !== 'MThd') throw new Error(`Invalid MIDI magic: ${magic}`);
+  const headerLen = view.getUint32(4);
+  const format = view.getUint16(8);
+  const trackCount = view.getUint16(10);
+  const division = view.getUint16(12);
+  let offset = 8 + headerLen;
+  let tempoMicroseconds = 500000;
+  let noteCount = 0;
+  let minPitch = 127;
+  let maxPitch = 0;
+  let lastNoteTick = 0;
+
+  for (let t = 0; t < trackCount; t++) {
+    const chunkId = String.fromCharCode(bytes[offset], bytes[offset + 1], bytes[offset + 2], bytes[offset + 3]);
+    if (chunkId !== 'MTrk') throw new Error(`Invalid track header: ${chunkId}`);
+    const trackLen = view.getUint32(offset + 4);
+    const state = { offset: offset + 8, end: offset + 8 + trackLen };
+    let tick = 0;
+    let runningStatus = 0;
+    while (state.offset < state.end) {
+      tick += readMidiVlq(bytes, state);
+      let status = bytes[state.offset++];
+      if (status < 0x80) {
+        state.offset -= 1;
+        status = runningStatus;
+      } else if (status < 0xf0) {
+        runningStatus = status;
+      }
+      if (status === 0xff) {
+        const metaType = bytes[state.offset++];
+        const metaLen = readMidiVlq(bytes, state);
+        if (metaType === 0x51 && metaLen === 3) {
+          tempoMicroseconds = (bytes[state.offset] << 16) | (bytes[state.offset + 1] << 8) | bytes[state.offset + 2];
+        }
+        state.offset += metaLen;
+        if (metaType === 0x2f) break;
+      } else if (status === 0xf0 || status === 0xf7) {
+        state.offset += readMidiVlq(bytes, state);
+      } else {
+        const type = status & 0xf0;
+        const d1 = bytes[state.offset++];
+        const d2 = (type === 0xc0 || type === 0xd0) ? 0 : bytes[state.offset++];
+        if (type === 0x90 && d2 > 0) {
+          noteCount += 1;
+          if (d1 < minPitch) minPitch = d1;
+          if (d1 > maxPitch) maxPitch = d1;
+        }
+        if (type === 0x80 || type === 0x90) {
+          lastNoteTick = Math.max(lastNoteTick, tick);
+        }
+      }
+    }
+    offset += 8 + trackLen;
+  }
+
+  return {
+    format,
+    trackCount,
+    division,
+    bpm: Math.round(60000000 / tempoMicroseconds),
+    noteCount,
+    durationSec: ((lastNoteTick / division) * (tempoMicroseconds / 1000000)).toFixed(1),
+    minPitch,
+    maxPitch,
+    byteLength: bytes.byteLength
+  };
 }
 
 function faq(track) {
@@ -563,7 +658,8 @@ ${items}
 }
 
 // ---- collection hubs (e.g. /songs/christmas/, /songs/public-domain/) ----
-function renderCollectionHub(c, allTracks) {
+function renderCollectionHub(c, allTracks, trackSpecs) {
+  const modifiedDate = c.dateModified || MODIFIED_DATE;
   const selected = c.trackSlugs
     ? c.trackSlugs.map((s) => allTracks.find((t) => t.slug === s)).filter(Boolean)
     : allTracks;
@@ -572,15 +668,181 @@ function renderCollectionHub(c, allTracks) {
         <span class="song-card-title">${esc(t.title)}</span>
         <span class="song-card-composer">${esc(t.composer)}</span>
       </a>`).join('\n');
+  const specRows = c.includeSpecTable
+    ? selected.map((t) => {
+        const spec = trackSpecs.get(t.slug);
+        if (!spec) throw new Error(`Missing parsed MIDI spec for ${t.slug}`);
+        const midHref = `/songs/${t.slug}/melody.mid`;
+        const playerHref = `/?mid=${midHref}&name=${encodeURIComponent(t.title)}#player`;
+        return `
+            <tr>
+              <td class="spec-song"><a href="/songs/${t.slug}/">${esc(t.title)}</a></td>
+              <td>${esc(t.composer)}</td>
+              <td>${esc(t.era)}</td>
+              <td class="mono-cell">${esc(t.key)}</td>
+              <td class="mono-cell">SMF Type ${spec.format} (${spec.trackCount} track)</td>
+              <td class="mono-cell num-cell">${spec.bpm}</td>
+              <td class="mono-cell num-cell">${spec.noteCount}</td>
+              <td class="mono-cell num-cell">${spec.durationSec}s</td>
+              <td class="mono-cell">${noteName(spec.minPitch)}–${noteName(spec.maxPitch)}</td>
+              <td class="mono-cell num-cell">${spec.byteLength} B</td>
+              <td class="spec-actions"><a href="${midHref}" download="${t.slug}.mid">melody.mid</a><span aria-hidden="true"> · </span><a href="${esc(playerHref)}">Open in player</a></td>
+            </tr>`;
+      }).join('')
+    : '';
+  const specSection = c.includeSpecTable
+    ? `
+        <section id="midi-spec-table" class="spec-section" aria-labelledby="midi-spec-heading">
+          <h2 id="midi-spec-heading" class="hub-section">Public-domain MIDI specification table</h2>
+          <p class="section-intro">Every value below is parsed directly from each track's checked-in <code>melody.mid</code> binary (SMF Type 0, 1 track, ${MIDI_TPQ} PPQ) and verified against <code>scripts/track-data.json</code>.</p>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col">Song</th>
+                  <th scope="col">Composer / Origin</th>
+                  <th scope="col">Category / Era</th>
+                  <th scope="col">Key</th>
+                  <th scope="col">Format</th>
+                  <th scope="col">BPM</th>
+                  <th scope="col">Notes</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col">Pitch Range</th>
+                  <th scope="col">File Size</th>
+                  <th scope="col">Download &amp; Play</th>
+                </tr>
+              </thead>
+              <tbody>${specRows}
+              </tbody>
+            </table>
+          </div>
+        </section>`
+    : '';
+  const plainCitation = `MIDI Player Online. "Public Domain MIDI Library (${selected.length} SMF Type 0 Melodies)." MIDI Player Online, updated ${modifiedDate}, ${SITE_URL}/songs/${c.slug}/`;
+  const htmlCitation = `<a href="${SITE_URL}/songs/${c.slug}/">Public Domain MIDI Library (${selected.length} SMF Type 0 files)</a> by MIDI Player Online (updated ${modifiedDate}).`;
+  const citationSection = c.includeCitationBlock
+    ? `
+        <section id="how-to-cite" class="cite-card" aria-labelledby="cite-heading">
+          <h2 id="cite-heading">How to cite &amp; reuse</h2>
+          <p class="cite-lead">All ${selected.length} underlying melodies in this library are in the public domain (composers deceased 70+ years or traditional folk melodies). Each <code>melody.mid</code> is an original single-track, simplified melody arrangement (SMF Type 0, 480 PPQ) generated from our own note data with no copyrighted arrangements or performances.</p>
+          <p class="cite-lead">You may freely download, play, study, arrange, and link to these files for lessons, tutorials, research, or software demos. Attribution back to <a href="${SITE_URL}/songs/${c.slug}/">${SITE_URL}/songs/${c.slug}/</a> is appreciated.</p>
+          <div class="cite-grid">
+            <div class="cite-box">
+              <div class="cite-box-head">
+                <span class="cite-label">Plain-text citation</span>
+                <button type="button" class="cite-copy-btn" data-copy-target="cite-plain" hidden>Copy plain text</button>
+              </div>
+              <pre class="cite-pre"><code id="cite-plain">${esc(plainCitation)}</code></pre>
+            </div>
+            <div class="cite-box">
+              <div class="cite-box-head">
+                <span class="cite-label">HTML link snippet</span>
+                <button type="button" class="cite-copy-btn" data-copy-target="cite-html" hidden>Copy HTML</button>
+              </div>
+              <pre class="cite-pre"><code id="cite-html">${esc(htmlCitation)}</code></pre>
+            </div>
+          </div>
+          <p id="cite-copy-status" class="cite-status" aria-live="polite">Select and copy either snippet directly.</p>
+        </section>`
+    : '';
+  const metaAndNav = c.includeSpecTable || c.includeCitationBlock
+    ? `
+        <div class="hub-meta-bar">
+          <span>${selected.length} verified tracks · SMF Type 0 (1 track, ${MIDI_TPQ} PPQ) · Updated <time datetime="${modifiedDate}">${modifiedDate}</time></span>
+          <nav class="hub-jump" aria-label="Page sections">
+            ${c.includeSpecTable ? '<a href="#midi-spec-table">Specification table</a>' : ''}
+            ${c.includeCitationBlock ? '<a href="#how-to-cite">How to cite &amp; reuse</a>' : ''}
+            <a href="#song-library">Song cards</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </div>`
+    : '';
+  const extraStyles = c.includeSpecTable || c.includeCitationBlock
+    ? `
+      .hub-meta-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:28px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+      .hub-jump{display:flex;flex-wrap:wrap;gap:14px}
+      .hub-jump a{color:var(--coral);text-decoration:none}
+      .hub-jump a:hover{text-decoration:underline}
+      .section-intro{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 16px;max-width:720px}
+      .section-intro code,.cite-lead code{font-family:var(--mono);font-size:12px;background:#eeebe3;padding:2px 5px;border-radius:4px;color:var(--ink)}
+      .spec-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;-webkit-overflow-scrolling:touch}
+      .spec-table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+      .spec-table th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#faf8f3;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+      .spec-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5;color:var(--ink)}
+      .spec-table tbody tr:last-child td{border-bottom:0}
+      .spec-table tbody tr:hover{background:#fcfaf6}
+      .spec-song a,.spec-actions a{color:var(--coral);text-decoration:none;font-weight:600}
+      .spec-song a:hover,.spec-actions a:hover{text-decoration:underline}
+      .mono-cell{font-family:var(--mono);font-size:11px;white-space:nowrap}
+      .num-cell{text-align:right}
+      .spec-actions{white-space:nowrap;font-family:var(--mono);font-size:11px}
+      .cite-card{margin-top:44px;padding:24px;border:1px solid var(--line);border-radius:10px;background:#fff}
+      .cite-card h2{font-size:22px;letter-spacing:-.03em;margin:0 0 12px;font-weight:700}
+      .cite-lead{color:#5f5c55;font-size:13px;line-height:1.75;margin:0 0 12px;max-width:760px}
+      .cite-lead a{color:var(--coral)}
+      .cite-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+      .cite-box{border:1px solid var(--line);border-radius:8px;padding:14px;background:#faf8f3;min-width:0}
+      .cite-box-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+      .cite-label{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+      .cite-copy-btn{border:1px solid var(--coral);background:#fff;color:var(--coral);border-radius:6px;padding:6px 10px;font:11px var(--mono);cursor:pointer}
+      .cite-copy-btn[hidden]{display:none}
+      .cite-copy-btn:hover{background:var(--coral);color:#fff}
+      .cite-pre{margin:0;padding:10px 12px;border-radius:6px;background:#fff;border:1px solid var(--line);font-family:var(--mono);font-size:11px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--ink);user-select:all}
+      .cite-status{margin:12px 0 0;font-family:var(--mono);font-size:11px;color:var(--muted)}
+      @media(max-width:700px){.cite-grid{grid-template-columns:1fr}.cite-copy-btn{min-height:44px;padding:10px 14px}}`
+    : '';
+  const copyScript = c.includeCitationBlock
+    ? `
+    <script>
+      (function () {
+        var statusEl = document.getElementById('cite-copy-status');
+        function fallbackCopy(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+        if (statusEl) statusEl.textContent = 'Copy either snippet above with one click, or select and copy the text directly.';
+        document.querySelectorAll('.cite-copy-btn').forEach(function (btn) {
+          btn.hidden = false;
+          btn.addEventListener('click', function () {
+            var targetId = btn.getAttribute('data-copy-target');
+            var codeEl = targetId ? document.getElementById(targetId) : null;
+            if (!codeEl) return;
+            var text = codeEl.textContent || '';
+            var label = btn.textContent;
+            function done(ok) {
+              btn.textContent = ok ? 'Copied!' : 'Select & copy';
+              if (statusEl) statusEl.textContent = ok ? 'Copied citation snippet to clipboard.' : 'Clipboard access unavailable; select the snippet above and copy manually.';
+              setTimeout(function () { btn.textContent = label; }, 2000);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+            } else {
+              done(fallbackCopy(text));
+            }
+          });
+        });
+      })();
+    </script>`
+    : '';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: c.h1,
     description: c.metaDescription,
     url: `${SITE_URL}/songs/${c.slug}/`,
+    ...(c.includeSpecTable ? { numberOfItems: selected.length } : {}),
     author: { '@type': 'Organization', name: 'MIDI Player Online', url: SITE_URL },
     datePublished: LAUNCH_DATE,
-    dateModified: MODIFIED_DATE
+    dateModified: modifiedDate
   };
   const faqLd = {
     '@context': 'https://schema.org',
@@ -637,7 +899,7 @@ function renderCollectionHub(c, allTracks) {
       .faq-item h3{font-size:14px;margin:0 0 8px;letter-spacing:-.02em}
       .faq-item p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
       .back-home{display:inline-block;margin-bottom:26px;font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none}
-      .back-home:hover{color:var(--coral)}
+      .back-home:hover{color:var(--coral)}${extraStyles}
       @media(max-width:700px){.song-cards{grid-template-columns:1fr}.faq-grid{grid-template-columns:1fr;gap:20px}}
     </style>
 ${GTM_SNIPPET}
@@ -651,11 +913,11 @@ ${GTM_SNIPPET}
       <main class="hub-page">
         <a class="back-home" href="/songs/">← All songs</a>
         <h1>${esc(c.h1)}</h1>
-        <p class="hub-sub">${esc(c.sub)}</p>
-        <div class="song-cards">
+        <p class="hub-sub">${esc(c.sub)}</p>${metaAndNav}${specSection}${citationSection}
+        ${c.includeSpecTable || c.includeCitationBlock ? `<h2 id="song-library" class="hub-section">Browse all ${selected.length} songs</h2>\n        ` : ''}<div class="song-cards">
 ${items}
         </div>
-        <h2 class="hub-section">Frequently asked questions</h2>
+        <h2 id="faq" class="hub-section">Frequently asked questions</h2>
         <div class="faq-grid">
 ${faqHtml}
         </div>
@@ -664,7 +926,7 @@ ${faqHtml}
       <footer><span>MIDI Player Online · play MIDI files online</span><span>100% local · free · no account · <a href="/privacy/">Privacy</a></span></footer>
     </div>
     <script src="/ads.js" defer></script>
-    <script src="/ga.js" defer></script>
+    <script src="/ga.js" defer></script>${copyScript}
   </body>
 </html>
 `;
@@ -683,6 +945,7 @@ const demoPlayerJs = `(function () {
   });
   var duration = notes.reduce(function (m, n) { return Math.max(m, n.start + n.duration); }, 1);
   var audio = null, master = null, playing = false, raf = 0, elapsed = 0, playStart = 0;
+  var sources = [], playRequest = 0;
   var btn = document.getElementById('demoPlay');
   var range = document.getElementById('demoProgress');
   var timeEl = document.getElementById('demoTime');
@@ -715,32 +978,42 @@ const demoPlayerJs = `(function () {
     }
   }
 
-  function ensureAudio() {
-    if (audio) { if (audio.state === 'suspended') audio.resume(); return; }
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return false;
-    audio = new AC();
-    master = audio.createGain();
-    master.gain.value = 0.5;
-    master.connect(audio.destination);
+  async function ensureAudio() {
+    if (!audio) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) throw new Error('Web Audio is not supported in this browser');
+      audio = new AC();
+      master = audio.createGain();
+      master.gain.value = 0.5;
+      master.connect(audio.destination);
+    }
+    if (audio.state === 'suspended') await audio.resume();
     return true;
   }
 
+  function stopSources() {
+    sources.forEach(function (source) { try { source.stop(); } catch (_) {} });
+    sources = [];
+  }
+
   function schedule(from) {
+    stopSources();
     var now = audio.currentTime + 0.05;
     notes.forEach(function (n) {
+      if (n.start + n.duration <= from) return;
+      var remaining = n.start + n.duration - Math.max(from, n.start);
       var t = now + Math.max(0, n.start - from);
-      if (t < audio.currentTime) return;
       var osc = audio.createOscillator();
       var g = audio.createGain();
       osc.type = 'triangle';
       osc.frequency.value = 440 * Math.pow(2, (n.pitch - 69) / 12);
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.1, n.duration));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.03, remaining));
       osc.connect(g).connect(master);
       osc.start(t);
-      osc.stop(t + n.duration + 0.05);
+      osc.stop(t + remaining + 0.05);
+      sources.push(osc);
     });
   }
 
@@ -755,18 +1028,28 @@ const demoPlayerJs = `(function () {
     if (playing) raf = requestAnimationFrame(tick);
   }
 
-  function play() {
-    if (!ensureAudio()) return;
-    playStart = performance.now() - elapsed * 1000;
-    schedule(elapsed);
+  async function play() {
+    var request = ++playRequest;
     playing = true;
     btn.textContent = 'Ⅱ';
     btn.setAttribute('aria-label', 'Pause');
-    raf = requestAnimationFrame(tick);
+    try {
+      await ensureAudio();
+      if (request !== playRequest || !playing) return;
+      playStart = performance.now() - elapsed * 1000;
+      schedule(elapsed);
+      raf = requestAnimationFrame(tick);
+    } catch (error) {
+      if (request !== playRequest) return;
+      stop();
+      timeEl.textContent = 'Playback unavailable: ' + error.message;
+    }
   }
 
   function stop() {
+    ++playRequest;
     playing = false;
+    stopSources();
     cancelAnimationFrame(raf);
     btn.textContent = '\\u25B6';
     btn.setAttribute('aria-label', 'Play');
@@ -780,7 +1063,10 @@ const demoPlayerJs = `(function () {
   range.addEventListener('input', function () {
     elapsed = (Number(range.value) / 100) * duration;
     timeEl.textContent = fmt(elapsed) + ' / ' + fmt(duration);
-    if (playing) schedule(elapsed);
+    if (playing && audio) {
+      playStart = performance.now() - elapsed * 1000;
+      schedule(elapsed);
+    }
     draw();
   });
 
@@ -806,21 +1092,28 @@ await mkdir(OUT_DIR, { recursive: true });
 await writeFile(join(OUT_DIR, 'demo-player.js'), demoPlayerJs);
 
 // ---- write track pages + MIDI files ----
+const trackSpecs = new Map();
 for (let i = 0; i < tracks.length; i++) {
   const track = tracks[i];
   const prev = tracks[i - 1] || null;
   const next = tracks[i + 1] || null;
   const dir = join(OUT_DIR, track.slug);
   await mkdir(dir, { recursive: true });
+  const midiBytes = encodeMidi(track);
+  const spec = inspectMidi(midiBytes);
+  if (spec.format !== 0 || spec.trackCount !== 1 || spec.noteCount !== track.notes.length || spec.bpm !== track.bpm || spec.durationSec !== durationSeconds(track)) {
+    throw new Error(`MIDI spec verification failed for ${track.slug}`);
+  }
+  trackSpecs.set(track.slug, spec);
   await writeFile(join(dir, 'index.html'), renderPage(track, prev, next, RELATED[i]));
-  await writeFile(join(dir, 'melody.mid'), encodeMidi(track));
+  await writeFile(join(dir, 'melody.mid'), midiBytes);
 }
 
 // ---- write collection hubs ----
 for (const c of COLLECTIONS) {
   const dir = join(OUT_DIR, c.slug);
   await mkdir(dir, { recursive: true });
-  await writeFile(join(dir, 'index.html'), renderCollectionHub(c, tracks));
+  await writeFile(join(dir, 'index.html'), renderCollectionHub(c, tracks, trackSpecs));
 }
 
 // ---- write hub ----
@@ -854,7 +1147,7 @@ const songUrls = tracks
   .map((t) => `  <url>\n    <loc>${SITE_URL}/songs/${t.slug}/</loc>\n    <lastmod>${LASTMOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`)
   .join('\n');
 const collectionUrls = COLLECTIONS
-  .map((c) => `  <url>\n    <loc>${SITE_URL}/songs/${c.slug}/</loc>\n    <lastmod>${LASTMOD}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`)
+  .map((c) => `  <url>\n    <loc>${SITE_URL}/songs/${c.slug}/</loc>\n    <lastmod>${c.dateModified || LASTMOD}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`)
   .join('\n');
 const hubUrl = `  <url>\n    <loc>${SITE_URL}/songs/</loc>\n    <lastmod>${LASTMOD}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`;
 // remove previously generated /songs/ entries, then re-insert before </urlset>.

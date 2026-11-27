@@ -10,6 +10,7 @@
   });
   var duration = notes.reduce(function (m, n) { return Math.max(m, n.start + n.duration); }, 1);
   var audio = null, master = null, playing = false, raf = 0, elapsed = 0, playStart = 0;
+  var sources = [], playRequest = 0;
   var btn = document.getElementById('demoPlay');
   var range = document.getElementById('demoProgress');
   var timeEl = document.getElementById('demoTime');
@@ -42,32 +43,42 @@
     }
   }
 
-  function ensureAudio() {
-    if (audio) { if (audio.state === 'suspended') audio.resume(); return; }
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return false;
-    audio = new AC();
-    master = audio.createGain();
-    master.gain.value = 0.5;
-    master.connect(audio.destination);
+  async function ensureAudio() {
+    if (!audio) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) throw new Error('Web Audio is not supported in this browser');
+      audio = new AC();
+      master = audio.createGain();
+      master.gain.value = 0.5;
+      master.connect(audio.destination);
+    }
+    if (audio.state === 'suspended') await audio.resume();
     return true;
   }
 
+  function stopSources() {
+    sources.forEach(function (source) { try { source.stop(); } catch (_) {} });
+    sources = [];
+  }
+
   function schedule(from) {
+    stopSources();
     var now = audio.currentTime + 0.05;
     notes.forEach(function (n) {
+      if (n.start + n.duration <= from) return;
+      var remaining = n.start + n.duration - Math.max(from, n.start);
       var t = now + Math.max(0, n.start - from);
-      if (t < audio.currentTime) return;
       var osc = audio.createOscillator();
       var g = audio.createGain();
       osc.type = 'triangle';
       osc.frequency.value = 440 * Math.pow(2, (n.pitch - 69) / 12);
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.1, n.duration));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.03, remaining));
       osc.connect(g).connect(master);
       osc.start(t);
-      osc.stop(t + n.duration + 0.05);
+      osc.stop(t + remaining + 0.05);
+      sources.push(osc);
     });
   }
 
@@ -82,18 +93,28 @@
     if (playing) raf = requestAnimationFrame(tick);
   }
 
-  function play() {
-    if (!ensureAudio()) return;
-    playStart = performance.now() - elapsed * 1000;
-    schedule(elapsed);
+  async function play() {
+    var request = ++playRequest;
     playing = true;
     btn.textContent = 'Ⅱ';
     btn.setAttribute('aria-label', 'Pause');
-    raf = requestAnimationFrame(tick);
+    try {
+      await ensureAudio();
+      if (request !== playRequest || !playing) return;
+      playStart = performance.now() - elapsed * 1000;
+      schedule(elapsed);
+      raf = requestAnimationFrame(tick);
+    } catch (error) {
+      if (request !== playRequest) return;
+      stop();
+      timeEl.textContent = 'Playback unavailable: ' + error.message;
+    }
   }
 
   function stop() {
+    ++playRequest;
     playing = false;
+    stopSources();
     cancelAnimationFrame(raf);
     btn.textContent = '\u25B6';
     btn.setAttribute('aria-label', 'Play');
@@ -107,7 +128,10 @@
   range.addEventListener('input', function () {
     elapsed = (Number(range.value) / 100) * duration;
     timeEl.textContent = fmt(elapsed) + ' / ' + fmt(duration);
-    if (playing) schedule(elapsed);
+    if (playing && audio) {
+      playStart = performance.now() - elapsed * 1000;
+      schedule(elapsed);
+    }
     draw();
   });
 
