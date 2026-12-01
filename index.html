@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Play MIDI files online in your browser — no upload, no account, no install. Online MIDI Player with piano roll, tempo control, A/B loop practice, and 100% local processing." />
+    <meta name="description" content="Play .mid and .midi files online free in your browser — no upload, no account, no install. Online MIDI player with piano roll playback, 50%–150% tempo control, and A/B loop practice." />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
@@ -12,16 +12,16 @@
     <meta name="adsense-client" content="" />
     <meta name="ga-measurement" content="" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Online MIDI Player — Play MIDI Online Free" />
-    <meta property="og:description" content="Play MIDI files online with piano roll visualization, tempo control, and A/B loop practice. 100% local — nothing uploaded." />
+    <meta property="og:title" content="Online MIDI Player — Play .mid Files Online Free" />
+    <meta property="og:description" content="Play .mid and .midi files online in your browser with piano roll playback, tempo control, and A/B loop practice. 100% local — nothing uploaded." />
     <meta property="og:url" content="https://midiplayeronline.com/" />
     <meta property="og:image" content="https://midiplayeronline.com/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ovsvoyager" />
-    <meta name="twitter:title" content="Online MIDI Player — Play MIDI Online Free" />
-    <meta name="twitter:description" content="Play MIDI files online in your browser. No upload, no account, no install. 100% local." />
+    <meta name="twitter:title" content="Online MIDI Player — Play .mid Files Online Free" />
+    <meta name="twitter:description" content="Play .mid and .midi files online in your browser. No upload, no account, no install. 100% local." />
     <meta name="twitter:image" content="https://midiplayeronline.com/og-image.png" />
-    <title>Online MIDI Player — Play MIDI Online Free</title>
+    <title>Online MIDI Player — Play .mid Files Online Free</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -33,17 +33,17 @@
         "name": "MIDI Player Online",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
-        "description": "Play MIDI files online in your browser with piano roll visualization, tempo control, and A/B loop practice. 100% local processing — no upload required.",
+        "description": "Play .mid and .midi files online in your browser with piano roll playback, tempo control, and A/B loop practice. 100% local processing — no upload required.",
         "url": "https://midiplayeronline.com/",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "featureList": [
-          "Piano roll view of every note in the file",
+          "Instant browser playback for SMF Type 0 and Type 1 .mid files",
           "Tempo control from 50% to 150%",
           "A/B loop points for practising a passage"
         ],
         "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
         "datePublished": "2026-08-06",
-        "dateModified":"2026-11-15"
+        "dateModified": "2026-12-01"
       }
     </script>
     <script type="application/ld+json">{
@@ -51,7 +51,7 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type":"Question","name":"What is an online MIDI player?","acceptedAnswer":{"@type":"Answer","text":"An online MIDI player is a web-based tool that lets you open and play MIDI files directly in your browser without installing any software. MIDI Player Online parses .mid and .midi files locally, displays the notes on a piano roll, and plays the audio using the Web Audio API. Your files never leave your device."}},
-    {"@type":"Question","name":"What MIDI file formats does this player support?","acceptedAnswer":{"@type":"Answer","text":"MIDI Player Online supports standard .mid and .midi files in Type 0 (single-track), Type 1 (multi-track), and Type 2 (multi-sequence) formats. Files up to 50 MB are accepted. The player reads standard MIDI events including note-on, note-off, tempo changes, program changes, and control changes."}},
+    {"@type":"Question","name":"What MIDI file formats does this player support?","acceptedAnswer":{"@type":"Answer","text":"MIDI Player Online plays standard .mid and .midi files in Type 0 (single-track) and Type 1 (multi-track) formats up to 50 MB, reading note-on, note-off, tempo changes, and program changes. To inspect Type 2 files or view full SMF headers and track metadata, use our MIDI Viewer & Track Inspector."}},
     {"@type":"Question","name":"Are my MIDI files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. MIDI Player Online processes everything locally in your browser using JavaScript and the Web Audio API. Your MIDI files are never uploaded, stored, or transmitted to any server. The tool works even without an internet connection after the initial page load."}},
     {"@type":"Question","name":"How does the A/B loop practice feature work?","acceptedAnswer":{"@type":"Answer","text":"The A/B loop lets you mark a start point (A) and an end point (B) on the timeline. When playback reaches B, it jumps back to A and repeats. This is ideal for practicing a difficult phrase, isolating a chord progression, or looping a section to study the arrangement. You can set A and B at the current playhead position by clicking the buttons while the song is playing."}},
     {"@type":"Question","name":"Can I slow down the tempo for practice?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tempo slider lets you adjust playback speed from 50% to 150% of the original tempo. Slowing down a passage makes it easier to follow individual notes on the piano roll and hear how the tracks interact, which is essential for learning by ear."}},
@@ -91,7 +91,7 @@
     <div class="shell">
       <header class="topbar">
         <a class="brand" href="#top" aria-label="MIDI Player Online home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>MIDI<span class="brand-dim">PLAYER ONLINE</span></span></a>
-        <nav class="nav-links" aria-label="Main navigation"><a class="active" href="#player">Player</a><a href="#features">How it works</a><a href="#privacy">Privacy</a></nav>
+        <nav class="nav-links" aria-label="Main navigation"><a class="active" href="#player">Player</a><a href="/songs/christmas/">Christmas MIDI</a><a href="/songs/">Songs</a><a href="#features">How it works</a><a href="#privacy">Privacy</a></nav>
         <div class="top-actions"><span class="local-pill"><span class="pulse-dot"></span>100% local</span><button class="icon-btn" aria-label="Toggle theme">☼</button></div>
       </header>
 
@@ -123,6 +123,7 @@
           </ol>
           <div class="practice-actions"><button class="primary-btn" id="practiceStart">Start example practice</button><button class="ghost-btn" id="practiceNext" hidden>Next step</button></div>
           <p id="practiceStatus" role="status">Starting loads the example in place of the current song. Step completion is self-reported.</p>
+          <p style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><strong>December featured:</strong> Browse all 10 public-domain carols in <a href="/songs/christmas/" style="color:var(--coral);font-weight:700">Christmas Songs MIDI</a> or jump straight to <a href="/songs/we-wish-you-a-merry-christmas/" style="color:var(--coral);font-weight:700">We Wish You a Merry Christmas MIDI</a> (54 notes, G major, 120 BPM) to play, slow down, or download <code>melody.mid</code>.</p>
         </section>
 
         <section class="workspace" aria-label="MIDI player workspace">
@@ -153,15 +154,14 @@
 
           <p>MIDI Player Online accepts the two most common MIDI file extensions: <strong>.mid</strong> and <strong>.midi</strong>. Both are the same Standard MIDI File (SMF) format — the different extensions are a legacy quirk from the early days of Windows and Mac, and this player handles either one identically.</p>
 
-          <p>Under the hood, the player reads all three SMF types:</p>
+          <p>Under the hood, the homepage player plays standard metrical SMF Type 0 and Type 1 files:</p>
 
           <ul>
-            <li><strong>Type 0</strong> — a single track that contains all MIDI events interleaved. This is the simplest format and the most common for pop and rock MIDI files.</li>
-            <li><strong>Type 1</strong> — separate tracks for each instrument or channel. A typical Type 1 file might have a piano track, a bass track, a strings track, and a drums track. This is the format most useful for practice, because you can see and mute individual parts.</li>
-            <li><strong>Type 2</strong> — multiple independent sequences in one file. Less common, but supported.</li>
+            <li><strong>Type 0</strong> — a single track that contains all MIDI events interleaved. This is the simplest format and the format used by our downloadable public-domain <code>melody.mid</code> files.</li>
+            <li><strong>Type 1</strong> — separate tracks for each instrument or channel. A typical Type 1 file might have a piano track, a bass track, a strings track, and a drums track, so you can see and mute individual parts during practice.</li>
           </ul>
 
-          <p>The player reads standard MIDI events including note-on, note-off, tempo changes (including mid-file tempo shifts), program changes (instrument switches), and control changes (volume, pan, sustain pedal). Files up to 50 MB are accepted, which covers virtually any MIDI file you will encounter.</p>
+          <p>The player reads standard MIDI note-on, note-off, tempo changes (including mid-file tempo shifts), and program changes in files up to 50 MB. Need to inspect Type 2 files, SMPTE timecode, or a full track-by-track header report? Open the file in our <a href="/midi-viewer/" style="color:var(--coral)">MIDI Viewer &amp; Track Inspector</a>.</p>
 
           <h2>How the Piano Roll Visualization Works</h2>
 
@@ -208,10 +208,12 @@
           <h2>More Free MIDI Tools</h2>
 
           <div class="tool-links">
+            <a href="/songs/christmas/"><strong>Christmas Songs MIDI</strong><small>10 public-domain holiday carols to play, slow down &amp; download</small></a>
+            <a href="/songs/we-wish-you-a-merry-christmas/"><strong>We Wish You a Merry Christmas</strong><small>54-note G major carol MIDI — play online or download melody.mid</small></a>
             <a href="/songs/"><strong>Browse MIDI Songs</strong><small>50 public-domain melodies with built-in demo players</small></a>
+            <a href="/midi-viewer/"><strong>MIDI Viewer &amp; Track Inspector</strong><small>Inspect SMF headers, tempo map, tracks &amp; GM instruments</small></a>
             <a href="/midi-keyboard-online/"><strong>MIDI Keyboard</strong><small>Play a virtual piano in your browser</small></a>
             <a href="/view-midi-files/"><strong>View MIDI Files</strong><small>How to read and understand MIDI file structure</small></a>
-            <a href="/midi-viewer/"><strong>MIDI Viewer</strong><small>Open and inspect any MIDI file in your browser</small></a>
             <a href="/mp3-to-midi/"><strong>MP3 to MIDI</strong><small>Convert audio to MIDI notes in your browser</small></a>
             <a href="/midi-to-mp3/"><strong>MIDI to MP3</strong><small>Render MIDI files to MP3 audio</small></a>
             <a href="/midi-editor-online/"><strong>MIDI Editor</strong><small>Edit notes, tempo, and tracks online</small></a>
@@ -227,7 +229,7 @@
 
             <div class="seo-faq-item">
               <h3>What MIDI file formats does this player support?</h3>
-              <p>MIDI Player Online supports standard .mid and .midi files in Type 0 (single-track), Type 1 (multi-track), and Type 2 (multi-sequence) formats. Files up to 50 MB are accepted. The player reads standard MIDI events including note-on, note-off, tempo changes, program changes, and control changes.</p>
+              <p>MIDI Player Online plays standard .mid and .midi files in Type 0 (single-track) and Type 1 (multi-track) formats up to 50 MB, reading note-on, note-off, tempo changes, and program changes. To inspect Type 2 files or view full SMF headers and track metadata, use our <a href="/midi-viewer/" style="color:var(--coral)">MIDI Viewer &amp; Track Inspector</a>.</p>
             </div>
 
             <div class="seo-faq-item">
@@ -255,7 +257,7 @@
         <section class="privacy-note" id="privacy"><div class="privacy-mark">✦</div><div><h3>Your music stays yours.</h3><p>MIDI Player Online processes files locally in your browser. Nothing is uploaded, stored, or shared.</p></div><span class="privacy-code">LOCAL / PRIVATE / FAST</span></section>
       </main>
         <div class="ad-slot" aria-hidden="true"></div>
-      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="https://iammusicfont.app/" rel="noopener">I AM MUSIC Font ↗</a><span>·</span><a href="/privacy/">Privacy</a><span>v0.1 beta</span></footer>
+      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/christmas/">Christmas Songs MIDI</a><span>·</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="https://iammusicfont.app/" rel="noopener">I AM MUSIC Font ↗</a><span>·</span><a href="/privacy/">Privacy</a><span>v0.1 beta</span></footer>
     </div>
     <script src="app.js"></script>
     <script src="/ads.js" defer></script>

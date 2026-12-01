@@ -59,26 +59,48 @@ const COLLECTIONS = [
     cardSub: '10 holiday carols — play free online',
     h1: 'Christmas Songs MIDI',
     pageTitle: 'Christmas Songs MIDI — Play 10 Carols Free Online | MIDI Player Online',
-    metaDescription: 'Play Christmas songs MIDI online free — Jingle Bells, Silent Night, Joy to the World, Carol of the Bells and more public-domain carols, each with a built-in demo player. No download, no account.',
-    ogDescription: 'Hear 10 public-domain Christmas carols instantly in your browser. Free, private, no install.',
-    sub: 'Every Christmas carol below is in the public domain, so you can listen, practice and perform these melodies freely. Each song page opens with a built-in demo player — hear the tune instantly, slow the tempo for practice, or repeat a section with the A/B loop in the main player. Nothing to download, no account, everything runs locally in your browser.',
+    metaDescription: 'Play 10 public-domain Christmas songs MIDI online free — We Wish You a Merry Christmas, Jingle Bells, Silent Night, Carol of the Bells and more, with verified SMF Type 0 specs, .mid downloads, and browser practice.',
+    ogDescription: 'Hear 10 public-domain Christmas carols instantly in your browser — with SMF Type 0 specs, .mid downloads, and tempo/loop practice.',
+    sub: 'Every Christmas carol below is in the public domain, so you can listen, practice and perform these melodies freely. Compare exact SMF Type 0 track specs below, open any carol in the main player for 50%–150% tempo control and A/B looping, or download its single-track melody.mid directly — all locally in your browser.',
     trackSlugs: [
       'jingle-bells', 'silent-night', 'joy-to-the-world', 'deck-the-halls',
       'we-wish-you-a-merry-christmas', 'o-christmas-tree', 'carol-of-the-bells',
       'god-rest-ye-merry-gentlemen', 'dance-of-the-sugar-plum-fairy', 'auld-lang-syne'
     ],
+    dateModified: '2026-12-01',
+    includeSpecTable: true,
+    specTableTitle: 'Christmas MIDI track & specification table',
+    specTableIntro: 'All 10 holiday carols below are checked-in SMF Type 0 (single-track, 480 PPQ) files parsed directly from each track\'s melody.mid binary — ranging from Silent Night (14 notes, 70 BPM) to Deck the Halls (76 notes, 130 BPM) and Carol of the Bells (48 notes, 150 BPM).',
+    extraSectionsHtml: `
+        <section id="christmas-practice-guide" class="guide-card" aria-labelledby="christmas-guide-heading">
+          <h2 id="christmas-guide-heading">Practice &amp; track guide for December carols</h2>
+          <p>Every carol in this collection uses a clean <strong>single-track SMF Type 0</strong> layout (480 ticks per quarter note) so the melody stays easy to read on the piano roll without accompaniment clutter. Start with slower beginner melodies like <a href="/songs/silent-night/">Silent Night</a> (70 BPM, 14 notes) or <a href="/songs/o-christmas-tree/">O Christmas Tree</a> (100 BPM, 33 notes), then step up to <a href="/songs/we-wish-you-a-merry-christmas/">We Wish You a Merry Christmas</a> (120 BPM, 54 notes, G major, D4–D5) and <a href="/songs/deck-the-halls/">Deck the Halls</a> (130 BPM, 76 notes).</p>
+          <ul>
+            <li><strong>Slow-tempo &amp; A/B loop practice:</strong> Click <em>Open in player</em> on any row above to load that carol into the <a href="/">Online MIDI Player</a>, dial tempo down to 70%–80%, and loop tricky bars (such as the repeated "figgy pudding" response in <a href="/songs/we-wish-you-a-merry-christmas/">We Wish You a Merry Christmas</a>).</li>
+            <li><strong>Classroom &amp; holiday sing-alongs:</strong> Play directly in Chrome, Safari, Firefox, or Edge with no install, account, or file upload — ideal for piano lessons, choir pitch checks, and seasonal workshops.</li>
+            <li><strong>DAW &amp; arrangement starting points:</strong> Download any <code>melody.mid</code> directly and add your own chords, bass, or percussion in a DAW, or inspect its raw header and note events in our <a href="/midi-viewer/">MIDI Viewer &amp; Track Inspector</a>.</li>
+          </ul>
+        </section>`,
     faqs: [
       {
         q: 'Can I play Christmas songs MIDI online for free?',
-        a: 'Yes. Every carol on this page has its own demo player that runs entirely in your browser — click play and the melody starts instantly. There is nothing to download, no account to create, and no plugin to install.'
+        a: 'Yes. Every carol on this page has its own demo player and a direct "Open in player" link that runs entirely in your browser — click play and the melody starts instantly. There is nothing to download, no account to create, and no plugin to install.'
       },
       {
         q: 'Are these Christmas MIDI melodies copyright free?',
-        a: 'The compositions themselves are public domain — traditional carols like Jingle Bells (1857), Silent Night (1818) and Joy to the World (1839) are free to perform, arrange and share. Our demos are simplified single-line arrangements of those public-domain melodies.'
+        a: 'The compositions themselves are public domain — traditional carols like Jingle Bells (1857), Silent Night (1818), We Wish You a Merry Christmas (16th century) and Joy to the World (1839) are free to perform, arrange and share. Our downloads are simplified single-track SMF Type 0 arrangements of those public-domain melodies.'
       },
       {
         q: 'Which Christmas carols can I play here?',
         a: 'Ten holiday favourites: Jingle Bells, Silent Night, Joy to the World, Deck the Halls, We Wish You a Merry Christmas, O Christmas Tree, Carol of the Bells, God Rest Ye Merry Gentlemen, Dance of the Sugar Plum Fairy (from The Nutcracker) and Auld Lang Syne for New Year.'
+      },
+      {
+        q: 'How can I slow down a Christmas carol MIDI for piano practice?',
+        a: 'Click "Open in player" on any song in the specification table above to load its melody.mid into the main Online MIDI Player. There you can adjust playback tempo from 50% to 150% and set A/B loop points around any difficult phrase.'
+      },
+      {
+        q: 'What MIDI format are these Christmas files, and can I inspect their tracks?',
+        a: 'Every downloadable melody.mid is a Standard MIDI File Type 0 (1 track, 480 PPQ) built from our verified note data. You can open any downloaded file in our MIDI Viewer & Track Inspector to inspect its header, tempo event, note count, and pitch range locally.'
       }
     ]
   },
@@ -213,7 +235,7 @@ const RELATED = buildRelated(tracks);
 
 // Tool pages each song should point at, chosen by what the visitor came for.
 function toolLinks(track) {
-  const links = [{ href: '/midi-viewer/', label: 'MIDI viewer' }];
+  const links = [{ href: '/midi-viewer/', label: 'MIDI viewer & track inspector' }];
   if (/beginner/i.test(difficultyLevel(track))) links.push({ href: '/midi-keyboard-online/', label: 'online MIDI keyboard' });
   if (/classical|baroque/.test(eraGroup(track))) links.push({ href: '/midi-to-piano-sheet/', label: 'MIDI to piano sheet' });
   else links.push({ href: '/midi-to-mp3/', label: 'MIDI to MP3' });
@@ -380,9 +402,10 @@ const ORG_SCHEMA = {
   sameAs: ['https://github.com/allenshi16/midiplayer']
 };
 
-function renderPage(track, prev, next, related) {
+function renderPage(track, prev, next, related, spec) {
   const noteCount = track.notes.length;
   const midUrl = `/songs/${track.slug}/melody.mid`;
+  const trackModified = track.dateModified || MODIFIED_DATE;
   const relatedCards = related.map((t) => `
           <a class="related-card" href="/songs/${t.slug}/">
             <span class="related-card-title">${esc(t.title)}</span>
@@ -391,6 +414,10 @@ function renderPage(track, prev, next, related) {
   const collections = collectionOf(track.slug);
   const tools = toolLinks(track);
   const relatedWhy = `Chosen because they share ${esc(track.composer)}, the key of ${esc(normalizeKey(track.key))}, the ${esc(difficultyLevel(track))} level, or a collection with ${esc(track.title)}.`;
+  const trackDetailsHtml = track.trackOverview || (Array.isArray(track.useCases) && track.useCases.length)
+    ? `
+          <h2>MIDI track specifications &amp; use cases</h2>${track.trackOverview ? `\n          <p>${esc(track.trackOverview)}</p>` : ''}${spec ? `\n          <p><strong>Verified file specs:</strong> SMF Type ${spec.format} (${spec.trackCount} track, ${spec.division} PPQ) · ${spec.noteCount} notes · ${spec.bpm} BPM · ${spec.durationSec}s · pitch range ${noteName(spec.minPitch)}–${noteName(spec.maxPitch)} · ${spec.byteLength} bytes.</p>` : ''}${Array.isArray(track.useCases) && track.useCases.length ? `\n          <ul>\n${track.useCases.map((u) => `            <li>${esc(u)}</li>`).join('\n')}\n          </ul>` : ''}`
+    : '';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'MusicComposition',
@@ -401,7 +428,7 @@ function renderPage(track, prev, next, related) {
     url: `${SITE_URL}/songs/${track.slug}/`,
     author: { '@type': 'Organization', name: 'MIDI Player Online', url: SITE_URL },
     datePublished: LAUNCH_DATE,
-    dateModified: MODIFIED_DATE
+    dateModified: trackModified
   };
   const faqLd = {
     '@context': 'https://schema.org',
@@ -462,6 +489,8 @@ function renderPage(track, prev, next, related) {
       .demo-hint{color:#8f938a;font-size:11px;font-family:var(--mono);margin-top:8px}
       .song-body h2{font-size:24px;letter-spacing:-.04em;margin:34px 0 12px}
       .song-body p{color:#5f5c55;line-height:1.8;font-size:14px;max-width:640px}
+      .song-body ul{color:#5f5c55;line-height:1.8;font-size:14px;max-width:640px;padding-left:20px}
+      .song-body li{margin-bottom:8px}
       .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:8px}
       .faq-item{border-left:1px solid var(--line);padding-left:18px}
       .faq-item h3{font-size:14px;margin:0 0 8px;letter-spacing:-.02em}
@@ -527,7 +556,7 @@ ${GTM_SNIPPET}
           <p>${esc(track.difficulty || 'This piece is suitable for beginner to intermediate players. The melody in ' + track.key + ' uses comfortable finger patterns and the tempo of ' + track.bpm + ' BPM is manageable for most instruments. Focus on even tone production and steady rhythm.')}</p>
           <p>${esc(track.practiceTips || 'Begin by practicing the melody slowly with a metronome at 60 BPM. Focus on clean finger transitions and even dynamics. Once comfortable, gradually increase the tempo. Use the A/B loop feature in our online MIDI player to isolate and repeat difficult passages until they feel natural.')}</p>
           <h2>Did you know?</h2>
-          <p>${esc(track.funFact || track.description)}</p>
+          <p>${esc(track.funFact || track.description)}</p>${trackDetailsHtml}
           <h2>Play ${esc(track.title)} in MIDI Player Online</h2>
           <p>The demo above plays the single-line MIDI arrangement of ${esc(track.title)} — ${noteCount} notes in ${esc(normalizeKey(track.key))} at ${track.bpm} BPM, generated from the same <a href="${midUrl}" style="color:var(--coral)">melody.mid</a> you can download. Use "Open in piano roll" to load it into the main <a href="/" style="color:var(--coral)">Online MIDI Player</a> for note-by-note visualization, adjustable tempo and A/B practice looping. Everything runs locally in your browser — no upload, no account, no install required. You can also browse our <a href="/songs/" style="color:var(--coral)">collection of ${tracks.length} public-domain songs</a>${collections.map((c) => ` and the <a href="/songs/${c}/" style="color:var(--coral)">${esc(COLLECTIONS.find((x) => x.slug === c).h1)}</a>`).join('')}. For the file itself: ${tools.map((t) => `<a href="${t.href}" style="color:var(--coral)">${esc(t.label)}</a>`).join(', ')} — all in the browser, nothing uploaded.</p>
           <h2>Frequently asked questions</h2>
@@ -693,8 +722,8 @@ function renderCollectionHub(c, allTracks, trackSpecs) {
   const specSection = c.includeSpecTable
     ? `
         <section id="midi-spec-table" class="spec-section" aria-labelledby="midi-spec-heading">
-          <h2 id="midi-spec-heading" class="hub-section">Public-domain MIDI specification table</h2>
-          <p class="section-intro">Every value below is parsed directly from each track's checked-in <code>melody.mid</code> binary (SMF Type 0, 1 track, ${MIDI_TPQ} PPQ) and verified against <code>scripts/track-data.json</code>.</p>
+          <h2 id="midi-spec-heading" class="hub-section">${esc(c.specTableTitle || 'Public-domain MIDI specification table')}</h2>
+          <p class="section-intro">${c.specTableIntro ? esc(c.specTableIntro) : `Every value below is parsed directly from each track's checked-in <code>melody.mid</code> binary (SMF Type 0, 1 track, ${MIDI_TPQ} PPQ) and verified against <code>scripts/track-data.json</code>.`}</p>
           <div class="spec-table-wrap">
             <table class="spec-table">
               <thead>
@@ -745,26 +774,34 @@ function renderCollectionHub(c, allTracks, trackSpecs) {
           <p id="cite-copy-status" class="cite-status" aria-live="polite">Select and copy either snippet directly.</p>
         </section>`
     : '';
-  const metaAndNav = c.includeSpecTable || c.includeCitationBlock
+  const metaAndNav = c.includeSpecTable || c.includeCitationBlock || c.extraSectionsHtml
     ? `
         <div class="hub-meta-bar">
           <span>${selected.length} verified tracks · SMF Type 0 (1 track, ${MIDI_TPQ} PPQ) · Updated <time datetime="${modifiedDate}">${modifiedDate}</time></span>
           <nav class="hub-jump" aria-label="Page sections">
             ${c.includeSpecTable ? '<a href="#midi-spec-table">Specification table</a>' : ''}
+            ${c.extraSectionsHtml ? '<a href="#christmas-practice-guide">Practice guide</a>' : ''}
             ${c.includeCitationBlock ? '<a href="#how-to-cite">How to cite &amp; reuse</a>' : ''}
             <a href="#song-library">Song cards</a>
             <a href="#faq">FAQ</a>
           </nav>
         </div>`
     : '';
-  const extraStyles = c.includeSpecTable || c.includeCitationBlock
+  const extraStyles = c.includeSpecTable || c.includeCitationBlock || c.extraSectionsHtml
     ? `
       .hub-meta-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:28px;font-family:var(--mono);font-size:11px;color:var(--muted)}
       .hub-jump{display:flex;flex-wrap:wrap;gap:14px}
       .hub-jump a{color:var(--coral);text-decoration:none}
       .hub-jump a:hover{text-decoration:underline}
       .section-intro{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 16px;max-width:720px}
-      .section-intro code,.cite-lead code{font-family:var(--mono);font-size:12px;background:#eeebe3;padding:2px 5px;border-radius:4px;color:var(--ink)}
+      .section-intro code,.cite-lead code,.guide-card code{font-family:var(--mono);font-size:12px;background:#eeebe3;padding:2px 5px;border-radius:4px;color:var(--ink)}
+      .guide-card{margin-top:36px;padding:24px;border:1px solid var(--line);border-radius:10px;background:#fff}
+      .guide-card h2{font-size:22px;letter-spacing:-.03em;margin:0 0 12px;font-weight:700}
+      .guide-card p,.guide-card li{color:#5f5c55;font-size:13px;line-height:1.75;max-width:760px}
+      .guide-card ul{padding-left:20px;margin:12px 0 0}
+      .guide-card li{margin-bottom:8px}
+      .guide-card a{color:var(--coral);font-weight:600;text-decoration:none}
+      .guide-card a:hover{text-decoration:underline}
       .spec-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;-webkit-overflow-scrolling:touch}
       .spec-table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
       .spec-table th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#faf8f3;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -913,8 +950,8 @@ ${GTM_SNIPPET}
       <main class="hub-page">
         <a class="back-home" href="/songs/">← All songs</a>
         <h1>${esc(c.h1)}</h1>
-        <p class="hub-sub">${esc(c.sub)}</p>${metaAndNav}${specSection}${citationSection}
-        ${c.includeSpecTable || c.includeCitationBlock ? `<h2 id="song-library" class="hub-section">Browse all ${selected.length} songs</h2>\n        ` : ''}<div class="song-cards">
+        <p class="hub-sub">${esc(c.sub)}</p>${metaAndNav}${specSection}${c.extraSectionsHtml || ''}${citationSection}
+        ${c.includeSpecTable || c.includeCitationBlock || c.extraSectionsHtml ? `<h2 id="song-library" class="hub-section">Browse all ${selected.length} songs</h2>\n        ` : ''}<div class="song-cards">
 ${items}
         </div>
         <h2 id="faq" class="hub-section">Frequently asked questions</h2>
@@ -1105,7 +1142,7 @@ for (let i = 0; i < tracks.length; i++) {
     throw new Error(`MIDI spec verification failed for ${track.slug}`);
   }
   trackSpecs.set(track.slug, spec);
-  await writeFile(join(dir, 'index.html'), renderPage(track, prev, next, RELATED[i]));
+  await writeFile(join(dir, 'index.html'), renderPage(track, prev, next, RELATED[i], spec));
   await writeFile(join(dir, 'melody.mid'), midiBytes);
 }
 
@@ -1144,7 +1181,7 @@ const sitemapPath = join(ROOT, 'sitemap.xml');
 let sitemap = await readFile(sitemapPath, 'utf8');
 const LASTMOD = MODIFIED_DATE;
 const songUrls = tracks
-  .map((t) => `  <url>\n    <loc>${SITE_URL}/songs/${t.slug}/</loc>\n    <lastmod>${LASTMOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`)
+  .map((t) => `  <url>\n    <loc>${SITE_URL}/songs/${t.slug}/</loc>\n    <lastmod>${t.dateModified || LASTMOD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`)
   .join('\n');
 const collectionUrls = COLLECTIONS
   .map((c) => `  <url>\n    <loc>${SITE_URL}/songs/${c.slug}/</loc>\n    <lastmod>${c.dateModified || LASTMOD}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`)

@@ -46,7 +46,14 @@
       .hub-jump a{color:var(--coral);text-decoration:none}
       .hub-jump a:hover{text-decoration:underline}
       .section-intro{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 16px;max-width:720px}
-      .section-intro code,.cite-lead code{font-family:var(--mono);font-size:12px;background:#eeebe3;padding:2px 5px;border-radius:4px;color:var(--ink)}
+      .section-intro code,.cite-lead code,.guide-card code{font-family:var(--mono);font-size:12px;background:#eeebe3;padding:2px 5px;border-radius:4px;color:var(--ink)}
+      .guide-card{margin-top:36px;padding:24px;border:1px solid var(--line);border-radius:10px;background:#fff}
+      .guide-card h2{font-size:22px;letter-spacing:-.03em;margin:0 0 12px;font-weight:700}
+      .guide-card p,.guide-card li{color:#5f5c55;font-size:13px;line-height:1.75;max-width:760px}
+      .guide-card ul{padding-left:20px;margin:12px 0 0}
+      .guide-card li{margin-bottom:8px}
+      .guide-card a{color:var(--coral);font-weight:600;text-decoration:none}
+      .guide-card a:hover{text-decoration:underline}
       .spec-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;-webkit-overflow-scrolling:touch}
       .spec-table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
       .spec-table th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#faf8f3;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -97,6 +104,7 @@
           <span>50 verified tracks · SMF Type 0 (1 track, 480 PPQ) · Updated <time datetime="2026-11-27">2026-11-27</time></span>
           <nav class="hub-jump" aria-label="Page sections">
             <a href="#midi-spec-table">Specification table</a>
+            
             <a href="#how-to-cite">How to cite &amp; reuse</a>
             <a href="#song-library">Song cards</a>
             <a href="#faq">FAQ</a>

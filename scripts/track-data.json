@@ -3348,7 +3348,24 @@
       "structure": "The carol uses a call-and-response structure. The main theme (\"We wish you a merry Christmas\") serves as the call, and the figgy pudding demands (\"Now bring us some figgy pudding\") form the response. The melody is in 3/4 time with a bright, major-key character. The repetitive structure makes it easy to learn and sing along.",
       "difficulty": "Beginner. The melody is entirely within the G major scale with simple rhythms. The repetitive structure means you learn a small pattern and repeat it. The main challenge is maintaining even rhythm at the faster tempo.",
       "practiceTips": "The song's charm is in its rhythmic energy. Practice the \"figgy pudding\" section separately — the repeated notes should be crisp. The transition between the wish and the demand should be smooth. Try playing at different tempos: slow for practice, fast for festive energy.",
-      "funFact": "Figgy pudding (also called Christmas pudding) is a real British dessert — a dense, steamed pudding made with dried fruits, spices, and often soaked in brandy. The tradition of carolers demanding treats dates to the medieval period, when the poor would go door-to-door during the Christmas season."
+      "funFact": "Figgy pudding (also called Christmas pudding) is a real British dessert — a dense, steamed pudding made with dried fruits, spices, and often soaked in brandy. The tradition of carolers demanding treats dates to the medieval period, when the poor would go door-to-door during the Christmas season.",
+      "dateModified": "2026-12-01",
+      "trackOverview": "This checked-in melody.mid is a single-track Standard MIDI File (SMF Type 0, 1 track, 480 PPQ, 522 bytes) containing 54 notes across a one-octave pitch range (D4–D5) at 120 BPM (24.0 seconds). Open it in the main player to drop tempo to 70%–80% and set an A/B loop over the \"figgy pudding\" response phrase, or inspect every header and note event in the MIDI Viewer & Track Inspector.",
+      "useCases": [
+        "Beginner piano & keyboard practice: stays inside a single octave (D4–D5) in G major, easy to drill with the main player's 50%–150% tempo slider and A/B loop.",
+        "Classroom & remote music lessons: instant browser playback with no account or upload, ready for screen-shared sing-alongs and rhythm demonstrations.",
+        "DAW & arranger starting point: download the 522-byte SMF Type 0 melody.mid and layer your own left-hand chords, bass, or holiday percussion."
+      ],
+      "extraFaqs": [
+        {
+          "q": "How can I slow down We Wish You a Merry Christmas to practice?",
+          "a": "Click \"Open in piano roll\" above to load melody.mid into the main Online MIDI Player, set the tempo slider to 70% or 80%, and mark A/B loop points around the phrase you want to repeat. Playback and looping run locally in your browser."
+        },
+        {
+          "q": "What are the exact MIDI track specifications of this We Wish You a Merry Christmas file?",
+          "a": "The downloadable melody.mid is an SMF Type 0 single-track file at 480 ticks per quarter note (522 bytes), containing 54 notes in G major at 120 BPM (24.0 seconds, pitch range D4–D5). You can verify its header, tempo event, and note list in the MIDI Viewer & Track Inspector."
+        }
+      ]
     },
     {
       "slug": "o-christmas-tree",

@@ -3,19 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Free MIDI viewer: drop a .mid file into your browser and read its piano roll, note count, tempo, tracks and General MIDI instruments. No upload, no install." />
+    <meta name="description" content="Free browser MIDI viewer &amp; track inspector: drop a .mid or .midi file to inspect its piano roll, SMF header, tempo map, track list, pitch range, and General MIDI instruments locally." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://midiplayeronline.com/midi-viewer/" />
-    <meta property="og:title" content="MIDI Viewer — See Every Note in a .mid File" />
-    <meta property="og:description" content="Drop a .mid file into your browser and see the piano roll, the tempo map, the track list and every note the file contains. Nothing is uploaded." />
+    <meta property="og:title" content="MIDI Viewer &amp; Track Inspector — Inspect .mid Notes, Tempo &amp; Tracks" />
+    <meta property="og:description" content="Drop a .mid file into your browser to inspect its piano roll, SMF header, tempo map, track list, and General MIDI instruments. Nothing is uploaded." />
     <meta property="og:url" content="https://midiplayeronline.com/midi-viewer/" />
     <meta property="og:image" content="https://midiplayeronline.com/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ovsvoyager" />
-    <meta name="twitter:title" content="MIDI Viewer — See Every Note in a .mid File" />
-    <meta name="twitter:description" content="Drop a .mid file into your browser and see the piano roll, the tempo map, the track list and every note the file contains. Nothing is uploaded." />
+    <meta name="twitter:title" content="MIDI Viewer &amp; Track Inspector — Inspect .mid Notes, Tempo &amp; Tracks" />
+    <meta name="twitter:description" content="Drop a .mid file into your browser to inspect its piano roll, SMF header, tempo map, track list, and General MIDI instruments. Nothing is uploaded." />
     <meta name="twitter:image" content="https://midiplayeronline.com/og-image.png" />
-    <title>MIDI Viewer — See Every Note in a .mid File</title>
+    <title>MIDI Viewer &amp; Track Inspector — Inspect .mid Notes, Tempo &amp; Tracks</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -24,15 +24,15 @@
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "MIDI Viewer — MIDI Player Online",
+        "name": "MIDI Viewer & Track Inspector — MIDI Player Online",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
-        "description": "Open a Standard MIDI File in the browser and read it as a piano roll with real note lengths, plus a file report: format, track count, ticks per beat, tempo map, time and key signature, note count, pitch range and General MIDI instrument assignments.",
+        "description": "Browser-based MIDI viewer and track inspector: open a Standard MIDI File locally to inspect its piano roll, SMF format, track count, ticks per beat, tempo map, time and key signature, note count, pitch range, and General MIDI instrument assignments.",
         "url": "https://midiplayeronline.com/midi-viewer/",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
         "datePublished": "2026-08-06",
-        "dateModified":"2026-11-15"
+        "dateModified": "2026-12-01"
       }
     </script>
     <script type="application/ld+json">{
@@ -128,8 +128,8 @@
       </header>
       <main class="tool-page">
         <a class="back-home" href="/">← Back to Online MIDI Player</a>
-        <h1>MIDI Viewer</h1>
-        <p class="lead">Drop a <strong>.mid</strong> file anywhere on this page and the notes appear as a piano roll, with a report underneath: format, tracks, ticks per beat, tempo, note count and pitch range. Everything runs in your browser — the file is not uploaded.</p>
+        <h1>MIDI Viewer &amp; Track Inspector</h1>
+        <p class="lead">Inspect what is inside any <strong>.mid</strong> or <strong>.midi</strong> file locally in your browser: drop a file anywhere on this page to read its piano roll alongside a full track inspector report — SMF format, track list, ticks per beat, tempo map, note count, pitch range, and General MIDI instruments. For tempo slowdown and A/B practice looping, use the <a href="/">Online MIDI Player</a>.</p>
 
         <section class="viewer-shell" aria-label="MIDI viewer">
           <div class="upload-inline">
@@ -232,6 +232,7 @@
 
           <nav class="tool-nav">
             <a href="/">Online MIDI Player</a>
+            <a href="/songs/christmas/">Christmas Songs MIDI</a>
             <a href="/midi-to-mp3/">MIDI to MP3</a>
             <a href="/view-midi-files/">View MIDI Files</a>
             <a href="/online-midi-visualizer/">MIDI Visualizer</a>
