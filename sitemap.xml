@@ -67,6 +67,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://midiplayeronline.com/bpm-finder/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://midiplayeronline.com/songs/christmas/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>

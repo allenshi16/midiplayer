@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Free online BPM finder &amp; tempo detector: drop a local audio file (WAV, MP3, OGG, M4A, FLAC) to estimate BPM in your browser, or drop a .mid file to read exact MIDI tempo meta events. 100% local, no upload." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/favicon-180.png" />
+    <link rel="canonical" href="https://midiplayeronline.com/bpm-finder/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BPM Finder — Free Online Audio BPM Detector &amp; Tempo Estimator" />
+    <meta property="og:description" content="Estimate audio BPM locally in your browser with half-time/double-time candidates and confidence feedback, or read exact MIDI 0x51 tempo meta events. Nothing is uploaded." />
+    <meta property="og:url" content="https://midiplayeronline.com/bpm-finder/" />
+    <meta property="og:image" content="https://midiplayeronline.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ovsvoyager" />
+    <meta name="twitter:title" content="BPM Finder — Free Online Audio BPM Detector &amp; Tempo Estimator" />
+    <meta name="twitter:description" content="Estimate audio BPM locally in your browser or read exact MIDI tempo meta events. No upload, no account, no install." />
+    <meta name="twitter:image" content="https://midiplayeronline.com/og-image.png" />
+    <title>BPM Finder — Free Online Audio BPM Detector &amp; Tempo Estimator | MIDI Player Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com/","logo":"https://midiplayeronline.com/favicon-192.png","sameAs":["https://github.com/allenshi16/midiplayer"]}</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "BPM Finder — MIDI Player Online",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "description": "Free browser-based BPM finder and tempo detector: decode local audio files with the Web Audio API to estimate BPM using onset autocorrelation with half-time/double-time, silence, and confidence feedback, or read exact 0x51 Set-Tempo meta events from Standard MIDI Files.",
+        "url": "https://midiplayeronline.com/bpm-finder/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "100% local browser audio BPM estimation via Web Audio API",
+          "Built-in reproducible 90, 120, and 140 BPM test samples",
+          "Half-time (0.5x) and double-time (2x) tempo candidate display",
+          "Explicit silence, low-confidence, and unsupported-format feedback",
+          "Exact 0x51 Set-Tempo meta-event reading for .mid files"
+        ],
+        "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06"
+      }
+    </script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"How does this online BPM finder estimate tempo from audio?","acceptedAnswer":{"@type":"Answer","text":"Your browser decodes the local audio file with the Web Audio API, mixes it to mono, computes a short-time energy onset flux envelope (10 ms frames), and runs normalized autocorrelation across 45–210 BPM. Everything happens locally in your browser with no server upload."}},
+    {"@type":"Question","name":"Why can a BPM detector report half-time or double-time (for example 60 vs 120 BPM)?","acceptedAnswer":{"@type":"Answer","text":"Periodic rhythms repeat at both the beat period and its multiples or subdivisions. A 120 BPM track also correlates strongly at 60 BPM (half-time) and 240 BPM (double-time). This tool shows both 0.5x and 2x candidates alongside the primary estimate so you can match the pulse you feel."}},
+    {"@type":"Question","name":"What is the difference between audio BPM estimation and a MIDI file's BPM?","acceptedAnswer":{"@type":"Answer","text":"Audio BPM estimation infers tempo from waveform transients and is always an approximation affected by reverb, swing, or tempo drift. A Standard MIDI File (.mid) stores explicit 0x51 Set-Tempo meta events (microseconds per quarter note), which this tool reads directly as an exact value."}},
+    {"@type":"Question","name":"What happens if I load silence, ambient audio, or an unsupported file?","acceptedAnswer":{"@type":"Answer","text":"Silent or near-silent audio is flagged as silence with no fabricated BPM. Sustained drones, rubato passages, or irregular audio trigger a low-confidence warning. Non-audio files such as ZIP archives, PDFs, or plain text return a clear unsupported-format error."}},
+    {"@type":"Question","name":"Which audio formats are supported?","acceptedAnswer":{"@type":"Answer","text":"Any format your browser's Web Audio API can decode — typically WAV, MP3, OGG, M4A/AAC, and FLAC — plus Standard MIDI Files (.mid, .midi) for exact tempo meta-event reading. Decoder support varies slightly across Chrome, Firefox, and Safari."}}
+  ]
+}</script>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .tool-page{max-width:960px;margin:0 auto;padding:64px 24px 90px}
+      .tool-page h1{font-size:clamp(34px,4.5vw,52px);letter-spacing:-.06em;margin:8px 0 10px;font-weight:800}
+      .tool-page .lead{color:#5f5c55;font-size:16px;line-height:1.8;max-width:700px;margin-bottom:32px}
+      .bpm-shell{background:#242525;border-radius:14px;padding:26px;margin-bottom:44px;transition:box-shadow .15s}
+      .bpm-shell.is-dragging{box-shadow:0 0 0 2px var(--coral)}
+      .upload-inline{margin-bottom:18px;text-align:center}
+      .upload-inline button{background:var(--ink);color:#fff;border:0;border-radius:4px;padding:12px 20px;font:700 12px var(--sans);cursor:pointer}
+      .upload-inline button:hover{background:var(--coral)}
+      .upload-inline p{color:#8f938a;font-size:11px;font-family:var(--mono);margin-top:8px}
+      .sample-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 20px}
+      .sample-btn{border:1px solid #464944;background:#1c1d1c;color:#ded7c9;border-radius:6px;padding:8px 12px;font:11px var(--mono);cursor:pointer;transition:.15s}
+      .sample-btn:hover{border-color:var(--coral);color:#fff}
+      .bpm-readout{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;padding:18px;border:1px solid #363a35;border-radius:10px;background:#1c1d1c;margin-bottom:18px}
+      .bpm-primary{display:flex;flex-direction:column;gap:6px}
+      .bpm-badge{display:inline-block;align-self:flex-start;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:#2f322f;color:#e2c15a}
+      .bpm-badge.is-midi{background:#243447;color:#8ab4e8}
+      .bpm-badge.is-warn{background:#463420;color:#e2c15a}
+      .bpm-badge.is-err{background:#472522;color:#f38b76}
+      .bpm-value{font-size:clamp(38px,5vw,56px);font-weight:800;letter-spacing:-.04em;color:#eee6d8;line-height:1.05}
+      .bpm-value small{font-size:16px;font-family:var(--mono);font-weight:500;color:#8f938a;margin-left:6px}
+      .bpm-sub{font:11px var(--mono);color:#b8b3a6}
+      .bpm-alt{display:flex;flex-direction:column;justify-content:center;gap:10px}
+      .alt-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #33352f;padding-bottom:6px;font:12px var(--mono);color:#8f938a}
+      .alt-row b{color:#eee6d8;font-weight:600}
+      #onsetCanvas{width:100%;max-width:100%;height:160px;background:#181918;border-radius:8px;display:block}
+      .bpm-controls{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+      .bpm-play{width:42px;height:42px;border-radius:50%;background:var(--coral);border:0;color:#fff;font-size:14px;cursor:pointer}
+      .bpm-play:disabled{opacity:.4;cursor:default}
+      .bpm-status{font:11px/1.6 var(--mono);color:#b8b3a6;flex:1;min-width:200px}
+      .bpm-status.is-ok{color:#8fbf8f}
+      .bpm-status.is-warn{color:#e2c15a}
+      .bpm-status.is-err{color:#f38b76}
+      .bpm-hint{color:#8f938a;font-size:11px;font-family:var(--mono);margin-top:10px}
+      .content h2{font-size:24px;letter-spacing:-.04em;margin:44px 0 14px;font-weight:700}
+      .content h2:first-of-type{margin-top:0}
+      .content p{color:#5f5c55;line-height:1.85;font-size:14px;max-width:740px;margin:0 0 16px}
+      .content strong{color:var(--ink);font-weight:700}
+      .content ul{color:#5f5c55;line-height:1.85;font-size:14px;max-width:740px;margin:0 0 16px;padding-left:1.5em}
+      .content li{margin-bottom:6px}
+      .content a{color:var(--coral)}
+      .content code{font:12px var(--mono);background:#efeadf;padding:1px 5px;border-radius:3px;color:var(--ink)}
+      .note-table-wrap{overflow-x:auto;margin:0 0 22px}
+      .note-table{width:100%;max-width:760px;border-collapse:collapse;font-size:13px}
+      .note-table th{text-align:left;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8f938a;border-bottom:1px solid var(--line);padding:8px 12px 8px 0;white-space:nowrap}
+      .note-table td{vertical-align:top;color:#5f5c55;line-height:1.7;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+      .note-table td:first-child{color:var(--ink);font-weight:700}
+      .faq-section{max-width:740px;margin-top:50px}
+      .faq-section h2{font-size:22px;margin-bottom:20px}
+      .faq-item{border-left:2px solid var(--coral);padding:12px 0 12px 20px;margin-bottom:18px}
+      .faq-item h3{font-size:15px;margin:0 0 6px;letter-spacing:-.02em}
+      .faq-item p{font-size:13px;color:var(--muted);line-height:1.75;margin:0}
+      .back-home{display:inline-block;margin-bottom:26px;font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none}
+      .back-home:hover{color:var(--coral)}
+      .tool-nav{display:flex;gap:14px;flex-wrap:wrap;margin:36px 0 0}
+      .tool-nav a{border:1px solid var(--line);border-radius:8px;padding:12px 16px;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);transition:.15s}
+      .tool-nav a:hover{border-color:var(--coral)}
+      @media(max-width:700px){
+        .tool-page{padding:40px 16px 60px}
+        .bpm-shell{padding:18px}
+        .bpm-readout{grid-template-columns:1fr}
+        .sample-btn,.upload-inline button{min-height:44px}
+      }
+    </style>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K34XB9WJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="MIDI Player Online home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>MIDI<span class="brand-dim">PLAYER ONLINE</span></span></a>
+        <nav class="nav-links" aria-label="Main navigation"><a href="/">Player</a><a href="/songs/christmas/">Christmas MIDI</a><a href="/songs/">Songs</a><a href="/midi-viewer/">MIDI Viewer</a></nav>
+      </header>
+      <main class="tool-page">
+        <a class="back-home" href="/">← Back to Online MIDI Player</a>
+        <h1>BPM Finder</h1>
+        <p class="lead">Estimate the tempo (BPM) of any local audio file directly in your browser using Web Audio onset analysis — or drop a <strong>.mid</strong> file to read its exact <code>0x51</code> Set-Tempo meta event. Everything runs locally on your device; nothing is uploaded.</p>
+
+        <section class="bpm-shell" id="bpmShell" aria-label="Browser BPM finder">
+          <div class="upload-inline">
+            <input id="fileInput" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac,.mid,.midi" hidden />
+            <button type="button" id="chooseBtn">Choose audio or MIDI file</button>
+            <p>or drag &amp; drop WAV / MP3 / OGG / M4A / FLAC / MID onto this box</p>
+          </div>
+
+          <div class="sample-row" aria-label="Reproducible known-tempo test samples">
+            <button type="button" class="sample-btn" data-sample-bpm="90">Try 90 BPM sample</button>
+            <button type="button" class="sample-btn" data-sample-bpm="120">Try 120 BPM sample</button>
+            <button type="button" class="sample-btn" data-sample-bpm="140">Try 140 BPM sample</button>
+            <button type="button" class="sample-btn" data-sample-mode="silence">Test silence</button>
+            <button type="button" class="sample-btn" data-sample-mode="drone">Test low-confidence drone</button>
+          </div>
+
+          <div class="bpm-readout" aria-live="polite">
+            <div class="bpm-primary">
+              <span class="bpm-badge" id="modeBadge">READY</span>
+              <div class="bpm-value" id="bpmValue">—<small>BPM</small></div>
+              <div class="bpm-sub" id="bpmMeta">Drop a local file or run a known-tempo sample above</div>
+            </div>
+            <div class="bpm-alt">
+              <div class="alt-row"><span>Half-time (×0.5)</span><b id="halfBpm">—</b></div>
+              <div class="alt-row"><span>Double-time (×2)</span><b id="doubleBpm">—</b></div>
+              <div class="alt-row"><span>Confidence</span><b id="confValue">—</b></div>
+              <div class="alt-row"><span>Source</span><b id="sourceValue">—</b></div>
+            </div>
+          </div>
+
+          <canvas id="onsetCanvas" aria-label="Onset strength envelope and detected beat grid"></canvas>
+
+          <div class="bpm-controls">
+            <button type="button" class="bpm-play" id="playBtn" aria-label="Play loaded audio" disabled>▶</button>
+            <div class="bpm-status" id="statusEl" role="status">100% local Web Audio analysis. No file is uploaded to a server.</div>
+          </div>
+          <div class="bpm-hint">◇ Audio BPM is estimated from onset energy autocorrelation (45–210 BPM) · MIDI BPM is read directly from 0x51 meta events</div>
+        </section>
+
+        <article class="content">
+          <h2>Reproducible Known-Tempo Samples</h2>
+          <p>To verify how the estimator behaves before loading your own recording, use the built-in deterministic samples above. Each sample is synthesized in-browser as raw PCM and passed through the exact same onset-flux autocorrelation pipeline used for uploaded audio files:</p>
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead>
+                <tr><th>Built-in Sample</th><th>Expected Behavior</th><th>Why It Is Included</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>90 BPM click track (8s)</td><td>Estimates ~90.0 BPM (half-time 45.0 / double-time 180.0), high confidence</td><td>Verifies slower groove / ballad tempo tracking</td></tr>
+                <tr><td>120 BPM click track (8s)</td><td>Estimates ~120.0 BPM (half-time 60.0 / double-time 240.0), high confidence</td><td>Matches standard pop / practice tempo and default MIDI clock</td></tr>
+                <tr><td>140 BPM click track (8s)</td><td>Estimates ~140.0 BPM (half-time 70.0 / double-time 280.0), high confidence</td><td>Verifies faster pulse tracking without dropping to 70 BPM</td></tr>
+                <tr><td>Silence (4s)</td><td>Reports <strong>Silence</strong> with no BPM value</td><td>Confirms the detector does not fabricate a BPM on silent clips</td></tr>
+                <tr><td>Sustained drone (6s)</td><td>Reports <strong>Low confidence</strong> with no strong beat grid</td><td>Shows honest feedback when audio lacks rhythmic transients</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Audio BPM Estimation vs. MIDI Tempo Meta Events</h2>
+          <p>Finding BPM from an audio recording and reading BPM from a MIDI file are fundamentally different operations. This page supports both and explicitly labels which method produced the result:</p>
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead>
+                <tr><th>Property</th><th>Audio BPM Estimation (WAV, MP3, OGG, M4A, FLAC)</th><th>MIDI Meta Event (.mid / .midi)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>How tempo is obtained</td><td>Decodes audio via Web Audio API, builds a 10 ms onset energy envelope, and searches autocorrelation peaks across 45–210 BPM.</td><td>Parses binary <code>MThd</code>/<code>MTrk</code> chunks and reads <code>0xFF 0x51</code> Set-Tempo events (microseconds per quarter note).</td></tr>
+                <tr><td>Precision</td><td><strong>Approximate estimate</strong> — depends on percussive transients, steady timing, and clear beat accents.</td><td><strong>Exact stored value</strong> (or 120.0 BPM standard default if no tempo event is present).</td></tr>
+                <tr><td>Half-time / double-time</td><td>Possible (e.g., 60 vs 120 BPM); always check the ×0.5 and ×2 readout.</td><td>None — tempo is stored numerically in the file header/track.</td></tr>
+                <tr><td>Next step for practice</td><td>Use the estimated BPM to set a metronome or match your practice tempo.</td><td>Open in the <a href="/">Online MIDI Player</a> for 50%–150% tempo &amp; A/B looping, or inspect all tracks in the <a href="/midi-viewer/">MIDI Viewer &amp; Track Inspector</a>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Supported Formats &amp; Local Privacy</h2>
+          <ul>
+            <li><strong>Audio files:</strong> WAV, MP3, OGG, M4A/AAC, FLAC, and WebM/Opus — any format supported by your browser's <code>AudioContext.decodeAudioData()</code>. Codec support depends on your browser and OS (for example, WAV and MP3 work across Chrome, Safari, Firefox, and Edge).</li>
+            <li><strong>MIDI files:</strong> Standard MIDI Files (<code>.mid</code>, <code>.midi</code>) are parsed directly in JavaScript for <code>0x51</code> tempo events without audio decoding.</li>
+            <li><strong>Not supported:</strong> ZIP archives, PDFs, plain text, RIFF-wrapped <code>.rmi</code> wrappers, and corrupted or truncated files return an immediate error instead of a guess.</li>
+            <li><strong>100% local processing:</strong> Decoding, onset analysis, and playback happen in browser memory. No audio or MIDI file leaves your device.</li>
+          </ul>
+
+          <h2>Accuracy Limits: Half-Time / Double-Time, Silence &amp; Low Confidence</h2>
+          <p>Every waveform BPM detector has physical limits worth knowing when you practice:</p>
+          <ul>
+            <li><strong>Half-time &amp; double-time ambiguity:</strong> A steady 120 BPM drum groove mathematically repeats every 0.5 seconds (120 BPM) and every 1.0 second (60 BPM). When both lags correlate strongly, the detector flags octave ambiguity and displays both <strong>×0.5</strong> and <strong>×2</strong> so you can pick the pulse that matches your count.</li>
+            <li><strong>Silence &amp; very short clips:</strong> Files below the silence threshold or shorter than 2 seconds return a clear silence / too-short status instead of an invented number.</li>
+            <li><strong>Rubato, live tempo drift &amp; ambient tracks:</strong> Classical solo piano with rubato, live recordings that speed up, or pad-heavy ambient music without crisp note attacks will report <strong>Low confidence</strong>. For variable-tempo MIDI files, use the <a href="/midi-viewer/">MIDI Viewer &amp; Track Inspector</a> to see the full tempo-change count.</li>
+            <li><strong>Analysis window:</strong> To keep browser responsiveness snappy, audio estimation analyzes up to the first 90 seconds of the decoded track.</li>
+          </ul>
+
+          <div class="faq-section">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-item"><h3>How does this online BPM finder estimate tempo from audio?</h3><p>Your browser decodes the local audio file with the Web Audio API, mixes it to mono, computes a short-time energy onset flux envelope (10 ms frames), and runs normalized autocorrelation across 45–210 BPM. Everything happens locally in your browser with no server upload.</p></div>
+            <div class="faq-item"><h3>Why can a BPM detector report half-time or double-time (for example 60 vs 120 BPM)?</h3><p>Periodic rhythms repeat at both the beat period and its multiples or subdivisions. A 120 BPM track also correlates strongly at 60 BPM (half-time) and 240 BPM (double-time). This tool shows both 0.5x and 2x candidates alongside the primary estimate so you can match the pulse you feel.</p></div>
+            <div class="faq-item"><h3>What is the difference between audio BPM estimation and a MIDI file's BPM?</h3><p>Audio BPM estimation infers tempo from waveform transients and is always an approximation affected by reverb, swing, or tempo drift. A Standard MIDI File (.mid) stores explicit 0x51 Set-Tempo meta events (microseconds per quarter note), which this tool reads directly as an exact value.</p></div>
+            <div class="faq-item"><h3>What happens if I load silence, ambient audio, or an unsupported file?</h3><p>Silent or near-silent audio is flagged as silence with no fabricated BPM. Sustained drones, rubato passages, or irregular audio trigger a low-confidence warning. Non-audio files such as ZIP archives, PDFs, or plain text return a clear unsupported-format error.</p></div>
+            <div class="faq-item"><h3>Which audio formats are supported?</h3><p>Any format your browser's Web Audio API can decode — typically WAV, MP3, OGG, M4A/AAC, and FLAC — plus Standard MIDI Files (.mid, .midi) for exact tempo meta-event reading. Decoder support varies slightly across Chrome, Firefox, and Safari.</p></div>
+          </div>
+
+          <nav class="tool-nav">
+            <a href="/">Online MIDI Player</a>
+            <a href="/midi-viewer/">MIDI Viewer &amp; Track Inspector</a>
+            <a href="/mp3-to-midi/">MP3 to MIDI</a>
+            <a href="/midi-to-mp3/">MIDI to MP3</a>
+            <a href="/songs/christmas/">Christmas Songs MIDI</a>
+            <a href="/songs/public-domain/">Public Domain MIDI</a>
+          </nav>
+        </article>
+      </main>
+      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/christmas/">Christmas Songs MIDI</a><span>·</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="/privacy/">Privacy</a></footer>
+    </div>
+
+    <script src="/bpm-finder/bpm-engine.js"></script>
+    <script>
+      (function () {
+        var engine = window.BpmEngine;
+        if (!engine) return;
+        var shell = document.getElementById('bpmShell');
+        var fileInput = document.getElementById('fileInput');
+        var chooseBtn = document.getElementById('chooseBtn');
+        var playBtn = document.getElementById('playBtn');
+        var modeBadge = document.getElementById('modeBadge');
+        var bpmValue = document.getElementById('bpmValue');
+        var bpmMeta = document.getElementById('bpmMeta');
+        var halfBpm = document.getElementById('halfBpm');
+        var doubleBpm = document.getElementById('doubleBpm');
+        var confValue = document.getElementById('confValue');
+        var sourceValue = document.getElementById('sourceValue');
+        var statusEl = document.getElementById('statusEl');
+        var canvas = document.getElementById('onsetCanvas');
+        var ctx = canvas.getContext('2d');
+
+        var audioCtx = null;
+        var activeBuffer = null;
+        var activeSource = null;
+        var playing = false;
+        var lastResult = null;
+
+        function setStatus(text, kind) {
+          statusEl.textContent = text;
+          statusEl.className = 'bpm-status' + (kind ? ' is-' + kind : '');
+        }
+
+        function stopAudio() {
+          if (activeSource) {
+            try { activeSource.stop(); } catch (_) {}
+            activeSource = null;
+          }
+          playing = false;
+          playBtn.textContent = '▶';
+          playBtn.setAttribute('aria-label', 'Play loaded audio');
+        }
+
+        function ensureAudio() {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) throw new Error('Web Audio API is not available in this browser.');
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') return audioCtx.resume();
+          return Promise.resolve();
+        }
+
+        function drawEnvelope(res) {
+          var dpr = window.devicePixelRatio || 1;
+          var rect = canvas.getBoundingClientRect();
+          var w = Math.max(1, Math.round(rect.width));
+          var h = Math.max(1, Math.round(rect.height));
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.fillStyle = '#181918';
+          ctx.fillRect(0, 0, w, h);
+
+          var env = (res && res.envelope) || [];
+          if (!env.length) {
+            ctx.fillStyle = '#7d817b';
+            ctx.font = '11px "DM Mono", monospace';
+            ctx.textAlign = 'center';
+            var msg = res && res.source === 'midi_meta'
+              ? 'MIDI meta event read directly — no audio waveform needed'
+              : 'Onset energy & beat grid appear here after loading audio';
+            ctx.fillText(msg, w / 2, h / 2);
+            ctx.textAlign = 'left';
+            return;
+          }
+
+          var barW = w / env.length;
+          ctx.fillStyle = '#6f91b8';
+          for (var i = 0; i < env.length; i++) {
+            var bh = Math.max(2, env[i] * (h - 26));
+            ctx.fillRect(i * barW, h - bh - 12, Math.max(1, barW - 1), bh);
+          }
+
+          if (res.beatTimes && res.beatTimes.length && res.durationSec > 0) {
+            ctx.strokeStyle = 'rgba(231, 109, 82, 0.7)';
+            ctx.lineWidth = 1;
+            var span = Math.min(res.durationSec, 90);
+            for (var b = 0; b < res.beatTimes.length; b++) {
+              var bx = (res.beatTimes[b] / span) * w;
+              ctx.beginPath();
+              ctx.moveTo(bx, 6);
+              ctx.lineTo(bx, h - 12);
+              ctx.stroke();
+            }
+          }
+        }
+
+        function renderResult(label, res) {
+          lastResult = res;
+          if (res.status === 'error' || res.status === 'silence' || res.status === 'too_short') {
+            modeBadge.textContent = res.status === 'silence' ? 'SILENCE' : (res.status === 'too_short' ? 'TOO SHORT' : 'UNSUPPORTED / ERROR');
+            modeBadge.className = 'bpm-badge ' + (res.status === 'error' ? 'is-err' : 'is-warn');
+            bpmValue.innerHTML = '—<small>BPM</small>';
+            bpmMeta.textContent = label;
+            halfBpm.textContent = '—';
+            doubleBpm.textContent = '—';
+            confValue.textContent = '0%';
+            sourceValue.textContent = res.source === 'midi_meta' ? 'MIDI meta event' : 'Audio onset analysis';
+            setStatus(res.message, res.status === 'error' ? 'err' : 'warn');
+            drawEnvelope(res);
+            return;
+          }
+
+          var isMidi = res.source === 'midi_meta';
+          modeBadge.textContent = isMidi ? 'MIDI META EVENT (EXACT)' : (res.status === 'low_confidence' ? 'LOW CONFIDENCE ESTIMATE' : 'AUDIO ESTIMATION');
+          modeBadge.className = 'bpm-badge ' + (isMidi ? 'is-midi' : (res.status === 'low_confidence' ? 'is-warn' : ''));
+          bpmValue.innerHTML = (res.bpm !== null ? res.bpm.toFixed(1) : '—') + '<small>BPM</small>';
+          bpmMeta.textContent = label + (res.durationSec ? ' · ' + res.durationSec + 's' : '');
+          halfBpm.textContent = res.halfTimeBpm ? res.halfTimeBpm.toFixed(1) + ' BPM' : '—';
+          doubleBpm.textContent = res.doubleTimeBpm ? res.doubleTimeBpm.toFixed(1) + ' BPM' : '—';
+          confValue.textContent = isMidi ? 'Exact (0x51)' : (Math.round((res.confidence || 0) * 100) + '% (' + res.confidenceLevel + ')');
+          sourceValue.textContent = isMidi ? 'SMF Set-Tempo' : 'Web Audio onset';
+          setStatus(res.message, res.status === 'low_confidence' ? 'warn' : 'ok');
+          drawEnvelope(res);
+        }
+
+        function setPlayablePcm(samples, sampleRate) {
+          stopAudio();
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) { activeBuffer = null; playBtn.disabled = true; return; }
+            if (!audioCtx) audioCtx = new AC();
+            var buf = audioCtx.createBuffer(1, samples.length, sampleRate);
+            buf.copyToChannel(samples, 0);
+            activeBuffer = buf;
+            playBtn.disabled = false;
+          } catch (_) {
+            activeBuffer = null;
+            playBtn.disabled = true;
+          }
+        }
+
+        async function handleFile(file) {
+          if (!file) return;
+          stopAudio();
+          activeBuffer = null;
+          playBtn.disabled = true;
+          if (file.size > 50 * 1024 * 1024) {
+            renderResult(file.name, { status: 'error', source: 'audio_estimation', message: 'File exceeds the 50 MB local browser limit.' });
+            return;
+          }
+          setStatus('Reading ' + file.name + ' locally…', '');
+          try {
+            var ab = await file.arrayBuffer();
+            var bytes = new Uint8Array(ab);
+            var cls = engine.classifyFile(file.name, bytes);
+            if (!cls.ok) {
+              renderResult(file.name, { status: 'error', source: 'audio_estimation', message: cls.error });
+              return;
+            }
+            if (cls.kind === 'midi') {
+              renderResult(file.name, engine.parseMidiTempo(bytes));
+              return;
+            }
+            await ensureAudio();
+            var decoded;
+            try {
+              decoded = await audioCtx.decodeAudioData(ab.slice(0));
+            } catch (_) {
+              renderResult(file.name, {
+                status: 'error',
+                source: 'audio_estimation',
+                message: 'Could not decode "' + file.name + '" as audio in this browser. Try WAV, MP3, OGG, M4A, or FLAC.'
+              });
+              return;
+            }
+            activeBuffer = decoded;
+            playBtn.disabled = false;
+            var mono = engine.mixToMono(decoded);
+            var res = engine.estimateBpmFromPcm(mono, decoded.sampleRate);
+            renderResult(file.name, res);
+          } catch (err) {
+            renderResult(file.name, { status: 'error', source: 'audio_estimation', message: 'Could not analyze file: ' + (err && err.message ? err.message : String(err)) });
+          }
+        }
+
+        chooseBtn.addEventListener('click', function () { fileInput.click(); });
+        fileInput.addEventListener('change', function () { if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]); });
+
+        ['dragenter', 'dragover'].forEach(function (ev) {
+          shell.addEventListener(ev, function (e) { e.preventDefault(); shell.classList.add('is-dragging'); });
+        });
+        ['dragleave', 'drop'].forEach(function (ev) {
+          shell.addEventListener(ev, function (e) { e.preventDefault(); shell.classList.remove('is-dragging'); });
+        });
+        shell.addEventListener('drop', function (e) {
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+        });
+
+        document.querySelectorAll('.sample-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var bpmAttr = btn.getAttribute('data-sample-bpm');
+            var modeAttr = btn.getAttribute('data-sample-mode');
+            if (bpmAttr) {
+              var target = Number(bpmAttr);
+              var s = engine.synthesizeBeatSample(target, 8, 22050);
+              setPlayablePcm(s.samples, s.sampleRate);
+              renderResult('Built-in ' + target + ' BPM click sample', engine.estimateBpmFromPcm(s.samples, s.sampleRate));
+            } else if (modeAttr === 'silence') {
+              var sil = engine.synthesizeSilence(4, 22050);
+              setPlayablePcm(sil.samples, sil.sampleRate);
+              renderResult('Built-in silence sample', engine.estimateBpmFromPcm(sil.samples, sil.sampleRate));
+            } else if (modeAttr === 'drone') {
+              var dr = engine.synthesizeAmbientDrone(6, 22050);
+              setPlayablePcm(dr.samples, dr.sampleRate);
+              renderResult('Built-in sustained drone sample', engine.estimateBpmFromPcm(dr.samples, dr.sampleRate));
+            }
+          });
+        });
+
+        playBtn.addEventListener('click', async function () {
+          if (!activeBuffer) return;
+          if (playing) { stopAudio(); return; }
+          try {
+            await ensureAudio();
+            var src = audioCtx.createBufferSource();
+            src.buffer = activeBuffer;
+            src.connect(audioCtx.destination);
+            src.onended = function () { if (activeSource === src) stopAudio(); };
+            activeSource = src;
+            playing = true;
+            playBtn.textContent = '❚❚';
+            playBtn.setAttribute('aria-label', 'Stop audio');
+            src.start(0);
+          } catch (err) {
+            setStatus('Playback unavailable: ' + err.message, 'warn');
+          }
+        });
+
+        window.addEventListener('resize', function () { drawEnvelope(lastResult); });
+        drawEnvelope(null);
+      })();
+    </script>
+    <script src="/ads.js" defer></script>
+    <script src="/ga.js" defer></script>
+  </body>
+</html>
