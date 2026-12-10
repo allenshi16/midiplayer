@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Free local vocal range test in your browser: detect your lowest and highest stable singing notes with note names and MIDI numbers, audition pitches on a built-in keyboard, or test manually without a microphone. 100% local, nothing uploaded." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/favicon-180.png" />
+    <link rel="canonical" href="https://midiplayeronline.com/vocal-range-test/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vocal Range Test — Find Your Lowest &amp; Highest Notes + MIDI Numbers" />
+    <meta property="og:description" content="Test your singing range locally in your browser with microphone pitch detection or manual keyboard matching. Returns note names, MIDI numbers, span, and matching MIDI songs." />
+    <meta property="og:url" content="https://midiplayeronline.com/vocal-range-test/" />
+    <meta property="og:image" content="https://midiplayeronline.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ovsvoyager" />
+    <meta name="twitter:title" content="Vocal Range Test — Find Your Lowest &amp; Highest Notes + MIDI Numbers" />
+    <meta name="twitter:description" content="Find your vocal range locally in your browser. Explicit mic consent, manual keyboard fallback, MIDI numbers, and noise feedback." />
+    <meta name="twitter:image" content="https://midiplayeronline.com/og-image.png" />
+    <title>Vocal Range Test — Find Your Lowest &amp; Highest Notes + MIDI Numbers | MIDI Player Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com/","logo":"https://midiplayeronline.com/favicon-192.png","sameAs":["https://github.com/allenshi16/midiplayer"]}</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Vocal Range Test — MIDI Player Online",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "description": "Free browser-based vocal range test with explicit microphone permission, YIN pitch detection for lowest and highest stable notes, note names and MIDI numbers, interactive reference keyboard, manual no-mic mode, and background noise feedback. 100% local processing.",
+        "url": "https://midiplayeronline.com/vocal-range-test/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Explicit opt-in microphone pitch detection using YIN algorithm locally in browser",
+          "Stable-note gating to capture lowest and highest sustained notes",
+          "Displays scientific note names (e.g. C3–G5), MIDI numbers (48–79), and Hz",
+          "Built-in C2–C6 audition keyboard and full manual mode without a microphone",
+          "Background noise, quiet-signal, and octave-error guidance",
+          "Matches public-domain MIDI practice songs to your measured range"
+        ],
+        "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
+        "datePublished": "2026-12-10",
+        "dateModified": "2026-12-10"
+      }
+    </script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Does this vocal range test record or upload my voice?","acceptedAnswer":{"@type":"Answer","text":"No. Microphone access is only requested after you click a microphone test button, and all pitch analysis runs locally in your browser memory via the Web Audio API. No audio is recorded, stored, or uploaded to any server, and stopping the test releases the microphone immediately."}},
+    {"@type":"Question","name":"Can I test my vocal range without a microphone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch to Manual Keyboard Mode to audition reference pitches on the built-in C2–C6 keyboard, sing along by ear, and mark your lowest and highest comfortable notes directly. You still get exact note names, MIDI numbers, octave span, and matching MIDI practice songs."}},
+    {"@type":"Question","name":"Why does the test ask me to hold each note steady?","acceptedAnswer":{"@type":"Answer","text":"Brief breaths, consonants, room noise, or throat clears can cause momentary pitch spikes. The stability gate requires multiple consecutive frames within one semitone before locking your lowest or highest note so accidental glitches do not skew your result."}},
+    {"@type":"Question","name":"What causes pitch errors or octave jumps during a browser vocal test?","acceptedAnswer":{"@type":"Answer","text":"Background noise (fans, traffic, speakers), heavy room reverb, vocal fry, or very breathy falsetto can reduce pitch clarity or cause a detector to lock onto a harmonic an octave higher. Sing a clear, steady vowel (like 'ah') in a quiet room, and double-check your lowest and highest notes against the audition keyboard."}},
+    {"@type":"Question","name":"How do MIDI numbers relate to my vocal range?","acceptedAnswer":{"@type":"Answer","text":"Every piano note has a standard MIDI number where Middle C (C4) is MIDI 60 and A4 (440 Hz) is MIDI 69. Knowing your range in MIDI numbers (for example C3 = 48 to G5 = 79) makes it easy to check whether a MIDI melody fits your voice or needs to be transposed in a DAW."}}
+  ]
+}</script>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .tool-page{max-width:960px;margin:0 auto;padding:64px 24px 90px}
+      .tool-page h1{font-size:clamp(34px,4.5vw,52px);letter-spacing:-.06em;margin:8px 0 10px;font-weight:800}
+      .tool-page .lead{color:#5f5c55;font-size:16px;line-height:1.8;max-width:720px;margin-bottom:28px}
+      .vr-shell{background:#242525;border-radius:14px;padding:26px;margin-bottom:44px;color:#eee6d8}
+      .consent-box{border:1px solid #3c403a;background:#1c1d1c;border-radius:10px;padding:16px 18px;margin-bottom:20px;font-size:13px;line-height:1.7;color:#c9c3b6}
+      .consent-box strong{color:#eee6d8}
+      .mode-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+      .mode-btn{border:1px solid #464944;background:#1c1d1c;color:#ded7c9;border-radius:6px;padding:10px 14px;font:600 12px var(--sans);cursor:pointer;transition:.15s}
+      .mode-btn:hover{border-color:var(--coral);color:#fff}
+      .mode-btn.active{background:var(--coral);border-color:var(--coral);color:#fff}
+      .mode-btn.secondary{border-color:#5a5d57;background:#2d2f2e}
+      .mode-btn:disabled{opacity:.45;cursor:default}
+      .live-panel{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;padding:18px;border:1px solid #363a35;border-radius:10px;background:#1c1d1c;margin-bottom:18px}
+      .live-readout{display:flex;flex-direction:column;gap:8px}
+      .vr-badge{display:inline-block;align-self:flex-start;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:#2f322f;color:#e2c15a}
+      .vr-badge.is-ok{background:#243a29;color:#93d09c}
+      .vr-badge.is-warn{background:#463420;color:#e2c15a}
+      .vr-badge.is-err{background:#472522;color:#f38b76}
+      .live-note{font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1.05;color:#eee6d8}
+      .live-note small{font-size:14px;font-family:var(--mono);font-weight:500;color:#8f938a;margin-left:8px}
+      .stability-bar{height:6px;background:#30332f;border-radius:4px;overflow:hidden;margin-top:4px}
+      .stability-fill{height:100%;width:0%;background:var(--coral);transition:width .08s linear}
+      .live-meta{font:11px/1.6 var(--mono);color:#b8b3a6}
+      .range-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .range-stat{border:1px solid #33352f;border-radius:8px;padding:12px;background:#232423}
+      .range-stat span{display:block;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#8f938a;margin-bottom:4px}
+      .range-stat b{display:block;font-size:20px;font-weight:800;color:#eee6d8}
+      .range-stat small{display:block;font:10px var(--mono);color:#b8b3a6;margin-top:2px}
+      .manual-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0;padding:12px 14px;border:1px dashed #464944;border-radius:8px;background:#1c1d1c;font:11px var(--mono);color:#c9c3b6}
+      .manual-bar button{border:1px solid #555950;background:#262826;color:#eee6d8;border-radius:5px;padding:7px 10px;font:11px var(--mono);cursor:pointer}
+      .manual-bar button.active{border-color:var(--coral);background:var(--coral);color:#fff}
+      .kb-wrap{overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+      .vr-piano{display:flex;position:relative;height:148px;min-width:760px;user-select:none;background:#111;border-radius:8px;padding:4px}
+      .vr-white{flex:1;background:linear-gradient(180deg,#fafafa 0%,#e8e8e8 100%);border:1px solid #bbb;border-radius:0 0 5px 5px;cursor:pointer;position:relative;padding:0}
+      .vr-white:hover{background:#ececec}
+      .vr-white.in-range{background:linear-gradient(180deg,#fde8e3 0%,#f5c5b8 100%)}
+      .vr-white.is-low{background:linear-gradient(180deg,var(--coral) 0%,#c85a3e 100%);border-color:#a04030}
+      .vr-white.is-high{background:linear-gradient(180deg,#e2c15a 0%,#c7a23a 100%);border-color:#9a7b22}
+      .vr-white.is-live{box-shadow:inset 0 0 0 2px #6f91b8}
+      .vr-white .k-lbl{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:600 9px var(--mono);color:#666;pointer-events:none}
+      .vr-white.is-low .k-lbl,.vr-white.is-high .k-lbl{color:#151515;font-weight:700}
+      .vr-black{position:absolute;top:4px;width:18px;height:88px;background:linear-gradient(180deg,#333 0%,#111 100%);border:1px solid #000;border-radius:0 0 4px 4px;cursor:pointer;z-index:2;padding:0}
+      .vr-black:hover{background:#444}
+      .vr-black.in-range{background:linear-gradient(180deg,#6b3f36 0%,#3c201a 100%)}
+      .vr-black.is-low{background:var(--coral)}
+      .vr-black.is-high{background:#e2c15a}
+      .vr-status{font:11px/1.6 var(--mono);color:#b8b3a6;margin-top:12px;min-height:18px}
+      .vr-status.is-ok{color:#93d09c}
+      .vr-status.is-warn{color:#e2c15a}
+      .vr-status.is-err{color:#f38b76}
+      .rec-box{margin-top:18px;padding-top:16px;border-top:1px solid #363a35}
+      .rec-box h3{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8f938a;margin:0 0 12px}
+      .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .rec-card{border:1px solid #363a35;border-radius:8px;padding:12px 14px;background:#1c1d1c}
+      .rec-card strong{display:block;font-size:13px;color:#eee6d8;margin-bottom:3px}
+      .rec-card small{display:block;font:11px var(--mono);color:#9c988e;margin-bottom:8px}
+      .rec-links{display:flex;gap:12px;font:11px var(--mono)}
+      .rec-links a{color:var(--coral);text-decoration:none}
+      .rec-links a:hover{text-decoration:underline}
+      .content h2{font-size:24px;letter-spacing:-.04em;margin:44px 0 14px;font-weight:700}
+      .content h2:first-of-type{margin-top:0}
+      .content p{color:#5f5c55;line-height:1.85;font-size:14px;max-width:740px;margin:0 0 16px}
+      .content strong{color:var(--ink);font-weight:700}
+      .content ul{color:#5f5c55;line-height:1.85;font-size:14px;max-width:740px;margin:0 0 16px;padding-left:1.5em}
+      .content li{margin-bottom:6px}
+      .content a{color:var(--coral)}
+      .note-table-wrap{overflow-x:auto;margin:0 0 22px}
+      .note-table{width:100%;max-width:760px;border-collapse:collapse;font-size:13px}
+      .note-table th{text-align:left;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8f938a;border-bottom:1px solid var(--line);padding:8px 12px 8px 0;white-space:nowrap}
+      .note-table td{vertical-align:top;color:#5f5c55;line-height:1.7;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+      .note-table td:first-child{color:var(--ink);font-weight:700}
+      .faq-section{max-width:740px;margin-top:50px}
+      .faq-section h2{font-size:22px;margin-bottom:20px}
+      .faq-item{border-left:2px solid var(--coral);padding:12px 0 12px 20px;margin-bottom:18px}
+      .faq-item h3{font-size:15px;margin:0 0 6px;letter-spacing:-.02em}
+      .faq-item p{font-size:13px;color:var(--muted);line-height:1.75;margin:0}
+      .back-home{display:inline-block;margin-bottom:26px;font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none}
+      .back-home:hover{color:var(--coral)}
+      .tool-nav{display:flex;gap:14px;flex-wrap:wrap;margin:36px 0 0}
+      .tool-nav a{border:1px solid var(--line);border-radius:8px;padding:12px 16px;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);transition:.15s}
+      .tool-nav a:hover{border-color:var(--coral)}
+      @media(max-width:700px){
+        .tool-page{padding:40px 16px 60px}
+        .vr-shell{padding:18px}
+        .live-panel,.rec-grid{grid-template-columns:1fr}
+        .mode-btn,.manual-bar button{min-height:44px}
+      }
+    </style>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K34XB9WJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="MIDI Player Online home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>MIDI<span class="brand-dim">PLAYER ONLINE</span></span></a>
+        <nav class="nav-links" aria-label="Main navigation"><a href="/">Player</a><a href="/songs/christmas/">Christmas MIDI</a><a href="/songs/">Songs</a><a href="/midi-viewer/">MIDI Viewer</a></nav>
+      </header>
+      <main class="tool-page">
+        <a class="back-home" href="/">← Back to Online MIDI Player</a>
+        <h1>Vocal Range Test</h1>
+        <p class="lead">Find your lowest and highest comfortable singing notes directly in your browser — with scientific note names, <strong>MIDI note numbers</strong>, an audition piano keyboard, and a manual no-microphone mode. Audio is processed 100% locally and never recorded or uploaded.</p>
+
+        <section class="vr-shell" aria-label="Local vocal range test">
+          <div class="consent-box">
+            <strong>Microphone consent &amp; local privacy:</strong> Your browser only asks for microphone permission when you click a microphone test button below. Pitch detection runs locally in memory via the Web Audio API — nothing is saved or sent to a server. No mic? Click <strong>Manual Keyboard Mode</strong> to audition pitches and set your range by ear.
+          </div>
+
+          <div class="mode-tabs">
+            <button type="button" class="mode-btn" id="startLowBtn">1. Sing Lowest Note (Mic)</button>
+            <button type="button" class="mode-btn" id="startHighBtn">2. Sing Highest Note (Mic)</button>
+            <button type="button" class="mode-btn secondary" id="stopMicBtn" disabled>Stop Microphone</button>
+            <button type="button" class="mode-btn secondary" id="manualModeBtn">Manual Keyboard Mode (No Mic)</button>
+            <button type="button" class="mode-btn secondary" id="resetBtn">Reset</button>
+          </div>
+
+          <div class="live-panel" aria-live="polite">
+            <div class="live-readout">
+              <span class="vr-badge" id="statusBadge">READY</span>
+              <div class="live-note" id="liveNote">—<small id="liveMidi">MIDI —</small></div>
+              <div class="stability-bar" aria-label="Note stability progress"><div class="stability-fill" id="stabilityFill"></div></div>
+              <div class="live-meta" id="liveMeta">Hold a steady vowel ("ah") for ~1 second to lock a stable note, or click any key below to audition pitches.</div>
+            </div>
+            <div class="range-cards">
+              <div class="range-stat">
+                <span>Lowest stable note</span>
+                <b id="lowNoteOut">—</b>
+                <small id="lowMidiOut">MIDI —</small>
+              </div>
+              <div class="range-stat">
+                <span>Highest stable note</span>
+                <b id="highNoteOut">—</b>
+                <small id="highMidiOut">MIDI —</small>
+              </div>
+              <div class="range-stat">
+                <span>Measured span</span>
+                <b id="spanOut">—</b>
+                <small id="octaveOut">Hold low &amp; high notes</small>
+              </div>
+              <div class="range-stat">
+                <span>Reference range</span>
+                <b id="voiceOut">—</b>
+                <small id="voiceSub">Rough pitch-span guide</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="manual-bar" id="manualBar">
+            <span>Keyboard click action:</span>
+            <button type="button" class="active" data-kb-action="audition">Audition pitch only</button>
+            <button type="button" data-kb-action="low">Audition + Set Lowest</button>
+            <button type="button" data-kb-action="high">Audition + Set Highest</button>
+          </div>
+
+          <div class="kb-wrap">
+            <div class="vr-piano" id="vrPiano" role="group" aria-label="C2 to C6 reference piano keyboard"></div>
+          </div>
+
+          <div class="vr-status" id="vrStatus" role="status">100% local Web Audio analysis. Click any piano key to hear a reference tone, or start Step 1 with your microphone.</div>
+
+          <div class="rec-box" id="recBox">
+            <h3>Practice MIDI songs matched to your range</h3>
+            <div class="rec-grid" id="recGrid">
+              <div class="rec-card">
+                <strong>Jingle Bells</strong>
+                <small>C4–G4 (MIDI 60–67) · 120 BPM · Compact beginner span</small>
+                <div class="rec-links"><a href="/songs/jingle-bells/">Song page</a><a href="/?mid=/songs/jingle-bells/melody.mid&amp;name=Jingle%20Bells#player">Open in player →</a></div>
+              </div>
+              <div class="rec-card">
+                <strong>We Wish You a Merry Christmas</strong>
+                <small>D4–D5 (MIDI 62–74) · 120 BPM · 1-octave G major melody</small>
+                <div class="rec-links"><a href="/songs/we-wish-you-a-merry-christmas/">Song page</a><a href="/?mid=/songs/we-wish-you-a-merry-christmas/melody.mid&amp;name=We%20Wish%20You%20a%20Merry%20Christmas#player">Open in player →</a></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <article class="content">
+          <h2>Reference Vocal Ranges &amp; MIDI Note Numbers</h2>
+          <p>Use the reference table below to compare your measured span against standard choral voice ranges. These ranges are rough pitch guidelines — actual voice classification also depends on timbre, tessitura (where your voice feels most comfortable), and vocal passaggi, not just extreme notes.</p>
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead>
+                <tr><th>Voice Type (Reference)</th><th>Typical Note Span</th><th>MIDI Numbers</th><th>Approx. Frequency</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Bass</td><td>E2 – E4</td><td>MIDI 40 – 64</td><td>82.4 – 329.6 Hz</td></tr>
+                <tr><td>Baritone</td><td>A2 – A4</td><td>MIDI 45 – 69</td><td>110.0 – 440.0 Hz</td></tr>
+                <tr><td>Tenor</td><td>C3 – C5</td><td>MIDI 48 – 72</td><td>130.8 – 523.3 Hz</td></tr>
+                <tr><td>Alto</td><td>F3 – F5</td><td>MIDI 53 – 77</td><td>174.6 – 698.5 Hz</td></tr>
+                <tr><td>Mezzo-Soprano</td><td>A3 – A5</td><td>MIDI 57 – 81</td><td>220.0 – 880.0 Hz</td></tr>
+                <tr><td>Soprano</td><td>C4 – C6</td><td>MIDI 60 – 84</td><td>261.6 – 1046.5 Hz</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Accuracy, Background Noise &amp; Octave-Error Limits</h2>
+          <ul>
+            <li><strong>Stable-note gating:</strong> To avoid logging a cough, breath, or brief pitch spike as your range, the detector requires 8 consecutive frames within ±1 semitone before locking your lowest or highest note.</li>
+            <li><strong>Background noise:</strong> Fans, air conditioners, street traffic, or speakers playing nearby lower pitch clarity. When clarity drops below the threshold, the meter pauses capture and flags background noise instead of guessing a note.</li>
+            <li><strong>Octave &amp; harmonic jumps:</strong> Very breathy falsetto, vocal fry, or strong room resonance can make any browser pitch detector jump an octave up or down. Always tap your recorded lowest and highest keys on the built-in keyboard to confirm by ear.</li>
+            <li><strong>Manual no-microphone fallback:</strong> If your browser blocks microphone access or you are in a noisy room, switch to <strong>Manual Keyboard Mode</strong>, play reference tones from C2 to C6, and mark your lowest and highest comfortable notes directly.</li>
+          </ul>
+
+          <h2>Practice Your Range with Free MIDI Tools</h2>
+          <p>Once you know your lowest and highest MIDI numbers (for example, <strong>C3 / MIDI 48</strong> to <strong>G5 / MIDI 79</strong>), you can practice melodies that fit your voice using our other browser-native tools:</p>
+          <ul>
+            <li>Load any public-domain melody into the <a href="/">Online MIDI Player</a> to follow the piano roll, slow down tempo (50%–150%), and A/B loop tricky phrases.</li>
+            <li>Practice pitch matching on our <a href="/midi-keyboard-online/">MIDI Keyboard Online</a> virtual piano.</li>
+            <li>Check song tempo before singing along with our local <a href="/bpm-finder/">BPM Finder</a>, or browse all 50 melodies with verified pitch ranges in the <a href="/songs/public-domain/">Public Domain MIDI</a> table.</li>
+          </ul>
+
+          <div class="faq-section">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-item"><h3>Does this vocal range test record or upload my voice?</h3><p>No. Microphone access is only requested after you click a microphone test button, and all pitch analysis runs locally in your browser memory via the Web Audio API. No audio is recorded, stored, or uploaded to any server, and stopping the test releases the microphone immediately.</p></div>
+            <div class="faq-item"><h3>Can I test my vocal range without a microphone?</h3><p>Yes. Switch to Manual Keyboard Mode to audition reference pitches on the built-in C2–C6 keyboard, sing along by ear, and mark your lowest and highest comfortable notes directly. You still get exact note names, MIDI numbers, octave span, and matching MIDI practice songs.</p></div>
+            <div class="faq-item"><h3>Why does the test ask me to hold each note steady?</h3><p>Brief breaths, consonants, room noise, or throat clears can cause momentary pitch spikes. The stability gate requires multiple consecutive frames within one semitone before locking your lowest or highest note so accidental glitches do not skew your result.</p></div>
+            <div class="faq-item"><h3>What causes pitch errors or octave jumps during a browser vocal test?</h3><p>Background noise (fans, traffic, speakers), heavy room reverb, vocal fry, or very breathy falsetto can reduce pitch clarity or cause a detector to lock onto a harmonic an octave higher. Sing a clear, steady vowel (like 'ah') in a quiet room, and double-check your lowest and highest notes against the audition keyboard.</p></div>
+            <div class="faq-item"><h3>How do MIDI numbers relate to my vocal range?</h3><p>Every piano note has a standard MIDI number where Middle C (C4) is MIDI 60 and A4 (440 Hz) is MIDI 69. Knowing your range in MIDI numbers (for example C3 = 48 to G5 = 79) makes it easy to check whether a MIDI melody fits your voice or needs to be transposed in a DAW.</p></div>
+          </div>
+
+          <nav class="tool-nav">
+            <a href="/">Online MIDI Player</a>
+            <a href="/midi-keyboard-online/">MIDI Keyboard Online</a>
+            <a href="/bpm-finder/">BPM Finder</a>
+            <a href="/midi-viewer/">MIDI Viewer &amp; Track Inspector</a>
+            <a href="/songs/christmas/">Christmas Songs MIDI</a>
+            <a href="/songs/public-domain/">Public Domain MIDI</a>
+          </nav>
+        </article>
+      </main>
+      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/christmas/">Christmas Songs MIDI</a><span>·</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="/privacy/">Privacy</a></footer>
+    </div>
+
+    <script src="/vocal-range-test/vocal-engine.js"></script>
+    <script>
+      (function () {
+        var engine = window.VocalEngine;
+        if (!engine) return;
+
+        var startLowBtn = document.getElementById('startLowBtn');
+        var startHighBtn = document.getElementById('startHighBtn');
+        var stopMicBtn = document.getElementById('stopMicBtn');
+        var manualModeBtn = document.getElementById('manualModeBtn');
+        var resetBtn = document.getElementById('resetBtn');
+        var statusBadge = document.getElementById('statusBadge');
+        var liveNote = document.getElementById('liveNote');
+        var liveMeta = document.getElementById('liveMeta');
+        var stabilityFill = document.getElementById('stabilityFill');
+        var lowNoteOut = document.getElementById('lowNoteOut');
+        var lowMidiOut = document.getElementById('lowMidiOut');
+        var highNoteOut = document.getElementById('highNoteOut');
+        var highMidiOut = document.getElementById('highMidiOut');
+        var spanOut = document.getElementById('spanOut');
+        var octaveOut = document.getElementById('octaveOut');
+        var voiceOut = document.getElementById('voiceOut');
+        var voiceSub = document.getElementById('voiceSub');
+        var vrStatus = document.getElementById('vrStatus');
+        var pianoEl = document.getElementById('vrPiano');
+        var recGrid = document.getElementById('recGrid');
+        var manualBtns = document.querySelectorAll('[data-kb-action]');
+
+        var tracker = engine.createStabilityTracker({ minStableFrames: 8, toleranceSemitones: 1 });
+        var audioCtx = null;
+        var micStream = null;
+        var analyser = null;
+        var raf = 0;
+        var activeMode = null; // 'low' | 'high' | null
+        var inputKind = 'manual'; // 'mic' | 'manual'
+        var kbAction = 'audition'; // 'audition' | 'low' | 'high'
+        var startedEventSent = false;
+        var completedEventSent = false;
+        var lowStepSent = false;
+        var highStepSent = false;
+        var keyEls = {};
+
+        function trackEvent(name, extra) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push(Object.assign({ event: name, test_id: 'vocal-range-v1', mode: inputKind }, extra || {}));
+        }
+
+        function setStatus(text, kind) {
+          vrStatus.textContent = text;
+          vrStatus.className = 'vr-status' + (kind ? ' is-' + kind : '');
+        }
+
+        function setBadge(text, kind) {
+          statusBadge.textContent = text;
+          statusBadge.className = 'vr-badge' + (kind ? ' is-' + kind : '');
+        }
+
+        function ensureAudio() {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) throw new Error('Web Audio API is not supported in this browser.');
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') return audioCtx.resume();
+          return Promise.resolve();
+        }
+
+        function playRefTone(midi) {
+          ensureAudio().then(function () {
+            var now = audioCtx.currentTime;
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = engine.midiToFreq(midi);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.32, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.6);
+          }).catch(function () {});
+        }
+
+        // Build C2 (36) to C6 (84) interactive audition keyboard
+        var WHITE_SEMITONES = [0, 2, 4, 5, 7, 9, 11];
+        function buildKeyboard() {
+          var whites = [];
+          for (var m = 36; m <= 84; m++) {
+            if (WHITE_SEMITONES.indexOf(m % 12) !== -1) whites.push(m);
+          }
+          whites.forEach(function (midi, idx) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'vr-white';
+            btn.setAttribute('aria-label', engine.midiToNoteName(midi) + ' (MIDI ' + midi + ')');
+            btn.dataset.midi = String(midi);
+            if (midi % 12 === 0) {
+              var lbl = document.createElement('span');
+              lbl.className = 'k-lbl';
+              lbl.textContent = engine.midiToNoteName(midi);
+              btn.appendChild(lbl);
+            }
+            btn.addEventListener('click', function () { handleKeyClick(midi); });
+            pianoEl.appendChild(btn);
+            keyEls[midi] = btn;
+
+            var nextMidi = midi + 1;
+            if (nextMidi <= 84 && WHITE_SEMITONES.indexOf(nextMidi % 12) === -1) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'vr-black';
+              b.style.left = 'calc(' + (((idx + 1) / whites.length) * 100).toFixed(4) + '% - 9px)';
+              b.setAttribute('aria-label', engine.midiToNoteName(nextMidi) + ' (MIDI ' + nextMidi + ')');
+              b.dataset.midi = String(nextMidi);
+              b.addEventListener('click', function (e) { e.stopPropagation(); handleKeyClick(nextMidi); });
+              pianoEl.appendChild(b);
+              keyEls[nextMidi] = b;
+            }
+          });
+        }
+
+        function updateKeyboardHighlights(liveMidi) {
+          var st = tracker.getState();
+          Object.keys(keyEls).forEach(function (k) {
+            var m = Number(k);
+            var el = keyEls[k];
+            el.classList.remove('in-range', 'is-low', 'is-high', 'is-live');
+            if (st.lowestMidi !== null && st.highestMidi !== null && m > st.lowestMidi && m < st.highestMidi) {
+              el.classList.add('in-range');
+            }
+            if (st.lowestMidi === m) el.classList.add('is-low');
+            if (st.highestMidi === m) el.classList.add('is-high');
+            if (liveMidi === m) el.classList.add('is-live');
+          });
+        }
+
+        function renderSummary() {
+          var st = tracker.getState();
+          lowNoteOut.textContent = st.lowestMidi !== null ? engine.midiToNoteName(st.lowestMidi) : '—';
+          lowMidiOut.textContent = st.lowestMidi !== null ? ('MIDI ' + st.lowestMidi + ' · ' + engine.midiToFreq(st.lowestMidi).toFixed(1) + ' Hz') : 'MIDI —';
+          highNoteOut.textContent = st.highestMidi !== null ? engine.midiToNoteName(st.highestMidi) : '—';
+          highMidiOut.textContent = st.highestMidi !== null ? ('MIDI ' + st.highestMidi + ' · ' + engine.midiToFreq(st.highestMidi).toFixed(1) + ' Hz') : 'MIDI —';
+
+          if (st.lowestMidi !== null && !lowStepSent) {
+            lowStepSent = true;
+            trackEvent('vocal_range_step_complete', { step: 'low', midi: st.lowestMidi });
+          }
+          if (st.highestMidi !== null && !highStepSent) {
+            highStepSent = true;
+            trackEvent('vocal_range_step_complete', { step: 'high', midi: st.highestMidi });
+          }
+
+          var summary = engine.summarizeRange(st.lowestMidi, st.highestMidi);
+          if (summary) {
+            spanOut.textContent = summary.semitones + ' st';
+            octaveOut.textContent = summary.octaves + ' octaves (' + summary.lowNote + '–' + summary.highNote + ')';
+            voiceOut.textContent = summary.closestVoiceType;
+            voiceSub.textContent = 'Ref: ' + summary.closestVoiceLabel;
+            if (!completedEventSent) {
+              completedEventSent = true;
+              trackEvent('vocal_range_complete', {
+                low_midi: summary.lowMidi,
+                high_midi: summary.highMidi,
+                semitones: summary.semitones
+              });
+            }
+            recGrid.innerHTML = summary.recommendedSongs.map(function (song) {
+              var midUrl = '/songs/' + song.slug + '/melody.mid';
+              var playerUrl = '/?mid=' + midUrl + '&name=' + encodeURIComponent(song.title) + '#player';
+              return '<div class="rec-card"><strong>' + song.title + '</strong>' +
+                '<small>' + song.rangeLabel + ' (MIDI ' + song.lo + '–' + song.hi + ') · ' + song.bpm + ' BPM · ' + song.fitNote + '</small>' +
+                '<div class="rec-links"><a href="/songs/' + song.slug + '/">Song page</a><a href="' + playerUrl + '">Open in player →</a></div></div>';
+            }).join('');
+          } else {
+            spanOut.textContent = '—';
+            octaveOut.textContent = 'Hold low & high notes';
+            voiceOut.textContent = '—';
+            voiceSub.textContent = 'Rough pitch-span guide';
+          }
+          updateKeyboardHighlights(null);
+        }
+
+        function handleKeyClick(midi) {
+          playRefTone(midi);
+          var note = engine.midiToNoteName(midi);
+          var hz = engine.midiToFreq(midi).toFixed(1);
+          liveNote.innerHTML = note + '<small>MIDI ' + midi + ' · ' + hz + ' Hz</small>';
+          if (kbAction === 'low' || kbAction === 'high') {
+            inputKind = 'manual';
+            if (!startedEventSent) {
+              startedEventSent = true;
+              trackEvent('vocal_range_start', { mode: 'manual' });
+            }
+            var cur = tracker.getState();
+            if (kbAction === 'low') tracker.setManual(midi, cur.highestMidi);
+            else tracker.setManual(cur.lowestMidi, midi);
+            setBadge('MANUAL RANGE UPDATED', 'is-ok');
+            setStatus('Set ' + (kbAction === 'low' ? 'lowest' : 'highest') + ' note to ' + note + ' (MIDI ' + midi + '). Click keys to verify by ear.', 'ok');
+            renderSummary();
+          } else {
+            setStatus('Auditioning ' + note + ' (MIDI ' + midi + ', ' + hz + ' Hz).', '');
+          }
+        }
+
+        function stopMic() {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          activeMode = null;
+          if (micStream) {
+            micStream.getTracks().forEach(function (t) { try { t.stop(); } catch (_) {} });
+            micStream = null;
+          }
+          analyser = null;
+          startLowBtn.classList.remove('active');
+          startHighBtn.classList.remove('active');
+          stopMicBtn.disabled = true;
+          stabilityFill.style.width = '0%';
+        }
+
+        async function startMicCapture(mode) {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            setBadge('NO MICROPHONE API', 'is-warn');
+            setStatus('Microphone access is unavailable in this browser. Use Manual Keyboard Mode below.', 'warn');
+            return;
+          }
+          stopMic();
+          inputKind = 'mic';
+          if (!startedEventSent) {
+            startedEventSent = true;
+            trackEvent('vocal_range_start', { mode: 'mic' });
+          }
+          try {
+            await ensureAudio();
+            micStream = await navigator.mediaDevices.getUserMedia({
+              audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+            });
+            var src = audioCtx.createMediaStreamSource(micStream);
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 4096;
+            src.connect(analyser);
+            activeMode = mode;
+            stopMicBtn.disabled = false;
+            startLowBtn.classList.toggle('active', mode === 'low');
+            startHighBtn.classList.toggle('active', mode === 'high');
+            setBadge(mode === 'low' ? 'LISTENING: LOWEST NOTE' : 'LISTENING: HIGHEST NOTE', 'is-ok');
+            setStatus('Microphone active locally. Hold your ' + (mode === 'low' ? 'lowest' : 'highest') + ' comfortable note steadily ("ah").', 'ok');
+
+            var buf = new Float32Array(analyser.fftSize);
+            function loop() {
+              if (!analyser || !activeMode) return;
+              analyser.getFloatTimeDomainData(buf);
+              var det = engine.detectPitch(buf, audioCtx.sampleRate);
+              var step = tracker.push(det, activeMode);
+              stabilityFill.style.width = Math.round(step.progress * 100) + '%';
+
+              if (det.status === 'pitched') {
+                var sign = det.cents >= 0 ? '+' : '';
+                liveNote.innerHTML = det.note + '<small>MIDI ' + det.midi + ' · ' + det.freq.toFixed(1) + ' Hz · ' + sign + det.cents + '¢</small>';
+                liveMeta.textContent = step.locked
+                  ? 'Locked stable note: ' + engine.midiToNoteName(step.stableMidi) + ' (MIDI ' + step.stableMidi + ').'
+                  : 'Holding steady… (' + step.state.stableCount + '/' + step.state.minStableFrames + ' stable frames)';
+                updateKeyboardHighlights(det.midi);
+                if (step.locked) renderSummary();
+              } else if (det.status === 'noisy') {
+                setBadge('BACKGROUND NOISE', 'is-warn');
+                liveMeta.textContent = det.message + ' (clarity ' + Math.round(det.clarity * 100) + '%)';
+                if (step.noiseWarning) setStatus('High background noise detected — move away from fans/speakers or use Manual Keyboard Mode.', 'warn');
+              } else {
+                liveMeta.textContent = det.message;
+              }
+              raf = requestAnimationFrame(loop);
+            }
+            raf = requestAnimationFrame(loop);
+          } catch (err) {
+            stopMic();
+            setBadge('MIC PERMISSION DENIED', 'is-err');
+            setStatus('Microphone permission was denied or unavailable (' + (err && err.message ? err.message : 'blocked') + '). Switched to Manual Keyboard Mode.', 'err');
+            setKbAction('low');
+          }
+        }
+
+        function setKbAction(action) {
+          kbAction = action;
+          manualBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-kb-action') === action); });
+        }
+
+        startLowBtn.addEventListener('click', function () { startMicCapture('low'); });
+        startHighBtn.addEventListener('click', function () { startMicCapture('high'); });
+        stopMicBtn.addEventListener('click', function () {
+          stopMic();
+          setBadge('MIC STOPPED', '');
+          setStatus('Microphone released. Click keys to double-check your lowest and highest notes by ear.', '');
+        });
+        manualModeBtn.addEventListener('click', function () {
+          stopMic();
+          inputKind = 'manual';
+          setKbAction('low');
+          setBadge('MANUAL MODE (NO MIC)', 'is-ok');
+          setStatus('Manual Keyboard Mode active: click a key to set your Lowest note, then switch to "Audition + Set Highest".', 'ok');
+        });
+        resetBtn.addEventListener('click', function () {
+          stopMic();
+          tracker.reset();
+          startedEventSent = false;
+          completedEventSent = false;
+          lowStepSent = false;
+          highStepSent = false;
+          liveNote.innerHTML = '—<small>MIDI —</small>';
+          liveMeta.textContent = 'Hold a steady vowel ("ah") for ~1 second to lock a stable note, or click any key below to audition pitches.';
+          setBadge('READY', '');
+          setStatus('Reset complete. Start Step 1 with your microphone or use Manual Keyboard Mode.', '');
+          renderSummary();
+        });
+        manualBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () { setKbAction(btn.getAttribute('data-kb-action')); });
+        });
+
+        buildKeyboard();
+        renderSummary();
+      })();
+    </script>
+    <script src="/ads.js" defer></script>
+    <script src="/ga.js" defer></script>
+  </body>
+</html>
