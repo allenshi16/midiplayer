@@ -3,80 +3,129 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Free MP3 to MIDI converter online — upload audio and get a downloadable .mid file. Pitch detection runs in your browser. No upload, no install." />
+    <meta name="description" content="Free local MP3 to MIDI converter in your browser: YIN monophonic pitch detection with sensitivity, minimum note length, grid quantization, built-in test melodies, piano roll preview, and instant .mid download. 100% local, no upload." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/favicon-180.png" />
     <link rel="canonical" href="https://midiplayeronline.com/mp3-to-midi/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="MP3 to MIDI Converter — Free Online Audio to MIDI Tool" />
-    <meta property="og:description" content="Convert MP3, WAV, or OGG audio to MIDI files online. Free pitch detection and MIDI generation in your browser. No upload required." />
+    <meta property="og:title" content="MP3 to MIDI Converter — Free Local Browser Audio to MIDI Tool" />
+    <meta property="og:description" content="Convert monophonic MP3, WAV, OGG, M4A, or FLAC audio to Standard MIDI (.mid) locally in your browser with YIN pitch detection, quantization, and built-in test samples." />
     <meta property="og:url" content="https://midiplayeronline.com/mp3-to-midi/" />
     <meta property="og:image" content="https://midiplayeronline.com/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ovsvoyager" />
-    <meta name="twitter:title" content="MP3 to MIDI Converter — Free Online Tool" />
-    <meta name="twitter:description" content="Convert audio to MIDI online. Upload MP3, WAV, or OGG and download a .mid file. 100% local, free, no install." />
-    <title>MP3 to MIDI Converter — Free Online Audio to MIDI Tool</title>
+    <meta name="twitter:title" content="MP3 to MIDI Converter — Free Local Browser Tool" />
+    <meta name="twitter:description" content="Convert monophonic audio to .mid locally in your browser with YIN pitch detection, tunable parameters, and built-in samples. No upload." />
+    <meta name="twitter:image" content="https://midiplayeronline.com/og-image.png" />
+    <title>MP3 to MIDI Converter — Free Local Browser Audio to MIDI Tool | MIDI Player Online</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com/","logo":"https://midiplayeronline.com/favicon-192.png","sameAs":["https://github.com/allenshi16/midiplayer"]}</script>
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"WebApplication","name":"MP3 to MIDI Converter","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Convert MP3, WAV, and OGG audio files to MIDI. Free online pitch detection and MIDI file generation. No upload, no install.","url":"https://midiplayeronline.com/mp3-to-midi/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MP3 to MIDI Converter — MIDI Player Online",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "description": "Free local browser MP3 to MIDI converter using YIN monophonic pitch detection, median pitch smoothing, silence gating, optional 1/8 or 1/16 grid quantization, built-in test melodies, and Standard MIDI File (Type 0) export. No upload, no account.",
+        "url": "https://midiplayeronline.com/mp3-to-midi/",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": [
+          "100% local Web Audio decoding and YIN monophonic pitch detection",
+          "Built-in reproducible test melodies (Twinkle Opening 100 BPM & C Major Arpeggio 120 BPM)",
+          "Tunable clarity threshold, minimum note length, 1/8 or 1/16 quantization, and export BPM",
+          "Piano roll preview, original audio vs. detected MIDI playback comparison, and SMF Type 0 .mid download"
+        ],
         "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
         "datePublished": "2026-08-06",
-        "dateModified":"2026-11-15"}
+        "dateModified": "2026-12-13"
+      }
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-        {"@type":"Question","name":"What is MP3 to MIDI conversion?","acceptedAnswer":{"@type":"Answer","text":"MP3 to MIDI conversion analyzes an audio recording to detect the pitches being played, then encodes those pitches as note events in a MIDI file. The resulting .mid file contains discrete note-on and note-off messages with pitch, timing, and duration data that can be opened in any DAW or MIDI editor."}},
-        {"@type":"Question","name":"How does this MP3 to MIDI converter work?","acceptedAnswer":{"@type":"Answer","text":"This tool uses the Web Audio API to decode the audio file, then analyzes it frame by frame using an autocorrelation pitch detection algorithm. The fundamental frequency is identified for each frame and converted to the nearest MIDI note number. Consecutive frames with the same pitch are grouped into notes, and the result is written as a Standard MIDI File."}},
-        {"@type":"Question","name":"Does MP3 to MIDI conversion work with polyphonic audio?","acceptedAnswer":{"@type":"Answer","text":"This tool uses monophonic pitch detection, so it works best with single-note melodies — a voice, a solo instrument, or a simple melody line. Polyphonic audio with chords or multiple simultaneous notes is much harder to transcribe and requires dedicated AI-powered tools with server-side processing."}},
-        {"@type":"Question","name":"Is this MP3 to MIDI converter free and private?","acceptedAnswer":{"@type":"Answer","text":"Yes. The converter is completely free with no account required, no usage limits, and no watermarks. All processing happens locally in your browser. Your audio files are never uploaded to any server."}},
-        {"@type":"Question","name":"What audio formats does this tool support?","acceptedAnswer":{"@type":"Answer","text":"The converter accepts any audio format your browser can decode, including MP3, WAV, OGG, FLAC, and AAC. For best results, use a clean monophonic recording with minimal background noise."}}
+        {"@type":"Question","name":"What is MP3 to MIDI conversion?","acceptedAnswer":{"@type":"Answer","text":"MP3 to MIDI conversion analyzes an audio recording to detect the pitches being played, then encodes those pitches as discrete note-on and note-off events in a Standard MIDI File (.mid) that you can open in any DAW, notation app, or browser MIDI player."}},
+        {"@type":"Question","name":"How does this browser MP3 to MIDI converter detect notes?","acceptedAnswer":{"@type":"Answer","text":"Your browser decodes the local audio file via the Web Audio API, mixes it to mono, applies a silence gate, and runs YIN (CMNDF) monophonic pitch detection with 3-frame median smoothing. Consecutive matching frames are grouped into notes, optionally quantized to a 1/8 or 1/16 grid, and written as an SMF Type 0 file at 480 ticks per quarter note."}},
+        {"@type":"Question","name":"Does it work accurately on polyphonic chords or full band songs?","acceptedAnswer":{"@type":"Answer","text":"No. YIN is a monophonic pitch detector: it tracks one dominant pitch per frame, so it works well on solo instruments, single-line melodies, and unaccompanied vocals, but cannot separate simultaneous chords, piano left+right hands, or full drum-and-band mixes. On polyphonic audio it will only capture the strongest fundamental line with lower clarity."}},
+        {"@type":"Question","name":"Can I test the converter without uploading my own MP3?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click either of the built-in reproducible melody samples (Twinkle Opening at 100 BPM or C Major Arpeggio at 120 BPM) to synthesize local audio in your browser, preview the detected piano roll, compare original audio against the detected MIDI synth, and download the generated .mid file."}},
+        {"@type":"Question","name":"What happens with silence, unsupported files, or very long audio?","acceptedAnswer":{"@type":"Answer","text":"Silent files report a silence status instead of generating empty or random notes. Non-audio files (ZIP, PDF, plain text, or existing .mid files) are rejected with a clear message. Files longer than 120 seconds are analyzed across the first 120 seconds to keep the browser responsive, with a notice in the status bar."}},
+        {"@type":"Question","name":"Is this MP3 to MIDI converter free and private?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is completely free with no account, watermark, or server upload. All audio decoding, pitch analysis, and MIDI generation happen locally in your browser."}}
       ]}</script>
     <link rel="stylesheet" href="/styles.css" />
     <style>
       .tool-page{max-width:960px;margin:0 auto;padding:64px 24px 90px}
       .tool-page h1{font-size:clamp(34px,4.5vw,52px);letter-spacing:-.06em;margin:8px 0 10px;font-weight:800}
-      .tool-page .lead{color:#5f5c55;font-size:16px;line-height:1.8;max-width:680px;margin-bottom:36px}
-      .conv-shell{background:#1a1b1b;border-radius:14px;padding:26px;margin-bottom:44px;position:relative;overflow:hidden}
-      .upload-inline{margin-bottom:20px;text-align:center}
-      .upload-inline button{background:var(--ink);color:#fff;border:0;border-radius:2px;padding:12px 20px;font:700 12px var(--sans);cursor:pointer}
+      .tool-page .lead{color:#5f5c55;font-size:16px;line-height:1.8;max-width:720px;margin-bottom:32px}
+      .conv-shell{background:#1e1f1f;border-radius:14px;padding:26px;margin-bottom:44px;position:relative;color:#eee6d8}
+      .conv-shell.is-dragging{box-shadow:0 0 0 2px var(--coral)}
+      .upload-inline{margin-bottom:16px;text-align:center}
+      .upload-inline button{background:var(--ink);color:#fff;border:0;border-radius:4px;padding:12px 20px;font:700 12px var(--sans);cursor:pointer}
       .upload-inline button:hover{background:var(--coral)}
       .upload-inline p{color:#8f938a;font-size:11px;font-family:var(--mono);margin-top:8px}
-      #rollCanvas{width:100%;max-width:100%;height:300px;border-radius:8px;display:block;background:#111}
-      .conv-controls{display:flex;align-items:center;gap:18px;margin-top:16px;flex-wrap:wrap}
-      .conv-play{width:46px;height:46px;border-radius:50%;background:var(--coral);border:0;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 0 0 5px rgba(231,109,82,.14)}
-      .conv-play:disabled{opacity:.4;cursor:default;box-shadow:none}
-      .conv-progress{flex:1;accent-color:var(--coral);min-width:180px}
-      .conv-time{font:11px var(--mono);color:#eee6d8;min-width:70px}
-      .conv-hint{color:#8f938a;font-size:11px;font-family:var(--mono);margin-top:10px}
-      .conv-status{color:#e2c15a;font:11px var(--mono);margin-top:8px;min-height:16px}
-      .dl-row{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
-      .dl-btn{background:var(--coral);color:#fff;border:0;border-radius:2px;padding:12px 22px;font:700 12px var(--sans);cursor:pointer;display:none}
+      .sample-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 18px}
+      .sample-btn{border:1px solid #464944;background:#151616;color:#ded7c9;border-radius:6px;padding:8px 12px;font:11px var(--mono);cursor:pointer;transition:.15s}
+      .sample-btn:hover{border-color:var(--coral);color:#fff}
+      .param-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px;border:1px solid #33352f;border-radius:10px;background:#161717;margin-bottom:16px}
+      .param-item{display:flex;flex-direction:column;gap:5px}
+      .param-item label{font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#8f938a}
+      .param-item select,.param-item input{background:#242525;color:#eee6d8;border:1px solid #464944;border-radius:5px;padding:7px 8px;font:12px var(--mono)}
+      .metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+      .metric-card{border:1px solid #33352f;border-radius:8px;padding:10px 12px;background:#161717}
+      .metric-card span{display:block;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#8f938a;margin-bottom:3px}
+      .metric-card b{display:block;font-size:17px;font-weight:700;color:#eee6d8}
+      #rollCanvas{width:100%;max-width:100%;height:260px;border-radius:8px;display:block;background:#111}
+      .conv-controls{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+      .conv-play{width:44px;height:44px;border-radius:50%;background:var(--coral);border:0;color:#fff;font-size:14px;cursor:pointer}
+      .conv-play:disabled{opacity:.4;cursor:default}
+      .mode-toggle{border:1px solid #464944;background:#151616;color:#ded7c9;border-radius:6px;padding:8px 11px;font:11px var(--mono);cursor:pointer}
+      .mode-toggle.active{border-color:var(--coral);color:#fff;background:#2f221f}
+      .mode-toggle:disabled{opacity:.4;cursor:default}
+      .conv-progress{flex:1;accent-color:var(--coral);min-width:160px}
+      .conv-time{font:11px var(--mono);color:#eee6d8;min-width:74px}
+      .conv-status{color:#b8b3a6;font:11px/1.6 var(--mono);margin-top:10px;min-height:18px}
+      .conv-status.is-ok{color:#93d09c}
+      .conv-status.is-warn{color:#e2c15a}
+      .conv-status.is-err{color:#f38b76}
+      .dl-row{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+      .dl-btn{background:var(--coral);color:#fff;border:0;border-radius:6px;padding:11px 18px;font:700 12px var(--sans);cursor:pointer;display:none}
       .dl-btn:hover{background:#c95a42}
       .dl-btn.visible{display:inline-block}
+      .dl-link{color:var(--coral);font:11px var(--mono);text-decoration:none}
+      .dl-link:hover{text-decoration:underline}
       .dl-info{font:11px var(--mono);color:#8f938a}
+      .conv-hint{color:#8f938a;font-size:11px;font-family:var(--mono);margin-top:10px}
       .content h2{font-size:24px;letter-spacing:-.04em;margin:44px 0 14px;font-weight:700}
       .content h2:first-of-type{margin-top:0}
-      .content p{color:#5f5c55;line-height:1.85;font-size:14px;max-width:720px;margin:0 0 16px}
+      .content p{color:#5f5c55;line-height:1.85;font-size:14px;max-width:740px;margin:0 0 16px}
       .content strong{color:var(--ink);font-weight:700}
-      .content ul{color:#5f5c55;line-height:1.85;font-size:14px;max-width:720px;margin:0 0 16px;padding-left:1.5em}
+      .content ul{color:#5f5c55;line-height:1.85;font-size:14px;max-width:740px;margin:0 0 16px;padding-left:1.5em}
       .content li{margin-bottom:6px}
-      .faq-section{max-width:720px;margin-top:50px}
+      .content a{color:var(--coral)}
+      .content code{font:12px var(--mono);background:#efeadf;padding:1px 5px;border-radius:3px;color:var(--ink)}
+      .note-table-wrap{overflow-x:auto;margin:0 0 22px}
+      .note-table{width:100%;max-width:760px;border-collapse:collapse;font-size:13px}
+      .note-table th{text-align:left;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8f938a;border-bottom:1px solid var(--line);padding:8px 12px 8px 0;white-space:nowrap}
+      .note-table td{vertical-align:top;color:#5f5c55;line-height:1.7;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+      .note-table td:first-child{color:var(--ink);font-weight:700}
+      .faq-section{max-width:740px;margin-top:50px}
       .faq-section h2{font-size:22px;margin-bottom:20px}
       .faq-item{border-left:2px solid var(--coral);padding:12px 0 12px 20px;margin-bottom:18px}
       .faq-item h3{font-size:15px;margin:0 0 6px;letter-spacing:-.02em}
       .faq-item p{font-size:13px;color:var(--muted);line-height:1.75;margin:0}
       .back-home{display:inline-block;margin-bottom:26px;font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none}
       .back-home:hover{color:var(--coral)}
-      .tool-nav{display:flex;gap:16px;flex-wrap:wrap;margin:36px 0 0}
+      .tool-nav{display:flex;gap:14px;flex-wrap:wrap;margin:36px 0 0}
       .tool-nav a{border:1px solid var(--line);border-radius:8px;padding:12px 16px;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);transition:.15s}
       .tool-nav a:hover{border-color:var(--coral)}
-      @media(max-width:700px){.tool-page{padding:40px 16px 60px}}
+      @media(max-width:700px){
+        .tool-page{padding:40px 16px 60px}
+        .conv-shell{padding:18px}
+        .param-grid,.metric-grid{grid-template-columns:1fr 1fr}
+        .sample-btn,.mode-toggle,.dl-btn{min-height:44px}
+      }
     </style>
-      <!-- Google Tag Manager -->
+    <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K34XB9WJ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -89,518 +138,488 @@
     <div class="shell">
       <header class="topbar">
         <a class="brand" href="/" aria-label="MIDI Player Online home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>MIDI<span class="brand-dim">PLAYER ONLINE</span></span></a>
-        <nav class="nav-links" aria-label="Main navigation"><a href="/">Player</a><a href="/songs/">Songs</a></nav>
+        <nav class="nav-links" aria-label="Main navigation"><a href="/">Player</a><a href="/songs/christmas/">Christmas MIDI</a><a href="/songs/">Songs</a><a href="/midi-viewer/">MIDI Viewer</a></nav>
       </header>
       <main class="tool-page">
         <a class="back-home" href="/">&#8592; Back to Online MIDI Player</a>
         <h1>MP3 to MIDI Converter</h1>
-        <p class="lead">Upload an MP3, WAV, or OGG audio file and convert it to a downloadable MIDI file. Pitch detection runs entirely in your browser using autocorrelation analysis. No upload, no install, completely free.</p>
+        <p class="lead">Convert monophonic MP3, WAV, OGG, M4A, or FLAC audio into a downloadable Standard MIDI File (<code>.mid</code>) locally in your browser using YIN pitch detection, tunable sensitivity, and optional beat quantization. No file is ever uploaded.</p>
 
-        <section class="conv-shell" aria-label="MP3 to MIDI converter">
+        <section class="conv-shell" id="convShell" aria-label="Local MP3 to MIDI converter">
           <div class="upload-inline">
-            <input id="audioFile" type="file" accept="audio/*" hidden />
-            <button id="chooseBtn">Choose audio file to convert</button>
-            <p>or drag &amp; drop an MP3 / WAV / OGG file</p>
+            <input id="audioFile" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" hidden />
+            <button type="button" id="chooseBtn">Choose audio file to convert</button>
+            <p>or drag &amp; drop MP3 / WAV / OGG / M4A / FLAC (up to 50 MB · analyzed locally)</p>
           </div>
-          <canvas id="rollCanvas"></canvas>
+
+          <div class="sample-row" aria-label="Built-in reproducible audio samples">
+            <button type="button" class="sample-btn" data-sample="twinkle">Try Twinkle melody (100 BPM)</button>
+            <button type="button" class="sample-btn" data-sample="arpeggio">Try C Major arpeggio (120 BPM)</button>
+            <button type="button" class="sample-btn" data-sample="silence">Test silence handling</button>
+          </div>
+
+          <div class="param-grid" aria-label="Pitch detection parameters">
+            <div class="param-item">
+              <label for="claritySelect">Clarity / Sensitivity</label>
+              <select id="claritySelect">
+                <option value="0.82">Strict (0.82 — clean solo)</option>
+                <option value="0.76" selected>Balanced (0.76 — default)</option>
+                <option value="0.65">Sensitive (0.65 — softer attack)</option>
+              </select>
+            </div>
+            <div class="param-item">
+              <label for="minDurSelect">Min Note Length</label>
+              <select id="minDurSelect">
+                <option value="0.06">60 ms (fast runs)</option>
+                <option value="0.08" selected>80 ms (default)</option>
+                <option value="0.12">120 ms (cleaner phrases)</option>
+                <option value="0.18">180 ms (slow melodies)</option>
+              </select>
+            </div>
+            <div class="param-item">
+              <label for="quantizeSelect">Grid Quantize</label>
+              <select id="quantizeSelect">
+                <option value="off" selected>Off (raw timing)</option>
+                <option value="1/16">1/16 note grid</option>
+                <option value="1/8">1/8 note grid</option>
+              </select>
+            </div>
+            <div class="param-item">
+              <label for="bpmInput">Export BPM</label>
+              <input id="bpmInput" type="number" min="40" max="240" value="120" />
+            </div>
+          </div>
+
+          <div class="metric-grid" aria-live="polite">
+            <div class="metric-card"><span>Detected Notes</span><b id="metricNotes">—</b></div>
+            <div class="metric-card"><span>Pitch Range</span><b id="metricRange">—</b></div>
+            <div class="metric-card"><span>Analyzed Length</span><b id="metricDur">—</b></div>
+            <div class="metric-card"><span>Monophonic Clarity</span><b id="metricClarity">—</b></div>
+          </div>
+
+          <canvas id="rollCanvas" aria-label="Detected MIDI piano roll preview"></canvas>
+
           <div class="conv-controls">
-            <button class="conv-play" id="playBtn" aria-label="Play" disabled>&#9654;</button>
+            <button type="button" class="conv-play" id="playBtn" aria-label="Play" disabled>&#9654;</button>
+            <button type="button" class="mode-toggle active" id="modeMidiBtn" disabled>Play Detected MIDI</button>
+            <button type="button" class="mode-toggle" id="modeAudioBtn" disabled>Play Original Audio</button>
             <input class="conv-progress" id="progress" type="range" min="0" max="100" value="0" aria-label="Seek" />
-            <span class="conv-time" id="timeLabel">0:00</span>
+            <span class="conv-time" id="timeLabel">0:00 / 0:00</span>
           </div>
-          <div class="conv-status" id="statusLine"></div>
+
+          <div class="conv-status" id="statusLine" role="status">Load a local audio file or click a built-in melody sample above. Changing parameters re-runs detection instantly.</div>
+
           <div class="dl-row">
-            <button class="dl-btn" id="dlBtn">Download MIDI</button>
+            <button type="button" class="dl-btn" id="dlBtn">Download MIDI (.mid)</button>
             <span class="dl-info" id="dlInfo"></span>
+            <a class="dl-link" href="/">Open downloaded .mid in Main Player →</a>
+            <a class="dl-link" href="/midi-viewer/">Inspect in MIDI Viewer →</a>
           </div>
-          <div class="conv-hint">&#9671; 100% local &mdash; your audio file never leaves your device</div>
+          <div class="conv-hint">&#9671; 100% local YIN monophonic pitch detection · SMF Type 0 (1 track, 480 PPQ) · no upload</div>
         </section>
 
         <article class="content">
-          <h2>What Is MP3 to MIDI Conversion?</h2>
-          <p><strong>MP3 to MIDI conversion</strong> is the process of analyzing a recorded audio file &mdash; whether it is an MP3, WAV, OGG, or another format &mdash; and extracting the musical notes being played so they can be saved as a MIDI file. Unlike audio formats that store waveforms, MIDI stores <em>instructions</em>: which note to play, when to start it, how long to hold it, and when to release it. This makes MIDI files tiny, editable, and compatible with every digital audio workstation and notation software.</p>
-          <p>The conversion is essentially a form of <strong>music transcription</strong>. Just as a musician might listen to a recording and write down the notes on sheet music, the converter listens to the audio digitally, identifies the pitch at each moment, and encodes those pitches as MIDI note events. The result is a .mid file you can open in MuseScore, Logic Pro, Ableton, GarageBand, or any other MIDI-capable application.</p>
+          <h2>Audio Type Suitability: Monophonic vs. Polyphonic Reality</h2>
+          <p>Browser-based audio-to-MIDI conversion works best when you know what a monophonic pitch tracker can and cannot separate. The table below summarizes real expected results before you spend time cleaning a transcription:</p>
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead>
+                <tr><th>Audio Type</th><th>Expected Result</th><th>Recommended Settings</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Solo monophonic instrument (flute, violin, synth lead, single-hand piano)</td><td><strong>High accuracy</strong> — clean note boundaries and accurate MIDI pitches (verify with the built-in Twinkle and Arpeggio samples).</td><td>Clarity <code>0.76–0.82</code>, Min note <code>80 ms</code>, optional <code>1/16</code> quantize.</td></tr>
+                <tr><td>Unaccompanied vocal / hummed melody</td><td><strong>Good accuracy</strong> on clear vowels; vibrato or breathy transitions may split notes. Pair with our <a href="/vocal-range-test/">Vocal Range Test</a> to check your pitch span.</td><td>Clarity <code>0.76</code>, Min note <code>120–180 ms</code> to absorb vibrato dips.</td></tr>
+                <tr><td>Polyphonic piano chords, acoustic guitar strumming, or full band mix</td><td><strong>Not separated</strong> — YIN tracks only one dominant pitch per frame, so chords collapse into a single top/root line with lower clarity.</td><td>Use for rough melody sketching only; multi-stem polyphonic transcription requires dedicated neural DAW tools.</td></tr>
+              </tbody>
+            </table>
+          </div>
 
-          <h2>How the Conversion Works</h2>
-          <p>This tool performs the entire conversion pipeline inside your browser with no server round-trips. Here is the step-by-step process:</p>
+          <h2>Parameter Tuning &amp; Reproducible Pipeline</h2>
+          <p>Every file (and built-in sample) passes through the same deterministic local pipeline in <code>mp3-to-midi-engine.js</code>:</p>
           <ul>
-            <li><strong>Audio decoding.</strong> The uploaded file is decoded using the Web Audio API, which converts the compressed audio (MP3, OGG, etc.) into a raw PCM buffer of samples at a known sample rate.</li>
-            <li><strong>Frame analysis.</strong> The PCM buffer is divided into short overlapping frames (typically 2048 samples each, with 50% overlap). Each frame represents roughly 46 milliseconds of audio at a 44100 Hz sample rate.</li>
-            <li><strong>Pitch detection via autocorrelation.</strong> For each frame, the algorithm computes the autocorrelation function &mdash; a mathematical operation that measures how similar the signal is to a delayed copy of itself. The first significant peak in the autocorrelation curve corresponds to the fundamental period of the sound, which gives us the fundamental frequency (F0).</li>
-            <li><strong>Frequency to MIDI note.</strong> The detected frequency is converted to a MIDI note number using the standard formula: note = 69 + 12 &times; log2(frequency / 440). The result is rounded to the nearest integer.</li>
-            <li><strong>Note grouping.</strong> Consecutive frames with the same MIDI pitch are merged into a single note with a start time, end time, and duration. Short gaps between same-pitch frames are bridged to avoid fragmentation.</li>
-            <li><strong>MIDI file generation.</strong> The note list is written as a Standard MIDI File (Type 0, single track) with a proper MThd header and MTrk chunk containing note-on and note-off events with delta-time encoding at 480 ticks per beat.</li>
+            <li><strong>Clarity / Sensitivity (0.65–0.82):</strong> Sets the YIN CMNDF clarity gate. Raise to <code>0.82</code> to reject room noise on clean recordings; lower to <code>0.65</code> if soft notes drop out.</li>
+            <li><strong>Minimum Note Length (60–180 ms):</strong> Filters out short breath artifacts or transient glitches after 3-frame median pitch smoothing.</li>
+            <li><strong>Grid Quantization &amp; Export BPM:</strong> Find your recording's tempo first in our <a href="/bpm-finder/">BPM Finder</a>, enter that BPM here, and optionally snap note starts and lengths to a <code>1/8</code> or <code>1/16</code> grid before exporting.</li>
+            <li><strong>Standard MIDI File export:</strong> Writes an SMF Type 0 single-track <code>.mid</code> file at 480 ticks per quarter note with your chosen <code>0x51</code> Set-Tempo meta event. Drop the downloaded file into our <a href="/">Online MIDI Player</a> for A/B loop practice or verify its header in the <a href="/midi-viewer/">MIDI Viewer &amp; Track Inspector</a>.</li>
           </ul>
 
-          <h2>Use Cases for MP3 to MIDI Conversion</h2>
-          <p><strong>Transcribing melodies by ear.</strong> If you have a recording of a melody &mdash; perhaps a vocal line you hummed into your phone, or a solo instrument performance &mdash; converting it to MIDI gives you a starting point for notation. You can open the resulting .mid file in a score editor, clean up any detected notes, and export sheet music.</p>
-          <p><strong>Extracting notes from audio recordings.</strong> Music teachers often record student performances. Converting those recordings to MIDI lets you see exactly which notes were played, making it easier to identify mistakes and track progress over time.</p>
-          <p><strong>Creating MIDI from acoustic recordings.</strong> If you play an instrument and record yourself, you can convert the audio to MIDI and then use the note data to drive virtual instruments, apply effects, or rearrange the performance in a DAW.</p>
-          <p><strong>Building music production templates.</strong> Producers sometimes capture a melodic idea as a voice memo, then convert it to MIDI to quickly get the notes into their DAW. This is faster than manually programming each note on a piano roll.</p>
-          <p><strong>Analyzing musical structure.</strong> Converting a monophonic recording to MIDI gives you a visual piano roll of the melody. This is useful for analyzing intervals, identifying motifs, or studying the melodic contour of a piece.</p>
-
-          <h2>Limitations to Keep in Mind</h2>
-          <p>Monophonic pitch detection works well for <strong>single-note sources</strong>: a voice singing a melody, a flute, a trumpet, a violin playing one note at a time, or any instrument where only one pitch sounds at a time. The autocorrelation algorithm is mature and reliable for these cases.</p>
-          <p><strong>Polyphonic audio is significantly harder.</strong> When multiple notes sound simultaneously &mdash; piano chords, guitar strumming, a full band mix &mdash; the autocorrelation method can typically only identify the strongest fundamental frequency. It cannot separate overlapping pitches. Polyphonic transcription requires advanced techniques like non-negative matrix factorization or deep neural networks, which are computationally expensive and generally require server-side processing.</p>
-          <p>For best results, use a <strong>clean recording</strong> with minimal background noise, a clear attack on each note, and a consistent dynamic level. Noisy or heavily processed audio (with reverb, distortion, or heavy compression) will reduce detection accuracy.</p>
-
-          <h2>How This Tool Compares to Desktop Alternatives</h2>
-          <p>Desktop applications like <strong>Melodyne</strong>, <strong>Ableton's Convert Melody to Harmony</strong>, and <strong>Logic Pro's Flex Pitch</strong> offer sophisticated audio-to-MIDI conversion with polyphonic support and detailed manual editing. These are professional tools that cost money and require installation.</p>
-          <p>This online converter trades some accuracy for <strong>convenience and accessibility</strong>. It runs entirely in your browser with zero installation, works on any device with a modern browser, and processes files locally so your audio stays private. For monophonic material &mdash; vocal melodies, single-note solos, simple bass lines &mdash; the results are comparable to what you would get from desktop tools. For complex polyphonic material, dedicated desktop software with AI-assisted transcription will produce better results, but for quick monophonic conversions, this tool gets the job done instantly.</p>
+          <h2>Limits &amp; Edge-Case Handling</h2>
+          <ul>
+            <li><strong>Silence:</strong> Files below the silence gate return an explicit silence notice instead of fabricating random MIDI notes.</li>
+            <li><strong>Unsupported files:</strong> ZIP archives, PDFs, plain text, and existing <code>.mid</code> files are rejected immediately with guidance.</li>
+            <li><strong>Long recordings:</strong> Files up to 50 MB are accepted, and analysis covers up to the first 120 seconds on the main thread so your browser tab stays responsive.</li>
+            <li><strong>Looking for ready-to-play melodies?</strong> Browse 50 verified single-track melodies in our <a href="/songs/public-domain/">Public Domain MIDI</a> library.</li>
+          </ul>
 
           <div class="faq-section">
             <h2>Frequently asked questions</h2>
-            <div class="faq-item"><h3>What is MP3 to MIDI conversion?</h3><p>MP3 to MIDI conversion analyzes an audio recording to detect the pitches being played, then encodes those pitches as note events in a MIDI file. The resulting .mid file contains discrete note-on and note-off messages with pitch, timing, and duration data that can be opened in any DAW or MIDI editor.</p></div>
-            <div class="faq-item"><h3>How does this MP3 to MIDI converter work?</h3><p>This tool uses the Web Audio API to decode the audio file, then analyzes it frame by frame using an autocorrelation pitch detection algorithm. The fundamental frequency is identified for each frame and converted to the nearest MIDI note number. Consecutive frames with the same pitch are grouped into notes, and the result is written as a Standard MIDI File.</p></div>
-            <div class="faq-item"><h3>Does MP3 to MIDI conversion work with polyphonic audio?</h3><p>This tool uses monophonic pitch detection, so it works best with single-note melodies &mdash; a voice, a solo instrument, or a simple melody line. Polyphonic audio with chords or multiple simultaneous notes is much harder to transcribe and requires dedicated AI-powered tools with server-side processing.</p></div>
-            <div class="faq-item"><h3>Is this MP3 to MIDI converter free and private?</h3><p>Yes. The converter is completely free with no account required, no usage limits, and no watermarks. All processing happens locally in your browser. Your audio files are never uploaded to any server.</p></div>
-            <div class="faq-item"><h3>What audio formats does this tool support?</h3><p>The converter accepts any audio format your browser can decode, including MP3, WAV, OGG, FLAC, and AAC. For best results, use a clean monophonic recording with minimal background noise.</p></div>
+            <div class="faq-item"><h3>What is MP3 to MIDI conversion?</h3><p>MP3 to MIDI conversion analyzes an audio recording to detect the pitches being played, then encodes those pitches as discrete note-on and note-off events in a Standard MIDI File (.mid) that you can open in any DAW, notation app, or browser MIDI player.</p></div>
+            <div class="faq-item"><h3>How does this browser MP3 to MIDI converter detect notes?</h3><p>Your browser decodes the local audio file via the Web Audio API, mixes it to mono, applies a silence gate, and runs YIN (CMNDF) monophonic pitch detection with 3-frame median smoothing. Consecutive matching frames are grouped into notes, optionally quantized to a 1/8 or 1/16 grid, and written as an SMF Type 0 file at 480 ticks per quarter note.</p></div>
+            <div class="faq-item"><h3>Does it work accurately on polyphonic chords or full band songs?</h3><p>No. YIN is a monophonic pitch detector: it tracks one dominant pitch per frame, so it works well on solo instruments, single-line melodies, and unaccompanied vocals, but cannot separate simultaneous chords, piano left+right hands, or full drum-and-band mixes. On polyphonic audio it will only capture the strongest fundamental line with lower clarity.</p></div>
+            <div class="faq-item"><h3>Can I test the converter without uploading my own MP3?</h3><p>Yes. Click either of the built-in reproducible melody samples (Twinkle Opening at 100 BPM or C Major Arpeggio at 120 BPM) to synthesize local audio in your browser, preview the detected piano roll, compare original audio against the detected MIDI synth, and download the generated .mid file.</p></div>
+            <div class="faq-item"><h3>What happens with silence, unsupported files, or very long audio?</h3><p>Silent files report a silence status instead of generating empty or random notes. Non-audio files (ZIP, PDF, plain text, or existing .mid files) are rejected with a clear message. Files longer than 120 seconds are analyzed across the first 120 seconds to keep the browser responsive, with a notice in the status bar.</p></div>
+            <div class="faq-item"><h3>Is this MP3 to MIDI converter free and private?</h3><p>Yes. It is completely free with no account, watermark, or server upload. All audio decoding, pitch analysis, and MIDI generation happen locally in your browser.</p></div>
           </div>
 
           <nav class="tool-nav">
             <a href="/">Online MIDI Player</a>
             <a href="/bpm-finder/">BPM Finder</a>
+            <a href="/vocal-range-test/">Vocal Range Test</a>
             <a href="/midi-viewer/">MIDI Viewer &amp; Track Inspector</a>
-            <a href="/view-midi-files/">View MIDI Files</a>
-            <a href="/online-midi-visualizer/">MIDI Visualizer</a>
-            <a href="/midi-to-piano-sheet/">MIDI to Piano Sheet</a>
-            <a href="/songs/">Browse Songs</a>
+            <a href="/midi-to-mp3/">MIDI to MP3</a>
+            <a href="/songs/public-domain/">Public Domain MIDI</a>
           </nav>
         </article>
       </main>
-      <footer><span>&copy; 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/">Public-domain songs</a><span>&middot;</span><a href="/privacy/">Privacy</a></footer>
+      <footer><span>&copy; 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/christmas/">Christmas Songs MIDI</a><span>&middot;</span><a href="/songs/">Public-domain songs</a><span>&middot;</span><a href="/privacy/">Privacy</a></footer>
     </div>
+
+    <script src="/mp3-to-midi/mp3-to-midi-engine.js"></script>
     <script>
-    (function(){
-      /* ── DOM refs ── */
-      var canvas    = document.getElementById('rollCanvas'),
-          ctx       = canvas.getContext('2d'),
-          fileInput = document.getElementById('audioFile'),
-          chooseBtn = document.getElementById('chooseBtn'),
-          playBtn   = document.getElementById('playBtn'),
-          progress  = document.getElementById('progress'),
-          timeLabel = document.getElementById('timeLabel'),
-          statusEl  = document.getElementById('statusLine'),
-          dlBtn     = document.getElementById('dlBtn'),
-          dlInfo    = document.getElementById('dlInfo');
+      (function () {
+        var engine = window.Mp3ToMidiEngine;
+        if (!engine) return;
 
-      /* ── State ── */
-      var notes       = [],   // {pitch, start (sec), dur (sec)}
-          audioBuffer = null,
-          midiBlob    = null,
-          playing     = false,
-          elapsed     = 0,
-          playStart   = 0,
-          raf         = 0,
-          audioCtx    = null,
-          sourceNode  = null,
-          duration    = 0;
+        var shell = document.getElementById('convShell');
+        var canvas = document.getElementById('rollCanvas');
+        var ctx = canvas.getContext('2d');
+        var fileInput = document.getElementById('audioFile');
+        var chooseBtn = document.getElementById('chooseBtn');
+        var claritySelect = document.getElementById('claritySelect');
+        var minDurSelect = document.getElementById('minDurSelect');
+        var quantizeSelect = document.getElementById('quantizeSelect');
+        var bpmInput = document.getElementById('bpmInput');
+        var metricNotes = document.getElementById('metricNotes');
+        var metricRange = document.getElementById('metricRange');
+        var metricDur = document.getElementById('metricDur');
+        var metricClarity = document.getElementById('metricClarity');
+        var playBtn = document.getElementById('playBtn');
+        var modeMidiBtn = document.getElementById('modeMidiBtn');
+        var modeAudioBtn = document.getElementById('modeAudioBtn');
+        var progress = document.getElementById('progress');
+        var timeLabel = document.getElementById('timeLabel');
+        var statusEl = document.getElementById('statusLine');
+        var dlBtn = document.getElementById('dlBtn');
+        var dlInfo = document.getElementById('dlInfo');
 
-      var NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-      var colors = ['#e76d52','#e2c15a','#6f91b8','#86aa81','#d88cba','#9b9bdb','#ff9f43','#54a0ff'];
+        var colors = ['#e76d52', '#e2c15a', '#6f91b8', '#86aa81', '#d88cba', '#9b9bdb'];
+        var loadedPcm = null;
+        var loadedSampleRate = 22050;
+        var loadedAudioBuffer = null;
+        var loadedName = 'converted';
+        var lastResult = null;
+        var downloadUrl = null;
+        var audioCtx = null;
+        var playMode = 'midi'; // 'midi' | 'audio'
+        var playing = false;
+        var elapsed = 0;
+        var duration = 0;
+        var playStart = 0;
+        var raf = 0;
+        var activeNodes = [];
 
-      /* ── Helpers ── */
-      function fmt(s){ s = Math.max(0, s); return Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0'); }
-      function midiToFreq(m){ return 440 * Math.pow(2, (m - 69) / 12); }
-      function freqToMidi(f){ return Math.round(69 + 12 * Math.log2(f / 440)); }
-
-      /* ── Canvas sizing ── */
-      function resize(){
-        var dpr = window.devicePixelRatio || 1,
-            rect = canvas.getBoundingClientRect();
-        canvas.width  = rect.width  * dpr;
-        canvas.height = rect.height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        drawRoll();
-      }
-      window.addEventListener('resize', resize);
-
-      /* ── Piano roll drawing ── */
-      function drawRoll(){
-        var dpr = window.devicePixelRatio || 1,
-            w = canvas.width / dpr,
-            h = canvas.height / dpr;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#111';
-        ctx.fillRect(0, 0, w, h);
-
-        if(notes.length === 0){
-          ctx.fillStyle = '#555';
-          ctx.font = '13px "DM Mono", monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText('Upload an audio file to see the piano roll', w/2, h/2);
-          return;
+        function fmt(s) {
+          s = Math.max(0, s || 0);
+          return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
         }
 
-        /* find pitch range */
-        var minP = 127, maxP = 0;
-        notes.forEach(function(n){ if(n.pitch < minP) minP = n.pitch; if(n.pitch > maxP) maxP = n.pitch; });
-        if(minP === maxP){ minP -= 6; maxP += 6; }
-        var pad = 4;
-        minP = Math.max(0, minP - pad);
-        maxP = Math.min(127, maxP + pad);
-        var rangeP = maxP - minP || 1;
-
-        var keyH = h / (rangeP + 1);
-        var pxPerSec = duration > 0 ? w / duration : w;
-
-        /* draw grid lines for each pitch */
-        for(var p = minP; p <= maxP; p++){
-          var y = h - ((p - minP) / rangeP) * (h - 10) - 5;
-          var isC = (p % 12 === 0);
-          ctx.strokeStyle = isC ? '#333' : '#222';
-          ctx.lineWidth = isC ? 0.8 : 0.4;
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        function setStatus(text, kind) {
+          statusEl.textContent = text;
+          statusEl.className = 'conv-status' + (kind ? ' is-' + kind : '');
         }
 
-        /* draw notes */
-        notes.forEach(function(n, i){
-          var y = h - ((n.pitch - minP) / rangeP) * (h - 10) - 5;
-          var x = n.start * pxPerSec;
-          var nw = Math.max(3, n.dur * pxPerSec - 1);
-          var nh = Math.max(keyH * 0.7, 6);
-          if(x + nw < 0 || x > w) return;
-          ctx.fillStyle = colors[i % colors.length];
-          ctx.globalAlpha = 0.88;
-          ctx.fillRect(x, y - nh/2, nw, nh);
-          ctx.globalAlpha = 1;
-          /* label */
-          if(nw > 22){
-            ctx.fillStyle = '#fff';
-            ctx.font = '9px "DM Mono", monospace';
+        function ensureAudio() {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) throw new Error('Web Audio API is not supported in this browser.');
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') return audioCtx.resume();
+          return Promise.resolve();
+        }
+
+        function stopActiveNodes() {
+          activeNodes.forEach(function (n) { try { n.stop(); } catch (_) {} });
+          activeNodes = [];
+        }
+
+        function stopPlayback() {
+          playing = false;
+          stopActiveNodes();
+          cancelAnimationFrame(raf);
+          playBtn.innerHTML = '&#9654;';
+          playBtn.setAttribute('aria-label', 'Play');
+        }
+
+        function drawRoll() {
+          var dpr = window.devicePixelRatio || 1;
+          var rect = canvas.getBoundingClientRect();
+          var w = Math.max(1, Math.round(rect.width));
+          var h = Math.max(1, Math.round(rect.height));
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.fillStyle = '#111';
+          ctx.fillRect(0, 0, w, h);
+
+          var notes = (lastResult && lastResult.notes) || [];
+          if (!notes.length) {
+            ctx.fillStyle = '#666';
+            ctx.font = '12px "DM Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('Load an audio file or click a built-in melody sample to preview detected notes', w / 2, h / 2);
             ctx.textAlign = 'left';
-            ctx.fillText(NOTE_NAMES[n.pitch % 12] + (Math.floor(n.pitch/12)-1), x + 3, y + 3);
-          }
-        });
-
-        /* playhead */
-        if(duration > 0){
-          var px = elapsed * pxPerSec;
-          ctx.strokeStyle = '#e76d52';
-          ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
-        }
-      }
-
-      /* ── Pitch detection: autocorrelation ── */
-      function detectPitch(buf, sampleRate){
-        var SIZE = 2048;
-        var HOP  = 1024;
-        var detected = []; // {pitch, time}
-        var totalFrames = Math.floor((buf.length - SIZE) / HOP) + 1;
-
-        /* downmix to mono if stereo */
-        var mono;
-        if(buf.numberOfChannels === 1){
-          mono = buf.getChannelData(0);
-        } else {
-          var ch0 = buf.getChannelData(0);
-          var ch1 = buf.getChannelData(1);
-          mono = new Float32Array(ch0.length);
-          for(var i = 0; i < ch0.length; i++) mono[i] = (ch0[i] + ch1[i]) * 0.5;
-        }
-
-        for(var f = 0; f < totalFrames; f++){
-          var offset = f * HOP;
-          var frame = mono.subarray(offset, offset + SIZE);
-          var timeSec = offset / sampleRate;
-
-          /* check RMS — skip silence */
-          var rms = 0;
-          for(var i = 0; i < SIZE; i++) rms += frame[i] * frame[i];
-          rms = Math.sqrt(rms / SIZE);
-          if(rms < 0.01) continue;
-
-          /* autocorrelation */
-          var minPeriod = Math.floor(sampleRate / 1200);  /* max freq 1200 Hz */
-          var maxPeriod = Math.floor(sampleRate / 60);     /* min freq 60 Hz  */
-          var bestCorr = 0, bestLag = 0;
-
-          for(var lag = minPeriod; lag <= maxPeriod; lag++){
-            var corr = 0;
-            for(var j = 0; j < SIZE - lag; j++){
-              corr += frame[j] * frame[j + lag];
-            }
-            if(corr > bestCorr){
-              bestCorr = corr;
-              bestLag  = lag;
-            }
+            return;
           }
 
-          if(bestLag > 0 && bestCorr > 0){
-            /* parabolic interpolation for sub-sample accuracy */
-            var prevC = 0, nextC = 0;
-            if(bestLag > minPeriod){
-              prevC = 0;
-              for(var j = 0; j < SIZE - (bestLag-1); j++) prevC += frame[j] * frame[j + bestLag - 1];
-            }
-            if(bestLag < maxPeriod){
-              nextC = 0;
-              for(var j = 0; j < SIZE - (bestLag+1); j++) nextC += frame[j] * frame[j + bestLag + 1];
-            }
-            var shift = (prevC - nextC) / (2 * (prevC - 2*bestCorr + nextC));
-            if(!isFinite(shift)) shift = 0;
-            var refinedLag = bestLag + shift;
-            if(refinedLag > 0){
-              var freq = sampleRate / refinedLag;
-              if(freq >= 60 && freq <= 1200){
-                detected.push({ pitch: freqToMidi(freq), time: timeSec });
-              }
-            }
+          var minP = Math.max(0, lastResult.minPitch - 3);
+          var maxP = Math.min(127, lastResult.maxPitch + 3);
+          var rangeP = Math.max(8, maxP - minP);
+          var pxPerSec = duration > 0 ? w / duration : w;
+
+          for (var p = minP; p <= maxP; p++) {
+            var gy = h - ((p - minP) / rangeP) * (h - 20) - 10;
+            ctx.strokeStyle = (p % 12 === 0) ? '#2f322f' : '#1d1f1d';
+            ctx.lineWidth = (p % 12 === 0) ? 1 : 0.5;
+            ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
           }
-        }
-        return detected;
-      }
 
-      /* ── Group detections into notes ── */
-      function groupNotes(detections, minDur){
-        if(detections.length === 0) return [];
-        minDur = minDur || 0.06;
-        var raw = [];
-        var cur = { pitch: detections[0].pitch, start: detections[0].time, end: detections[0].time };
-        for(var i = 1; i < detections.length; i++){
-          var d = detections[i];
-          if(d.pitch === cur.pitch && (d.time - cur.end) < 0.12){
-            cur.end = d.time;
-          } else {
-            if(cur.end - cur.start >= minDur) raw.push({ pitch: cur.pitch, start: cur.start, dur: cur.end - cur.start });
-            cur = { pitch: d.pitch, start: d.time, end: d.time };
-          }
-        }
-        if(cur.end - cur.start >= minDur) raw.push({ pitch: cur.pitch, start: cur.start, dur: cur.end - cur.start });
-        return raw;
-      }
-
-      /* ── MIDI file writer (SMF Type 0) ── */
-      function writeMidi(noteList, tempoBPM){
-        tempoBPM = tempoBPM || 120;
-        var TICKS_PER_BEAT = 480;
-        var usPerBeat = Math.round(60000000 / tempoBPM);
-
-        /* convert seconds to ticks */
-        var secPerBeat = 60 / tempoBPM;
-        var events = []; // {tick, data:[...]}
-        noteList.forEach(function(n){
-          var startTick = Math.round(n.start / secPerBeat * TICKS_PER_BEAT);
-          var endTick   = Math.round((n.start + n.dur) / secPerBeat * TICKS_PER_BEAT);
-          var vel = 90;
-          events.push({ tick: startTick, data: [0x90, n.pitch, vel] });
-          events.push({ tick: endTick,   data: [0x80, n.pitch, 0]   });
-        });
-        events.sort(function(a,b){ return a.tick - b.tick || (a.data[0]&0xf0) - (b.data[0]&0xf0); });
-
-        /* build MTrk data */
-        var trackData = [];
-        /* tempo meta event */
-        trackData.push({ tick: 0, data: [0xFF, 0x51, 0x03,
-          (usPerBeat >> 16) & 0xFF,
-          (usPerBeat >> 8)  & 0xFF,
-           usPerBeat        & 0xFF
-        ]});
-        /* track name meta event */
-        var trackName = [0xFF, 0x03, 0x09];
-        var name = 'Converted';
-        for(var i = 0; i < name.length; i++) trackName.push(name.charCodeAt(i));
-        trackData.push({ tick: 0, data: trackName });
-        /* add note events */
-        events.forEach(function(e){ trackData.push(e); });
-        /* end of track */
-        trackData.push({ tick: trackData.length > 0 ? trackData[trackData.length-1].tick : 0, data: [0xFF, 0x2F, 0x00] });
-        trackData.sort(function(a,b){ return a.tick - b.tick; });
-
-        /* encode variable-length quantity */
-        function writeVarLen(val){
-          var buf = [val & 0x7F];
-          val >>= 7;
-          while(val > 0){
-            buf.unshift((val & 0x7F) | 0x80);
-            val >>= 7;
-          }
-          return buf;
-        }
-
-        /* serialize MTrk */
-        var mtrk = [];
-        var prevTick = 0;
-        trackData.forEach(function(ev){
-          var delta = ev.tick - prevTick;
-          prevTick = ev.tick;
-          var vlBytes = writeVarLen(delta);
-          for(var i = 0; i < vlBytes.length; i++) mtrk.push(vlBytes[i]);
-          for(var i = 0; i < ev.data.length; i++) mtrk.push(ev.data[i]);
-        });
-
-        /* MThd header */
-        var mthd = [
-          0x4D,0x54,0x68,0x64, /* "MThd" */
-          0x00,0x00,0x00,0x06, /* chunk length = 6 */
-          0x00,0x00,            /* format 0 */
-          0x00,0x01,            /* 1 track */
-          (TICKS_PER_BEAT >> 8) & 0xFF, TICKS_PER_BEAT & 0xFF
-        ];
-
-        /* MTrk header */
-        var mtrkHeader = [
-          0x4D,0x54,0x72,0x6B, /* "MTrk" */
-          (mtrk.length >> 24) & 0xFF,
-          (mtrk.length >> 16) & 0xFF,
-          (mtrk.length >> 8)  & 0xFF,
-           mtrk.length        & 0xFF
-        ];
-
-        var fileBytes = new Uint8Array(mthd.length + mtrkHeader.length + mtrk.length);
-        var pos = 0;
-        for(var i = 0; i < mthd.length; i++) fileBytes[pos++] = mthd[i];
-        for(var i = 0; i < mtrkHeader.length; i++) fileBytes[pos++] = mtrkHeader[i];
-        for(var i = 0; i < mtrk.length; i++) fileBytes[pos++] = mtrk[i];
-        return fileBytes;
-      }
-
-      /* ── Playback ── */
-      function ensureAudio(){
-        if(audioCtx){ if(audioCtx.state === 'suspended') audioCtx.resume(); return true; }
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if(!AC) return false;
-        audioCtx = new AC();
-        return true;
-      }
-
-      function scheduleSynth(from){
-        if(!audioCtx) return;
-        var now = audioCtx.currentTime + 0.05;
-        var gain = audioCtx.createGain();
-        gain.gain.value = 0.35;
-        gain.connect(audioCtx.destination);
-        notes.forEach(function(n){
-          if(n.start + n.dur < from) return;
-          var t = now + Math.max(0, n.start - from);
-          if(t < audioCtx.currentTime) return;
-          var osc = audioCtx.createOscillator();
-          var g = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.value = midiToFreq(n.pitch);
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.08, n.dur));
-          osc.connect(g).connect(gain);
-          osc.start(t);
-          osc.stop(t + n.dur + 0.05);
-        });
-      }
-
-      function tick(){
-        elapsed = (performance.now() - playStart) / 1000;
-        if(elapsed >= duration){ stopPlayback(); elapsed = duration; }
-        progress.value = String(duration > 0 ? (elapsed / duration) * 100 : 0);
-        timeLabel.textContent = fmt(elapsed) + ' / ' + fmt(duration);
-        drawRoll();
-        if(playing) raf = requestAnimationFrame(tick);
-      }
-
-      function startPlayback(){
-        if(!ensureAudio()) return;
-        playStart = performance.now() - elapsed * 1000;
-        scheduleSynth(elapsed);
-        playing = true;
-        playBtn.innerHTML = '&#10074;&#10074;';
-        raf = requestAnimationFrame(tick);
-      }
-
-      function stopPlayback(){
-        playing = false;
-        cancelAnimationFrame(raf);
-        playBtn.innerHTML = '&#9654;';
-      }
-
-      playBtn.addEventListener('click', function(){
-        if(playing){ stopPlayback(); }
-        else { if(elapsed >= duration) elapsed = 0; startPlayback(); }
-      });
-
-      progress.addEventListener('input', function(){
-        elapsed = (Number(progress.value) / 100) * duration;
-        timeLabel.textContent = fmt(elapsed) + ' / ' + fmt(duration);
-        if(playing){playStart=performance.now()-elapsed*1000;scheduleSynth(elapsed)}
-        drawRoll();
-      });
-
-      /* ── File handling ── */
-      chooseBtn.addEventListener('click', function(){ fileInput.click(); });
-
-      fileInput.addEventListener('change', function(e){
-        var file = e.target.files[0];
-        if(file) processFile(file);
-      });
-
-      /* drag & drop */
-      var shell = document.querySelector('.conv-shell');
-      shell.addEventListener('dragover', function(e){ e.preventDefault(); shell.style.outline = '2px dashed var(--coral)'; });
-      shell.addEventListener('dragleave', function(){ shell.style.outline = 'none'; });
-      shell.addEventListener('drop', function(e){
-        e.preventDefault();
-        shell.style.outline = 'none';
-        if(e.dataTransfer.files.length) processFile(e.dataTransfer.files[0]);
-      });
-
-      function processFile(file){
-        stopPlayback();
-        elapsed = 0;
-        notes = [];
-        midiBlob = null;
-        dlBtn.classList.remove('visible');
-        dlInfo.textContent = '';
-        statusEl.textContent = 'Decoding audio...';
-        progress.value = 0;
-        timeLabel.textContent = '0:00';
-        drawRoll();
-
-        var reader = new FileReader();
-        reader.onload = function(ev){
-          var AC = window.AudioContext || window.webkitAudioContext;
-          if(!AC){ statusEl.textContent = 'Web Audio API not supported.'; return; }
-          var tmpCtx = new AC();
-          tmpCtx.decodeAudioData(ev.target.result, function(decoded){
-            audioBuffer = decoded;
-            duration = decoded.duration;
-            statusEl.textContent = 'Detecting pitches...';
-            timeLabel.textContent = fmt(duration);
-
-            /* run pitch detection asynchronously to avoid blocking */
-            setTimeout(function(){
-              var detections = detectPitch(decoded, decoded.sampleRate);
-              notes = groupNotes(detections, 0.08);
-              statusEl.textContent = 'Detected ' + notes.length + ' notes. Generating MIDI...';
-
-              /* generate MIDI */
-              var midiBytes = writeMidi(notes, 120);
-              midiBlob = new Blob([midiBytes], { type: 'audio/midi' });
-              var url = URL.createObjectURL(midiBlob);
-
-              dlBtn.classList.add('visible');
-              dlBtn.onclick = function(){
-                var a = document.createElement('a');
-                a.href = url;
-                a.download = (file.name.replace(/\.[^.]+$/, '') || 'converted') + '.mid';
-                a.click();
-              };
-              dlInfo.textContent = notes.length + ' notes \u00B7 ' + fmt(duration) + ' \u00B7 ' + (midiBytes.length / 1024).toFixed(1) + ' KB';
-              statusEl.textContent = 'Done! ' + notes.length + ' notes detected.';
-              playBtn.disabled = false;
-              drawRoll();
-              tmpCtx.close();
-            }, 50);
-          }, function(err){
-            statusEl.textContent = 'Error decoding audio: ' + err.message;
-            tmpCtx.close();
+          notes.forEach(function (n, i) {
+            var y = h - ((n.pitch - minP) / rangeP) * (h - 20) - 10;
+            var x = n.start * pxPerSec;
+            var nw = Math.max(4, n.dur * pxPerSec - 1);
+            ctx.fillStyle = colors[i % colors.length];
+            ctx.fillRect(x, y - 4, nw, 8);
+            if (nw > 26) {
+              ctx.fillStyle = '#fff';
+              ctx.font = '9px "DM Mono", monospace';
+              ctx.fillText(engine.midiToNoteName(n.pitch), x + 3, y + 3);
+            }
           });
-        };
-        reader.readAsArrayBuffer(file);
-      }
 
-      /* ── Init ── */
-      resize();
-      drawRoll();
-    })();
+          if (duration > 0) {
+            var px = (elapsed / duration) * w;
+            ctx.strokeStyle = '#e76d52';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
+          }
+        }
+
+        function runTranscription() {
+          if (!loadedPcm) return;
+          stopPlayback();
+          elapsed = 0;
+          progress.value = '0';
+          if (downloadUrl) { URL.revokeObjectURL(downloadUrl); downloadUrl = null; }
+          dlBtn.classList.remove('visible');
+          dlInfo.textContent = '';
+
+          var res = engine.transcribePcmToMidi(loadedPcm, loadedSampleRate, {
+            clarityThreshold: Number(claritySelect.value),
+            minNoteSec: Number(minDurSelect.value),
+            quantize: quantizeSelect.value,
+            bpm: Number(bpmInput.value) || 120,
+            trackName: loadedName
+          });
+          lastResult = res;
+
+          if (res.status !== 'ok') {
+            duration = res.durationSec || 0;
+            metricNotes.textContent = '0';
+            metricRange.textContent = '—';
+            metricDur.textContent = duration ? duration + 's' : '—';
+            metricClarity.textContent = res.status === 'silence' ? 'Silence' : 'Low';
+            playBtn.disabled = !loadedAudioBuffer;
+            modeMidiBtn.disabled = true;
+            modeAudioBtn.disabled = !loadedAudioBuffer;
+            setStatus(res.message, res.status === 'error' ? 'err' : 'warn');
+            timeLabel.textContent = '0:00 / ' + fmt(duration);
+            drawRoll();
+            return;
+          }
+
+          duration = res.durationSec;
+          metricNotes.textContent = String(res.noteCount);
+          metricRange.textContent = res.pitchRange;
+          metricDur.textContent = res.durationSec + 's';
+          metricClarity.textContent = Math.round(res.avgClarity * 100) + '% (' + res.confidenceLevel + ')';
+          timeLabel.textContent = '0:00 / ' + fmt(duration);
+
+          var blob = new Blob([res.midiBytes], { type: 'audio/midi' });
+          downloadUrl = URL.createObjectURL(blob);
+          dlBtn.classList.add('visible');
+          dlBtn.onclick = function () {
+            var a = document.createElement('a');
+            a.href = downloadUrl;
+            a.download = loadedName.replace(/\.[^.]+$/, '') + '.mid';
+            a.click();
+          };
+          dlInfo.textContent = res.noteCount + ' notes · SMF Type 0 · ' + res.bpm + ' BPM · ' + res.midiBytes.length + ' B';
+          playBtn.disabled = false;
+          modeMidiBtn.disabled = false;
+          modeAudioBtn.disabled = !loadedAudioBuffer;
+          setStatus(res.message, res.confidenceLevel === 'low' ? 'warn' : 'ok');
+          drawRoll();
+        }
+
+        function setPlayMode(mode) {
+          stopPlayback();
+          playMode = mode;
+          modeMidiBtn.classList.toggle('active', mode === 'midi');
+          modeAudioBtn.classList.toggle('active', mode === 'audio');
+        }
+
+        function startPlayback() {
+          if (duration <= 0) return;
+          ensureAudio().then(function () {
+            stopActiveNodes();
+            playStart = performance.now() - elapsed * 1000;
+            if (playMode === 'audio' && loadedAudioBuffer) {
+              var src = audioCtx.createBufferSource();
+              src.buffer = loadedAudioBuffer;
+              src.connect(audioCtx.destination);
+              src.start(0, Math.min(elapsed, Math.max(0, loadedAudioBuffer.duration - 0.01)));
+              activeNodes.push(src);
+            } else if (lastResult && lastResult.notes) {
+              var now = audioCtx.currentTime + 0.04;
+              var master = audioCtx.createGain();
+              master.gain.value = 0.35;
+              master.connect(audioCtx.destination);
+              lastResult.notes.forEach(function (n) {
+                if (n.start + n.dur <= elapsed) return;
+                var rem = n.start + n.dur - Math.max(elapsed, n.start);
+                var t = now + Math.max(0, n.start - elapsed);
+                var osc = audioCtx.createOscillator();
+                var g = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.value = engine.midiToFreq(n.pitch);
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(0.5, t + 0.015);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.04, rem));
+                osc.connect(g).connect(master);
+                osc.start(t);
+                osc.stop(t + rem + 0.05);
+                activeNodes.push(osc);
+              });
+            }
+            playing = true;
+            playBtn.innerHTML = '&#10074;&#10074;';
+            playBtn.setAttribute('aria-label', 'Pause');
+            function tick() {
+              if (!playing) return;
+              elapsed = (performance.now() - playStart) / 1000;
+              if (elapsed >= duration) { elapsed = duration; stopPlayback(); }
+              progress.value = String(duration > 0 ? (elapsed / duration) * 100 : 0);
+              timeLabel.textContent = fmt(elapsed) + ' / ' + fmt(duration);
+              drawRoll();
+              if (playing) raf = requestAnimationFrame(tick);
+            }
+            raf = requestAnimationFrame(tick);
+          }).catch(function (err) {
+            setStatus('Playback unavailable: ' + err.message, 'warn');
+          });
+        }
+
+        function setAudioBufferFromPcm(samples, sr) {
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) { loadedAudioBuffer = null; return; }
+            if (!audioCtx) audioCtx = new AC();
+            var buf = audioCtx.createBuffer(1, samples.length, sr);
+            buf.copyToChannel(samples, 0);
+            loadedAudioBuffer = buf;
+          } catch (_) {
+            loadedAudioBuffer = null;
+          }
+        }
+
+        async function processFile(file) {
+          if (!file) return;
+          stopPlayback();
+          setStatus('Reading ' + file.name + ' locally…', '');
+          try {
+            var ab = await file.arrayBuffer();
+            var bytes = new Uint8Array(ab);
+            var cls = engine.classifyAudioFile(file.name, bytes, file.size);
+            if (!cls.ok) {
+              loadedPcm = null;
+              loadedAudioBuffer = null;
+              lastResult = null;
+              dlBtn.classList.remove('visible');
+              setStatus(cls.error, 'err');
+              drawRoll();
+              return;
+            }
+            await ensureAudio();
+            var decoded;
+            try {
+              decoded = await audioCtx.decodeAudioData(ab.slice(0));
+            } catch (_) {
+              setStatus('Could not decode "' + file.name + '" in this browser. Try WAV, MP3, OGG, M4A, or FLAC.', 'err');
+              return;
+            }
+            loadedAudioBuffer = decoded;
+            loadedPcm = engine.mixToMono(decoded);
+            loadedSampleRate = decoded.sampleRate;
+            loadedName = file.name;
+            setPlayMode('midi');
+            runTranscription();
+          } catch (err) {
+            setStatus('Error processing file: ' + (err && err.message ? err.message : String(err)), 'err');
+          }
+        }
+
+        chooseBtn.addEventListener('click', function () { fileInput.click(); });
+        fileInput.addEventListener('change', function () { if (fileInput.files && fileInput.files[0]) processFile(fileInput.files[0]); });
+
+        ['dragenter', 'dragover'].forEach(function (ev) {
+          shell.addEventListener(ev, function (e) { e.preventDefault(); shell.classList.add('is-dragging'); });
+        });
+        ['dragleave', 'drop'].forEach(function (ev) {
+          shell.addEventListener(ev, function (e) { e.preventDefault(); shell.classList.remove('is-dragging'); });
+        });
+        shell.addEventListener('drop', function (e) {
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0]);
+        });
+
+        document.querySelectorAll('.sample-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-sample');
+            var s = engine.synthesizeSample(id, 22050);
+            loadedPcm = s.samples;
+            loadedSampleRate = s.sampleRate;
+            loadedName = id + '-sample';
+            bpmInput.value = String(s.bpm);
+            setAudioBufferFromPcm(s.samples, s.sampleRate);
+            setPlayMode('midi');
+            runTranscription();
+          });
+        });
+
+        [claritySelect, minDurSelect, quantizeSelect, bpmInput].forEach(function (el) {
+          el.addEventListener('change', function () { if (loadedPcm) runTranscription(); });
+        });
+
+        modeMidiBtn.addEventListener('click', function () { setPlayMode('midi'); });
+        modeAudioBtn.addEventListener('click', function () { setPlayMode('audio'); });
+
+        playBtn.addEventListener('click', function () {
+          if (playing) stopPlayback();
+          else { if (elapsed >= duration) elapsed = 0; startPlayback(); }
+        });
+
+        progress.addEventListener('input', function () {
+          elapsed = (Number(progress.value) / 100) * duration;
+          timeLabel.textContent = fmt(elapsed) + ' / ' + fmt(duration);
+          if (playing) startPlayback();
+          drawRoll();
+        });
+
+        window.addEventListener('resize', drawRoll);
+        drawRoll();
+      })();
     </script>
+    <script src="/ads.js" defer></script>
+    <script src="/ga.js" defer></script>
   </body>
 </html>
