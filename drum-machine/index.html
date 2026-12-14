@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Free online drum machine in your browser: 16/32-step Web Audio beat maker with 8 General MIDI Channel 10 drum voices, Rock/Lo-Fi/Boom Bap/House presets, swing, mute/solo, and instant GM Ch.10 .mid export. 100% local, no install." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/favicon-180.png" />
+    <link rel="canonical" href="https://midiplayeronline.com/drum-machine/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Online Drum Machine — Free Browser Beat Maker &amp; GM MIDI Export" />
+    <meta property="og:description" content="Build 16 or 32-step drum beats in your browser with real-time Web Audio percussion synthesis, swing, mute/solo, presets, and standard General MIDI Channel 10 .mid export." />
+    <meta property="og:url" content="https://midiplayeronline.com/drum-machine/" />
+    <meta property="og:image" content="https://midiplayeronline.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ovsvoyager" />
+    <meta name="twitter:title" content="Online Drum Machine — Free Browser Beat Maker &amp; GM MIDI Export" />
+    <meta name="twitter:description" content="Free 16/32-step browser drum machine with Web Audio synthesis, Rock/Lo-Fi/Boom Bap/House presets, and GM Ch.10 .mid export." />
+    <meta name="twitter:image" content="https://midiplayeronline.com/og-image.png" />
+    <title>Online Drum Machine — Free Browser Beat Maker &amp; GM MIDI Export | MIDI Player Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com/","logo":"https://midiplayeronline.com/favicon-192.png","sameAs":["https://github.com/allenshi16/midiplayer"]}</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Online Drum Machine — MIDI Player Online",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "description": "Free 16/32-step browser drum machine synthesized in real time via Web Audio API with 8 General MIDI Channel 10 percussion tracks, BPM and swing controls, mute/solo/volume, Rock/Lo-Fi/Boom Bap/House presets, and standard GM Channel 10 .mid export.",
+        "url": "https://midiplayeronline.com/drum-machine/",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": [
+          "16-step and 32-step interactive browser drum sequencer",
+          "8 real-time Web Audio API synthesized General MIDI Channel 10 drum voices",
+          "BPM (40–240), swing (0–50%), per-track mute, solo, volume, clear, and randomize",
+          "4 built-in rhythm presets: Rock, Lo-Fi, Boom Bap, and House",
+          "One-click General MIDI Channel 10 .mid export (1, 2, 4, or 8 bars)"
+        ],
+        "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14"
+      }
+    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":"Does this online drum machine require downloading audio samples or plugins?","acceptedAnswer":{"@type":"Answer","text":"No. Every drum sound (Kick, Snare, Closed/Open Hi-Hat, Hand Clap, Low/High Tom, and Crash) is synthesized in real time inside your browser using the Web Audio API. There are no external sample downloads, plugins, or server uploads."}},
+        {"@type":"Question","name":"Can I export my drum beat as a MIDI file for my DAW?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click Download GM MIDI (.mid) to export a Standard MIDI File (Type 0, 480 TPQ) with your exact BPM meta event, swing timing, and General MIDI Channel 10 note-on/note-off messages (status bytes 0x99 and 0x89) for 1, 2, 4, or 8 bars. Drop it into Ableton, FL Studio, Logic, GarageBand, or our Online MIDI Player."}},
+        {"@type":"Question","name":"What General MIDI Channel 10 note numbers does the drum machine use?","acceptedAnswer":{"@type":"Answer","text":"It follows the General MIDI percussion standard on Channel 10: Kick = 36 (C2), Snare = 38 (D2), Hand Clap = 39 (D#2), Closed Hi-Hat = 42 (F#2), Low Tom = 45 (A2), Open Hi-Hat = 46 (A#2), Crash Cymbal = 49 (C#3), and High Tom = 50 (D3)."}},
+        {"@type":"Question","name":"Why might browser drum timing drift if I switch tabs?","acceptedAnswer":{"@type":"Answer","text":"Browsers throttle JavaScript timers in background tabs to save battery. While Web Audio lookahead scheduling keeps playback tight in the foreground, switching tabs can pause or delay new lookahead steps until you return. Exported .mid files store exact integer MIDI ticks and are unaffected by tab throttling."}},
+        {"@type":"Question","name":"How do synthesized browser drums compare to acoustic DAW drum kits?","acceptedAnswer":{"@type":"Answer","text":"Real-time Web Audio oscillators and filtered noise give instant, zero-download beat sketching with a classic electronic drum-machine character. When you want acoustic multi-sampled kits, export your pattern as a GM Channel 10 .mid file and load it onto any drum sampler in your DAW."}}
+      ]}</script>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .tool-page{max-width:1040px;margin:0 auto;padding:64px 24px 90px}
+      .tool-page h1{font-size:clamp(34px,4.5vw,52px);letter-spacing:-.06em;margin:8px 0 10px;font-weight:800}
+      .tool-page .lead{color:#5f5c55;font-size:16px;line-height:1.8;max-width:740px;margin-bottom:28px}
+      .dm-shell{background:#1e1f1f;border-radius:14px;padding:24px;margin-bottom:44px;color:#eee6d8}
+      .dm-toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-bottom:18px;border-bottom:1px solid #33352f;margin-bottom:18px}
+      .dm-play{background:var(--coral);color:#fff;border:0;border-radius:6px;padding:10px 18px;font:700 12px var(--sans);cursor:pointer;min-width:96px}
+      .dm-play:hover{background:#c95a42}
+      .dm-ctrl{display:flex;align-items:center;gap:6px;font:11px var(--mono);color:#b8b3a6}
+      .dm-ctrl input[type=number],.dm-ctrl select{background:#2a2c2b;color:#eee6d8;border:1px solid #464944;border-radius:5px;padding:6px 8px;font:12px var(--mono)}
+      .dm-ctrl input[type=range]{width:76px;accent-color:var(--coral)}
+      .dm-btn{border:1px solid #464944;background:#151616;color:#ded7c9;border-radius:6px;padding:8px 12px;font:11px var(--mono);cursor:pointer}
+      .dm-btn:hover{border-color:var(--coral);color:#fff}
+      .dm-btn.active{border-color:var(--coral);background:#2f221f;color:#fff}
+      .preset-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;font:11px var(--mono);color:#8f938a}
+      .grid-wrap{overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+      .seq-grid{display:flex;flex-direction:column;gap:8px;min-width:760px}
+      .seq-header,.seq-row{display:grid;grid-template-columns:196px 1fr;gap:10px;align-items:center}
+      .seq-step-nums{display:grid;gap:4px}
+      .seq-step-nums span{text-align:center;font:10px var(--mono);color:#6e726b}
+      .seq-step-nums span.beat-start{color:#b8b3a6;font-weight:700}
+      .seq-step-nums span.is-cur{color:var(--coral)}
+      .track-meta{display:flex;align-items:center;gap:6px}
+      .pad-hit{flex:1;text-align:left;border:1px solid #3c403a;background:#161717;color:#eee6d8;border-radius:5px;padding:7px 8px;font:600 11px var(--mono);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .pad-hit:hover{border-color:var(--coral)}
+      .pad-hit small{color:#8f938a;font-weight:400;margin-left:4px}
+      .mini-btn{width:24px;height:26px;border:1px solid #3c403a;background:#161717;color:#8f938a;border-radius:4px;font:700 10px var(--mono);cursor:pointer;padding:0}
+      .mini-btn.is-mute{background:#472522;border-color:#d4634e;color:#f38b76}
+      .mini-btn.is-solo{background:#463b1e;border-color:#e2c15a;color:#e2c15a}
+      .vol-mini{width:42px;accent-color:var(--coral)}
+      .step-cells{display:grid;gap:4px}
+      .step-cell{height:32px;border:1px solid #33352f;border-radius:5px;background:#262827;cursor:pointer;padding:0;transition:transform .06s}
+      .step-cell.beat-alt{background:#212322}
+      .step-cell.is-on{background:var(--track-color, var(--coral));border-color:rgba(255,255,255,.35)}
+      .step-cell.is-cur{box-shadow:0 0 0 2px #fff}
+      .step-cell.is-muted{opacity:.38}
+      .dm-export{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid #33352f}
+      .dm-status{font:11px var(--mono);color:#93d09c;flex:1;min-width:200px}
+      .dm-link{color:var(--coral);font:11px var(--mono);text-decoration:none}
+      .dm-link:hover{text-decoration:underline}
+      .content h2{font-size:24px;letter-spacing:-.04em;margin:44px 0 14px;font-weight:700}
+      .content h2:first-of-type{margin-top:0}
+      .content p{color:#5f5c55;line-height:1.85;font-size:14px;max-width:760px;margin:0 0 16px}
+      .content strong{color:var(--ink);font-weight:700}
+      .content ul{color:#5f5c55;line-height:1.85;font-size:14px;max-width:760px;margin:0 0 16px;padding-left:1.5em}
+      .content li{margin-bottom:6px}
+      .content a{color:var(--coral)}
+      .content code{font:12px var(--mono);background:#efeadf;padding:1px 5px;border-radius:3px;color:var(--ink)}
+      .note-table-wrap{overflow-x:auto;margin:0 0 22px}
+      .note-table{width:100%;max-width:780px;border-collapse:collapse;font-size:13px}
+      .note-table th{text-align:left;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8f938a;border-bottom:1px solid var(--line);padding:8px 12px 8px 0;white-space:nowrap}
+      .note-table td{vertical-align:top;color:#5f5c55;line-height:1.7;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+      .note-table td:first-child{color:var(--ink);font-weight:700;font-family:var(--mono)}
+      .faq-section{max-width:760px;margin-top:50px}
+      .faq-section h2{font-size:22px;margin-bottom:20px}
+      .faq-item{border-left:2px solid var(--coral);padding:12px 0 12px 20px;margin-bottom:18px}
+      .faq-item h3{font-size:15px;margin:0 0 6px;letter-spacing:-.02em}
+      .faq-item p{font-size:13px;color:var(--muted);line-height:1.75;margin:0}
+      .back-home{display:inline-block;margin-bottom:26px;font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none}
+      .back-home:hover{color:var(--coral)}
+      .tool-nav{display:flex;gap:14px;flex-wrap:wrap;margin:36px 0 0}
+      .tool-nav a{border:1px solid var(--line);border-radius:8px;padding:12px 16px;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);transition:.15s}
+      .tool-nav a:hover{border-color:var(--coral)}
+      @media(max-width:700px){
+        .tool-page{padding:40px 16px 60px}
+        .dm-shell{padding:16px}
+        .dm-play,.dm-btn{min-height:44px}
+      }
+    </style>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K34XB9WJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="MIDI Player Online home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>MIDI<span class="brand-dim">PLAYER ONLINE</span></span></a>
+        <nav class="nav-links" aria-label="Main navigation"><a href="/">Player</a><a href="/songs/christmas/">Christmas MIDI</a><a href="/songs/">Songs</a><a href="/midi-viewer/">MIDI Viewer</a></nav>
+      </header>
+      <main class="tool-page">
+        <a class="back-home" href="/">← Back to Online MIDI Player</a>
+        <h1>Online Drum Machine</h1>
+        <p class="lead">Program 16-step or 32-step drum grooves directly in your browser with 8 real-time Web Audio API synthesized General MIDI Channel 10 drum voices, swing, per-track mute/solo, built-in rhythm presets, and one-click <strong>GM Channel 10 <code>.mid</code> export</strong>. Zero downloads, 100% local.</p>
+
+        <section class="dm-shell" aria-label="Browser step-sequencer drum machine">
+          <div class="dm-toolbar">
+            <button type="button" class="dm-play" id="playBtn">▶ Play</button>
+            <label class="dm-ctrl">BPM <input type="number" id="bpmInput" min="40" max="240" value="116" /></label>
+            <label class="dm-ctrl">Swing <input type="range" id="swingInput" min="0" max="50" value="0" /><span id="swingVal">0%</span></label>
+            <label class="dm-ctrl">Steps
+              <select id="stepsSelect">
+                <option value="16" selected>16 steps (1 bar)</option>
+                <option value="32">32 steps (2 bars)</option>
+              </select>
+            </label>
+            <button type="button" class="dm-btn" id="randBtn">Randomize</button>
+            <button type="button" class="dm-btn" id="clearBtn">Clear</button>
+          </div>
+
+          <div class="preset-bar" aria-label="Built-in rhythm presets">
+            <span>Presets:</span>
+            <button type="button" class="dm-btn active" data-preset="rock">Rock (116 BPM)</button>
+            <button type="button" class="dm-btn" data-preset="lofi">Lo-Fi (82 BPM)</button>
+            <button type="button" class="dm-btn" data-preset="boombap">Boom Bap (92 BPM)</button>
+            <button type="button" class="dm-btn" data-preset="house">House (124 BPM)</button>
+          </div>
+
+          <div class="grid-wrap">
+            <div class="seq-grid" id="seqGrid"></div>
+          </div>
+
+          <div class="dm-export">
+            <label class="dm-ctrl">Export length
+              <select id="barsSelect">
+                <option value="1">1 bar</option>
+                <option value="2">2 bars</option>
+                <option value="4" selected>4 bars</option>
+                <option value="8">8 bars</option>
+              </select>
+            </label>
+            <button type="button" class="dm-play" id="exportBtn">↓ Download GM MIDI (.mid)</button>
+            <span class="dm-status" id="dmStatus" role="status">Press Space or Play to audition. Export writes standard General MIDI Channel 10 (.mid).</span>
+            <a class="dm-link" href="/">Play exported .mid in Main Player →</a>
+            <a class="dm-link" href="/midi-viewer/">Inspect in MIDI Viewer →</a>
+          </div>
+        </section>
+
+        <article class="content">
+          <h2>General MIDI Channel 10 Drum Pitch Map</h2>
+          <p>In Standard MIDI Files, <strong>Channel 10</strong> (zero-indexed channel 9, status bytes <code>0x99</code> for Note On and <code>0x89</code> for Note Off) is reserved for percussion. Every exported <code>.mid</code> file from this drum machine maps each lane to its exact General MIDI note number so it triggers the right kit piece automatically in Ableton, FL Studio, Logic, GarageBand, MuseScore, or our <a href="/">Online MIDI Player</a>:</p>
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead>
+                <tr><th>MIDI Note</th><th>Key</th><th>General MIDI Percussion Instrument</th><th>Built-in Sequencer Lane</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>35</td><td>B1</td><td>Acoustic Bass Drum</td><td>Standard GM map</td></tr>
+                <tr><td>36</td><td>C2</td><td>Bass Drum 1 (Kick)</td><td><strong>Kick (built-in synth)</strong></td></tr>
+                <tr><td>37</td><td>C#2</td><td>Side Stick / Rimshot</td><td>Standard GM map</td></tr>
+                <tr><td>38</td><td>D2</td><td>Acoustic Snare</td><td><strong>Snare (built-in synth)</strong></td></tr>
+                <tr><td>39</td><td>D#2</td><td>Hand Clap</td><td><strong>Hand Clap (built-in synth)</strong></td></tr>
+                <tr><td>40</td><td>E2</td><td>Electric Snare</td><td>Standard GM map</td></tr>
+                <tr><td>42</td><td>F#2</td><td>Closed Hi-Hat</td><td><strong>Closed HH (built-in synth)</strong></td></tr>
+                <tr><td>44</td><td>G#2</td><td>Pedal Hi-Hat</td><td>Standard GM map</td></tr>
+                <tr><td>45</td><td>A2</td><td>Low Tom</td><td><strong>Low Tom (built-in synth)</strong></td></tr>
+                <tr><td>46</td><td>A#2</td><td>Open Hi-Hat</td><td><strong>Open HH (built-in synth)</strong></td></tr>
+                <tr><td>48</td><td>C3</td><td>Hi-Mid Tom</td><td>Standard GM map</td></tr>
+                <tr><td>49</td><td>C#3</td><td>Crash Cymbal 1</td><td><strong>Crash (built-in synth)</strong></td></tr>
+                <tr><td>50</td><td>D3</td><td>High Tom</td><td><strong>High Tom (built-in synth)</strong></td></tr>
+                <tr><td>51</td><td>D#3</td><td>Ride Cymbal 1</td><td>Standard GM map</td></tr>
+                <tr><td>56</td><td>G#3</td><td>Cowbell</td><td>Standard GM map</td></tr>
+                <tr><td>75 / 81</td><td>D#5 / A5</td><td>Claves (75) / Open Triangle (81)</td><td>Standard GM map</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Built-in Rhythm Presets &amp; Practice Workflow</h2>
+          <ul>
+            <li><strong>Rock (116 BPM, 0% swing):</strong> Straight 8th-note closed hi-hat with snare backbeats on 2 &amp; 4, syncopated kick, and crash on beat 1.</li>
+            <li><strong>Lo-Fi (82 BPM, 22% swing):</strong> Laid-back swung 16ths with layered snare/clap and ghost kick hits.</li>
+            <li><strong>Boom Bap (92 BPM, 18% swing):</strong> Classic hip-hop kick pocket with an open hi-hat turnaround on step 16.</li>
+            <li><strong>House (124 BPM, 8% swing):</strong> Four-on-the-floor kick on every quarter note with off-beat open hi-hat pulse.</li>
+            <li><strong>Connect with our other local tools:</strong> Match a track's tempo first using our <a href="/bpm-finder/">BPM Finder</a>, transcribe a melody line in <a href="/mp3-to-midi/">MP3 to MIDI</a>, or export your drum groove and inspect its exact ticks and Channel 10 notes in our <a href="/midi-viewer/">MIDI Viewer &amp; Track Inspector</a>.</li>
+          </ul>
+
+          <h2>Browser Audio Scheduling &amp; Synthesis Limits</h2>
+          <ul>
+            <li><strong>Web Audio lookahead scheduling:</strong> Steps are scheduled ahead on the Web Audio hardware clock (<code>audioCtx.currentTime</code>) for steady groove timing in active tabs, rather than relying on raw <code>setInterval</code> audio triggers.</li>
+            <li><strong>Background tab throttling:</strong> Modern browsers throttle JavaScript timers when you switch away from a tab, which can pause or delay new lookahead steps until the tab is focused again. Exported <code>.mid</code> files use exact integer MIDI ticks (480 TPQ) and never drift.</li>
+            <li><strong>Synthesized percussion vs. DAW sample libraries:</strong> All 8 voices are generated locally with oscillators, pitch envelopes, and filtered noise bursts (zero sample downloads). For acoustic multi-velocity studio drums, download the GM Channel 10 <code>.mid</code> file and drop it onto your DAW's drum sampler.</li>
+          </ul>
+
+          <div class="faq-section">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-item"><h3>Does this online drum machine require downloading audio samples or plugins?</h3><p>No. Every drum sound (Kick, Snare, Closed/Open Hi-Hat, Hand Clap, Low/High Tom, and Crash) is synthesized in real time inside your browser using the Web Audio API. There are no external sample downloads, plugins, or server uploads.</p></div>
+            <div class="faq-item"><h3>Can I export my drum beat as a MIDI file for my DAW?</h3><p>Yes. Click Download GM MIDI (.mid) to export a Standard MIDI File (Type 0, 480 TPQ) with your exact BPM meta event, swing timing, and General MIDI Channel 10 note-on/note-off messages (status bytes 0x99 and 0x89) for 1, 2, 4, or 8 bars. Drop it into Ableton, FL Studio, Logic, GarageBand, or our Online MIDI Player.</p></div>
+            <div class="faq-item"><h3>What General MIDI Channel 10 note numbers does the drum machine use?</h3><p>It follows the General MIDI percussion standard on Channel 10: Kick = 36 (C2), Snare = 38 (D2), Hand Clap = 39 (D#2), Closed Hi-Hat = 42 (F#2), Low Tom = 45 (A2), Open Hi-Hat = 46 (A#2), Crash Cymbal = 49 (C#3), and High Tom = 50 (D3).</p></div>
+            <div class="faq-item"><h3>Why might browser drum timing drift if I switch tabs?</h3><p>Browsers throttle JavaScript timers in background tabs to save battery. While Web Audio lookahead scheduling keeps playback tight in the foreground, switching tabs can pause or delay new lookahead steps until you return. Exported .mid files store exact integer MIDI ticks and are unaffected by tab throttling.</p></div>
+            <div class="faq-item"><h3>How do synthesized browser drums compare to acoustic DAW drum kits?</h3><p>Real-time Web Audio oscillators and filtered noise give instant, zero-download beat sketching with a classic electronic drum-machine character. When you want acoustic multi-sampled kits, export your pattern as a GM Channel 10 .mid file and load it onto any drum sampler in your DAW.</p></div>
+          </div>
+
+          <nav class="tool-nav">
+            <a href="/">Online MIDI Player</a>
+            <a href="/bpm-finder/">BPM Finder</a>
+            <a href="/mp3-to-midi/">MP3 to MIDI</a>
+            <a href="/midi-viewer/">MIDI Viewer &amp; Track Inspector</a>
+            <a href="/midi-keyboard-online/">MIDI Keyboard Online</a>
+            <a href="/songs/public-domain/">Public Domain MIDI</a>
+          </nav>
+        </article>
+      </main>
+      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/christmas/">Christmas Songs MIDI</a><span>·</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="/privacy/">Privacy</a></footer>
+    </div>
+
+    <script src="/drum-machine/drum-engine.js"></script>
+    <script>
+      (function () {
+        var engine = window.DrumEngine;
+        if (!engine) return;
+
+        var seqGrid = document.getElementById('seqGrid');
+        var playBtn = document.getElementById('playBtn');
+        var bpmInput = document.getElementById('bpmInput');
+        var swingInput = document.getElementById('swingInput');
+        var swingVal = document.getElementById('swingVal');
+        var stepsSelect = document.getElementById('stepsSelect');
+        var randBtn = document.getElementById('randBtn');
+        var clearBtn = document.getElementById('clearBtn');
+        var barsSelect = document.getElementById('barsSelect');
+        var exportBtn = document.getElementById('exportBtn');
+        var dmStatus = document.getElementById('dmStatus');
+        var presetBtns = document.querySelectorAll('[data-preset]');
+
+        var pattern = engine.createPattern(16, 'rock');
+        var audioCtx = null;
+        var masterGain = null;
+        var noiseBuf = null;
+        var playing = false;
+        var currentStep = 0;
+        var nextNoteTime = 0;
+        var schedulerTimer = 0;
+        var visualStep = -1;
+
+        function ensureAudio() {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) throw new Error('Web Audio API is not supported in this browser.');
+            audioCtx = new AC();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0.8;
+            masterGain.connect(audioCtx.destination);
+            noiseBuf = engine.createNoiseBuffer(audioCtx);
+          }
+          if (audioCtx.state === 'suspended') return audioCtx.resume();
+          return Promise.resolve();
+        }
+
+        function renderGrid() {
+          var steps = pattern.steps;
+          var cols = 'repeat(' + steps + ', minmax(22px, 1fr))';
+          seqGrid.style.minWidth = steps === 32 ? '1120px' : '760px';
+          seqGrid.innerHTML = '';
+
+          var hdr = document.createElement('div');
+          hdr.className = 'seq-header';
+          hdr.innerHTML = '<div></div>';
+          var nums = document.createElement('div');
+          nums.className = 'seq-step-nums';
+          nums.style.gridTemplateColumns = cols;
+          for (var s = 0; s < steps; s++) {
+            var sp = document.createElement('span');
+            sp.textContent = String(s + 1);
+            sp.dataset.stepNum = String(s);
+            if (s % 4 === 0) sp.classList.add('beat-start');
+            nums.appendChild(sp);
+          }
+          hdr.appendChild(nums);
+          seqGrid.appendChild(hdr);
+
+          engine.TRACKS.forEach(function (tr) {
+            var row = document.createElement('div');
+            row.className = 'seq-row';
+
+            var meta = document.createElement('div');
+            meta.className = 'track-meta';
+
+            var hitBtn = document.createElement('button');
+            hitBtn.type = 'button';
+            hitBtn.className = 'pad-hit';
+            hitBtn.style.borderLeft = '3px solid ' + tr.color;
+            hitBtn.innerHTML = tr.name + '<small>' + tr.note + '</small>';
+            hitBtn.addEventListener('click', function () {
+              ensureAudio().then(function () {
+                engine.triggerDrumSound(audioCtx, masterGain, noiseBuf, tr.id, audioCtx.currentTime, pattern.volume[tr.id]);
+              }).catch(function () {});
+            });
+
+            var mBtn = document.createElement('button');
+            mBtn.type = 'button';
+            mBtn.className = 'mini-btn' + (pattern.mute[tr.id] ? ' is-mute' : '');
+            mBtn.textContent = 'M';
+            mBtn.setAttribute('aria-label', 'Mute ' + tr.name);
+            mBtn.addEventListener('click', function () {
+              pattern.mute[tr.id] = !pattern.mute[tr.id];
+              renderGrid();
+            });
+
+            var sBtn = document.createElement('button');
+            sBtn.type = 'button';
+            sBtn.className = 'mini-btn' + (pattern.solo[tr.id] ? ' is-solo' : '');
+            sBtn.textContent = 'S';
+            sBtn.setAttribute('aria-label', 'Solo ' + tr.name);
+            sBtn.addEventListener('click', function () {
+              pattern.solo[tr.id] = !pattern.solo[tr.id];
+              renderGrid();
+            });
+
+            var vol = document.createElement('input');
+            vol.type = 'range';
+            vol.className = 'vol-mini';
+            vol.min = '0';
+            vol.max = '100';
+            vol.value = String(Math.round(pattern.volume[tr.id] * 100));
+            vol.setAttribute('aria-label', tr.name + ' volume');
+            vol.addEventListener('input', function () { pattern.volume[tr.id] = Number(vol.value) / 100; });
+
+            meta.appendChild(hitBtn);
+            meta.appendChild(mBtn);
+            meta.appendChild(sBtn);
+            meta.appendChild(vol);
+            row.appendChild(meta);
+
+            var cells = document.createElement('div');
+            cells.className = 'step-cells';
+            cells.style.gridTemplateColumns = cols;
+            var audible = engine.isTrackAudible(pattern, tr.id);
+
+            for (var i = 0; i < steps; i++) {
+              (function (stepIdx) {
+                var cell = document.createElement('button');
+                cell.type = 'button';
+                cell.className = 'step-cell' +
+                  ((Math.floor(stepIdx / 4) % 2 === 1) ? ' beat-alt' : '') +
+                  (pattern.grid[tr.id][stepIdx] ? ' is-on' : '') +
+                  (!audible ? ' is-muted' : '');
+                cell.style.setProperty('--track-color', tr.color);
+                cell.dataset.step = String(stepIdx);
+                cell.setAttribute('aria-label', tr.name + ' step ' + (stepIdx + 1));
+                cell.setAttribute('aria-pressed', pattern.grid[tr.id][stepIdx] ? 'true' : 'false');
+                cell.addEventListener('click', function () {
+                  pattern.grid[tr.id][stepIdx] = pattern.grid[tr.id][stepIdx] ? 0 : 1;
+                  cell.classList.toggle('is-on', !!pattern.grid[tr.id][stepIdx]);
+                  cell.setAttribute('aria-pressed', pattern.grid[tr.id][stepIdx] ? 'true' : 'false');
+                  if (pattern.grid[tr.id][stepIdx]) {
+                    ensureAudio().then(function () {
+                      engine.triggerDrumSound(audioCtx, masterGain, noiseBuf, tr.id, audioCtx.currentTime, pattern.volume[tr.id]);
+                    }).catch(function () {});
+                  }
+                });
+                cells.appendChild(cell);
+              })(i);
+            }
+            row.appendChild(cells);
+            seqGrid.appendChild(row);
+          });
+        }
+
+        function highlightStep(stepIdx) {
+          if (visualStep === stepIdx) return;
+          visualStep = stepIdx;
+          seqGrid.querySelectorAll('.is-cur').forEach(function (el) { el.classList.remove('is-cur'); });
+          if (stepIdx < 0) return;
+          seqGrid.querySelectorAll('[data-step="' + stepIdx + '"], [data-step-num="' + stepIdx + '"]').forEach(function (el) {
+            el.classList.add('is-cur');
+          });
+        }
+
+        function scheduleStep(stepIdx, time) {
+          engine.TRACKS.forEach(function (tr) {
+            if (!engine.isTrackAudible(pattern, tr.id)) return;
+            if (!pattern.grid[tr.id][stepIdx]) return;
+            engine.triggerDrumSound(audioCtx, masterGain, noiseBuf, tr.id, time, pattern.volume[tr.id]);
+          });
+          var delayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
+          setTimeout(function () { if (playing) highlightStep(stepIdx); }, delayMs);
+        }
+
+        function scheduler() {
+          var stepDur = 60 / pattern.bpm / 4; // 16th-note seconds
+          while (nextNoteTime < audioCtx.currentTime + 0.12) {
+            var swingOffset = (currentStep % 2 === 1 && pattern.swing > 0)
+              ? (pattern.swing / 100) * stepDur * 0.66
+              : 0;
+            scheduleStep(currentStep, nextNoteTime + swingOffset);
+            nextNoteTime += stepDur;
+            currentStep = (currentStep + 1) % pattern.steps;
+          }
+        }
+
+        function startPlay() {
+          ensureAudio().then(function () {
+            playing = true;
+            currentStep = 0;
+            nextNoteTime = audioCtx.currentTime + 0.04;
+            playBtn.textContent = '■ Stop';
+            schedulerTimer = setInterval(scheduler, 25);
+            scheduler();
+          }).catch(function (err) {
+            dmStatus.textContent = 'Playback unavailable: ' + err.message;
+          });
+        }
+
+        function stopPlay() {
+          playing = false;
+          clearInterval(schedulerTimer);
+          schedulerTimer = 0;
+          playBtn.textContent = '▶ Play';
+          highlightStep(-1);
+        }
+
+        playBtn.addEventListener('click', function () { if (playing) stopPlay(); else startPlay(); });
+        bpmInput.addEventListener('input', function () {
+          var v = Math.max(40, Math.min(240, Number(bpmInput.value) || 120));
+          pattern.bpm = v;
+        });
+        swingInput.addEventListener('input', function () {
+          pattern.swing = Number(swingInput.value) || 0;
+          swingVal.textContent = pattern.swing + '%';
+        });
+        stepsSelect.addEventListener('change', function () {
+          engine.resizePattern(pattern, Number(stepsSelect.value));
+          currentStep = currentStep % pattern.steps;
+          renderGrid();
+        });
+        randBtn.addEventListener('click', function () {
+          engine.randomizePattern(pattern);
+          renderGrid();
+          dmStatus.textContent = 'Generated a randomized ' + pattern.steps + '-step drum pattern.';
+        });
+        clearBtn.addEventListener('click', function () {
+          engine.clearPattern(pattern);
+          renderGrid();
+          dmStatus.textContent = 'Cleared all steps.';
+        });
+
+        presetBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-preset');
+            pattern = engine.createPattern(Number(stepsSelect.value), id);
+            bpmInput.value = String(pattern.bpm);
+            swingInput.value = String(pattern.swing);
+            swingVal.textContent = pattern.swing + '%';
+            presetBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+            renderGrid();
+            dmStatus.textContent = 'Loaded ' + engine.PRESETS[id].name + ' preset (' + pattern.bpm + ' BPM, ' + pattern.swing + '% swing).';
+          });
+        });
+
+        exportBtn.addEventListener('click', function () {
+          var bars = Number(barsSelect.value) || 4;
+          var res = engine.exportDrumMidi(pattern, { bars: bars, bpm: pattern.bpm, swing: pattern.swing });
+          var blob = new Blob([res.bytes], { type: 'audio/midi' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'drum-beat-' + res.bpm + 'bpm-' + res.bars + 'bars.mid';
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          dmStatus.textContent = 'Exported GM Ch.10 MIDI: ' + res.noteCount + ' hits · ' + res.bars + ' bars · ' + res.bpm + ' BPM · ' + res.bytes.length + ' B.';
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) {
+            e.preventDefault();
+            if (playing) stopPlay(); else startPlay();
+          }
+        });
+
+        renderGrid();
+      })();
+    </script>
+    <script src="/ads.js" defer></script>
+    <script src="/ga.js" defer></script>
+  </body>
+</html>
