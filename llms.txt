@@ -10,3 +10,4 @@
 - [BPM Finder](https://midiplayeronline.com/bpm-finder/): Estimate local audio BPM in the browser or read exact MIDI 0x51 tempo meta events
 - [Vocal Range Test](https://midiplayeronline.com/vocal-range-test/): Local browser vocal range test with MIDI numbers, reference keyboard, and manual no-mic mode
 - [Online Drum Machine](https://midiplayeronline.com/drum-machine/): 16/32-step Web Audio drum sequencer with General MIDI Channel 10 .mid export
+- [Chord Chart Maker](https://midiplayeronline.com/chord-chart-maker/): Interactive browser chord progression editor with Web Audio playback, transposition, print/PDF, ChordPro copy, and .mid export

@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Free online chord chart maker in your browser: build Verse/Chorus/Bridge chord progressions with triads, 7ths, sus/add &amp; slash chords, transpose keys, audition via Web Audio, print/save PDF, copy ChordPro, and export standard MIDI (.mid). 100% local." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/favicon-180.png" />
+    <link rel="canonical" href="https://midiplayeronline.com/chord-chart-maker/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Chord Chart Maker — Free Online Chord Progression Editor &amp; MIDI Export" />
+    <meta property="og:description" content="Create printable chord charts and audition progressions locally in your browser. Supports 12 major/minor keys, slash chords, ChordPro copy, print/PDF, and standard .mid export." />
+    <meta property="og:url" content="https://midiplayeronline.com/chord-chart-maker/" />
+    <meta property="og:image" content="https://midiplayeronline.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ovsvoyager" />
+    <meta name="twitter:title" content="Chord Chart Maker — Free Online Chord Progression Editor &amp; MIDI Export" />
+    <meta name="twitter:description" content="Build chord charts, transpose keys, hear live Web Audio playback, print PDF, copy ChordPro, and export .mid locally." />
+    <meta name="twitter:image" content="https://midiplayeronline.com/og-image.png" />
+    <title>Chord Chart Maker — Free Online Chord Progression Editor &amp; MIDI Export | MIDI Player Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com/","logo":"https://midiplayeronline.com/favicon-192.png","sameAs":["https://github.com/allenshi16/midiplayer"]}</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Chord Chart Maker — MIDI Player Online",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "description": "Free browser-based chord chart maker and progression editor: arrange Verse/Chorus/Bridge bar grids in any major or minor key, enter triads, sevenths, sus/add, and slash chords, transpose instantaneously, audition with Web Audio rhythm styles, print/save PDF, copy plain text or ChordPro, and export Standard MIDI Files (.mid).",
+        "url": "https://midiplayeronline.com/chord-chart-maker/",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": [
+          "Section-based bar grid editor (Verse, Chorus, Bridge) with split-bar chord support",
+          "Supports triads, 7ths, sus2/sus4, add9, 9ths, and slash inversions (e.g. G/B, Fmaj7)",
+          "5 built-in progression templates (I–V–vi–IV, ii–V–I, 12-Bar Blues, Pachelbel, 3/4 Waltz)",
+          "Instant semitone transposition across 12 major and 12 minor keys",
+          "Web Audio API playback with Block, Pulse, and Arpeggio patterns plus active-bar highlight",
+          "Standard General MIDI (.mid) export, Print/PDF layout, and Plain Text / ChordPro copy"
+        ],
+        "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16"
+      }
+    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":"What chord symbols does this chord chart maker support?","acceptedAnswer":{"@type":"Answer","text":"It parses major and minor triads (C, Am), diminished and augmented (Bdim, Caug), power chords (C5), suspended (Csus2, Csus4, G7sus4), sixths (C6, Fm6), sevenths (G7, Cmaj7, Am7, Bm7b5, Bdim7), extensions (Cadd9, C9, Cmaj9, Dm9), slash bass inversions (G/B, D/F#), and rests (N.C. or -). You can also enter two chords separated by a space in one bar to split the measure."}},
+        {"@type":"Question","name":"Can I hear my chord progression and export it as a MIDI file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click Play to audition your chart directly in the browser using Web Audio synthesis with Block Chords, Beat Pulse, or Arpeggio playback styles and live bar highlighting. Click Download MIDI (.mid) to export a Standard MIDI File (Type 0, 480 TPQ) with your tempo, time signature, and chord voicings."}},
+        {"@type":"Question","name":"How do I print or save my chord chart as a PDF?","acceptedAnswer":{"@type":"Answer","text":"Click Print / Save PDF in the toolbar (or press Ctrl/Cmd+P). The page includes a dedicated print stylesheet that hides navigation, buttons, and reference prose so only your formatted title, key/tempo header, and bar-grid chord chart print cleanly."}},
+        {"@type":"Question","name":"Does this chord chart maker replace notation software like MuseScore or Sibelius?","acceptedAnswer":{"@type":"Answer","text":"No. This tool is designed for fast chord-grid lead sheets, rehearsal charts, transposition, ChordPro copy, and accompaniment MIDI sketching. It does not produce multi-staff engraved sheet music, lyrics alignment, or full orchestral scores."}},
+        {"@type":"Question","name":"Is my chord chart uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Editing, transposition, Web Audio playback, ChordPro formatting, printing, and .mid file generation all run 100% locally in your browser with no account or server upload."}}
+      ]}</script>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .tool-page{max-width:1020px;margin:0 auto;padding:64px 24px 90px}
+      .tool-page h1{font-size:clamp(34px,4.5vw,52px);letter-spacing:-.06em;margin:8px 0 10px;font-weight:800}
+      .tool-page .lead{color:#5f5c55;font-size:16px;line-height:1.8;max-width:740px;margin-bottom:28px}
+      .cc-shell{background:#1e1f1f;border-radius:14px;padding:24px;margin-bottom:44px;color:#eee6d8}
+      .cc-meta-bar{display:grid;grid-template-columns:1.8fr repeat(4, minmax(100px, 1fr));gap:10px;padding-bottom:16px;border-bottom:1px solid #33352f;margin-bottom:16px}
+      .cc-field{display:flex;flex-direction:column;gap:4px}
+      .cc-field label{font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#8f938a}
+      .cc-field input,.cc-field select{background:#2a2c2b;color:#eee6d8;border:1px solid #464944;border-radius:5px;padding:8px 10px;font:12px var(--mono)}
+      .cc-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+      .cc-play{background:var(--coral);color:#fff;border:0;border-radius:6px;padding:10px 18px;font:700 12px var(--sans);cursor:pointer;min-width:96px}
+      .cc-play:hover{background:#c95a42}
+      .cc-btn{border:1px solid #464944;background:#151616;color:#ded7c9;border-radius:6px;padding:8px 12px;font:11px var(--mono);cursor:pointer}
+      .cc-btn:hover{border-color:var(--coral);color:#fff}
+      .cc-btn.active{border-color:var(--coral);background:#2f221f;color:#fff}
+      .preset-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;font:11px var(--mono);color:#8f938a}
+      .chart-sheet{background:#faf8f3;color:var(--ink);border-radius:10px;padding:20px;border:1px solid #33352f}
+      .sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+      .sheet-head h2{margin:0;font-size:22px;letter-spacing:-.03em}
+      .sheet-meta{font:11px var(--mono);color:#5f5c55}
+      .sec-block{margin-bottom:18px}
+      .sec-block:last-child{margin-bottom:0}
+      .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+      .sec-name{font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--coral);background:transparent;border:1px solid transparent;border-radius:4px;padding:3px 6px}
+      .sec-name:focus{border-color:var(--coral);background:#fff;outline:none}
+      .sec-actions{display:flex;gap:6px}
+      .sec-mini{border:1px solid var(--line);background:#fff;color:#5f5c55;border-radius:4px;padding:4px 8px;font:10px var(--mono);cursor:pointer}
+      .sec-mini:hover{border-color:var(--coral);color:var(--coral)}
+      .bar-grid{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px}
+      .bar-cell{position:relative;border:1px solid var(--line);border-left:3px solid #b9b4a9;border-radius:6px;background:#fff;padding:8px 10px;transition:.12s}
+      .bar-cell.is-active{border-color:var(--coral);border-left-color:var(--coral);background:#fff4f0;box-shadow:0 0 0 2px rgba(231,109,82,.2)}
+      .bar-cell.is-invalid{border-color:#d44634;background:#fff1ef}
+      .bar-num{position:absolute;top:4px;right:6px;font:9px var(--mono);color:#aaa59b}
+      .bar-input{width:100%;border:0;background:transparent;font:700 16px var(--mono);color:var(--ink);padding:4px 0}
+      .bar-input:focus{outline:none}
+      .bar-err{display:block;font:9px var(--mono);color:#c23b2a;min-height:12px}
+      .cc-export{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid #33352f}
+      .cc-status{font:11px var(--mono);color:#93d09c;flex:1;min-width:200px}
+      .cc-status.is-warn{color:#e2c15a}
+      .cc-link{color:var(--coral);font:11px var(--mono);text-decoration:none}
+      .cc-link:hover{text-decoration:underline}
+      .content h2{font-size:24px;letter-spacing:-.04em;margin:44px 0 14px;font-weight:700}
+      .content h2:first-of-type{margin-top:0}
+      .content p{color:#5f5c55;line-height:1.85;font-size:14px;max-width:760px;margin:0 0 16px}
+      .content strong{color:var(--ink);font-weight:700}
+      .content ul{color:#5f5c55;line-height:1.85;font-size:14px;max-width:760px;margin:0 0 16px;padding-left:1.5em}
+      .content li{margin-bottom:6px}
+      .content a{color:var(--coral)}
+      .content code{font:12px var(--mono);background:#efeadf;padding:1px 5px;border-radius:3px;color:var(--ink)}
+      .note-table-wrap{overflow-x:auto;margin:0 0 22px}
+      .note-table{width:100%;max-width:800px;border-collapse:collapse;font-size:13px}
+      .note-table th{text-align:left;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8f938a;border-bottom:1px solid var(--line);padding:8px 12px 8px 0;white-space:nowrap}
+      .note-table td{vertical-align:top;color:#5f5c55;line-height:1.7;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+      .note-table td:first-child{color:var(--ink);font-weight:700;font-family:var(--mono)}
+      .faq-section{max-width:760px;margin-top:50px}
+      .faq-section h2{font-size:22px;margin-bottom:20px}
+      .faq-item{border-left:2px solid var(--coral);padding:12px 0 12px 20px;margin-bottom:18px}
+      .faq-item h3{font-size:15px;margin:0 0 6px;letter-spacing:-.02em}
+      .faq-item p{font-size:13px;color:var(--muted);line-height:1.75;margin:0}
+      .back-home{display:inline-block;margin-bottom:26px;font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none}
+      .back-home:hover{color:var(--coral)}
+      .tool-nav{display:flex;gap:14px;flex-wrap:wrap;margin:36px 0 0}
+      .tool-nav a{border:1px solid var(--line);border-radius:8px;padding:12px 16px;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);transition:.15s}
+      .tool-nav a:hover{border-color:var(--coral)}
+      @media(max-width:760px){
+        .tool-page{padding:40px 16px 60px}
+        .cc-shell{padding:16px}
+        .cc-meta-bar{grid-template-columns:1fr 1fr}
+        .bar-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+        .cc-play,.cc-btn{min-height:44px}
+      }
+      @media print{
+        body{background:#fff}
+        .topbar,.back-home,.tool-page h1,.tool-page .lead,.cc-meta-bar,.cc-toolbar,.preset-bar,.sec-actions,.cc-export,.content,footer,.ad-slot{display:none!important}
+        .shell,.tool-page,.cc-shell{max-width:none;padding:0;margin:0;background:#fff;border:0}
+        .chart-sheet{border:0;padding:0;background:#fff}
+        .bar-grid{grid-template-columns:repeat(4, 1fr)!important}
+        .bar-cell{border:1px solid #999;border-left:3px solid #222;break-inside:avoid}
+      }
+    </style>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K34XB9WJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="MIDI Player Online home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>MIDI<span class="brand-dim">PLAYER ONLINE</span></span></a>
+        <nav class="nav-links" aria-label="Main navigation"><a href="/">Player</a><a href="/songs/christmas/">Christmas MIDI</a><a href="/songs/">Songs</a><a href="/midi-viewer/">MIDI Viewer</a></nav>
+      </header>
+      <main class="tool-page">
+        <a class="back-home" href="/">← Back to Online MIDI Player</a>
+        <h1>Chord Chart Maker</h1>
+        <p class="lead">Build clean, printable chord charts and audition progressions directly in your browser. Organize Verse, Chorus, and Bridge bar grids in any major or minor key, enter triads, 7ths, sus/add, or slash chords (<code>G/B</code>, <code>Fmaj7</code>), transpose in one click, print/save PDF, copy ChordPro, and export a Standard MIDI File (<code>.mid</code>). 100% local · Updated <time datetime="2026-12-16">2026-12-16</time>.</p>
+
+        <section class="cc-shell" aria-label="Interactive chord chart maker">
+          <div class="cc-meta-bar">
+            <div class="cc-field"><label for="titleInput">Chart Title</label><input id="titleInput" type="text" value="Pop Four-Chord Progression" /></div>
+            <div class="cc-field"><label for="keySelect">Key</label><select id="keySelect"></select></div>
+            <div class="cc-field"><label for="timeSelect">Time Sig</label>
+              <select id="timeSelect">
+                <option value="4/4" selected>4/4</option>
+                <option value="3/4">3/4</option>
+                <option value="6/8">6/8</option>
+              </select>
+            </div>
+            <div class="cc-field"><label for="bpmInput">BPM</label><input id="bpmInput" type="number" min="40" max="240" value="110" /></div>
+            <div class="cc-field"><label for="styleSelect">Playback Style</label>
+              <select id="styleSelect">
+                <option value="block" selected>Block chords</option>
+                <option value="pulse">Beat pulse</option>
+                <option value="arpeggio">Arpeggio</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cc-toolbar">
+            <button type="button" class="cc-play" id="playBtn">▶ Play</button>
+            <button type="button" class="cc-btn" id="transDownBtn">Transpose −1</button>
+            <button type="button" class="cc-btn" id="transUpBtn">Transpose +1</button>
+            <button type="button" class="cc-btn" id="addSecBtn">+ Add Section</button>
+            <button type="button" class="cc-btn" id="copyTextBtn">Copy Plain Text</button>
+            <button type="button" class="cc-btn" id="copyProBtn">Copy ChordPro</button>
+            <button type="button" class="cc-btn" id="printBtn">Print / Save PDF</button>
+          </div>
+
+          <div class="preset-bar" aria-label="Built-in chord progression templates">
+            <span>Templates:</span>
+            <button type="button" class="cc-btn active" data-tpl="pop-axis">I–V–vi–IV Pop</button>
+            <button type="button" class="cc-btn" data-tpl="jazz-251">ii–V–I Jazz</button>
+            <button type="button" class="cc-btn" data-tpl="blues-12">12-Bar Blues</button>
+            <button type="button" class="cc-btn" data-tpl="pachelbel">Pachelbel Sequence</button>
+            <button type="button" class="cc-btn" data-tpl="waltz-34">3/4 Folk Waltz</button>
+          </div>
+
+          <div class="chart-sheet" id="chartSheet">
+            <div class="sheet-head">
+              <h2 id="sheetTitle">Pop Four-Chord Progression</h2>
+              <span class="sheet-meta" id="sheetMeta">Key: C · 4/4 · 110 BPM</span>
+            </div>
+            <div id="sectionsHost"></div>
+          </div>
+
+          <div class="cc-export">
+            <button type="button" class="cc-play" id="exportMidiBtn">↓ Download MIDI (.mid)</button>
+            <span class="cc-status" id="ccStatus" role="status">Edit any bar (use a space for 2 chords per bar, e.g. "Dm7 G7"). Everything runs locally.</span>
+            <a class="cc-link" href="/">Open .mid in Main Player →</a>
+            <a class="cc-link" href="/midi-viewer/">Inspect in MIDI Viewer →</a>
+          </div>
+        </section>
+
+        <article class="content">
+          <h2>Chord Symbol &amp; Interval Quick-Reference Table</h2>
+          <p>Type any supported symbol directly into a bar cell. Add a slash bass note (such as <code>G/B</code> or <code>D/F#</code>) for inversions, or enter <code>N.C.</code> / <code>-</code> for a rest:</p>
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead>
+                <tr><th>Symbol</th><th>Chord Quality</th><th>Formula</th><th>Semitones from Root</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>C</td><td>Major triad</td><td>1 – 3 – 5</td><td>0, 4, 7</td></tr>
+                <tr><td>Am</td><td>Minor triad</td><td>1 – ♭3 – 5</td><td>0, 3, 7</td></tr>
+                <tr><td>Bdim</td><td>Diminished triad</td><td>1 – ♭3 – ♭5</td><td>0, 3, 6</td></tr>
+                <tr><td>Caug</td><td>Augmented triad</td><td>1 – 3 – ♯5</td><td>0, 4, 8</td></tr>
+                <tr><td>Csus2 / Csus4</td><td>Suspended 2nd / 4th</td><td>1 – 2 – 5 / 1 – 4 – 5</td><td>0, 2, 7 / 0, 5, 7</td></tr>
+                <tr><td>C6 / Fm6</td><td>Major / Minor 6th</td><td>1 – 3 – 5 – 6 / 1 – ♭3 – 5 – 6</td><td>0, 4, 7, 9 / 0, 3, 7, 9</td></tr>
+                <tr><td>G7</td><td>Dominant 7th</td><td>1 – 3 – 5 – ♭7</td><td>0, 4, 7, 10</td></tr>
+                <tr><td>Cmaj7</td><td>Major 7th</td><td>1 – 3 – 5 – 7</td><td>0, 4, 7, 11</td></tr>
+                <tr><td>Am7</td><td>Minor 7th</td><td>1 – ♭3 – 5 – ♭7</td><td>0, 3, 7, 10</td></tr>
+                <tr><td>Bm7b5</td><td>Half-diminished 7th</td><td>1 – ♭3 – ♭5 – ♭7</td><td>0, 3, 6, 10</td></tr>
+                <tr><td>Bdim7</td><td>Fully diminished 7th</td><td>1 – ♭3 – ♭5 – 𝄫7</td><td>0, 3, 6, 9</td></tr>
+                <tr><td>Cadd9 / C9</td><td>Added 9th / Dominant 9th</td><td>1 – 3 – 5 – 9 / 1 – 3 – 5 – ♭7 – 9</td><td>0, 4, 7, 14 / 0, 4, 7, 10, 14</td></tr>
+                <tr><td>G/B</td><td>Slash chord (inversion)</td><td>Chord over specified bass</td><td>Bass note placed below triad</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Diatonic Chords in Common Keys</h2>
+          <p>Need quick ideas when building a Verse, Chorus, or Bridge? These diatonic triads naturally fit each key signature:</p>
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead>
+                <tr><th>Key</th><th>I / i</th><th>ii / ii°</th><th>iii / III</th><th>IV / iv</th><th>V / v</th><th>vi / VI</th><th>vii° / VII</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>C Major</td><td>C</td><td>Dm</td><td>Em</td><td>F</td><td>G</td><td>Am</td><td>Bdim</td></tr>
+                <tr><td>G Major</td><td>G</td><td>Am</td><td>Bm</td><td>C</td><td>D</td><td>Em</td><td>F#dim</td></tr>
+                <tr><td>D Major</td><td>D</td><td>Em</td><td>F#m</td><td>G</td><td>A</td><td>Bm</td><td>C#dim</td></tr>
+                <tr><td>A Major</td><td>A</td><td>Bm</td><td>C#m</td><td>D</td><td>E</td><td>F#m</td><td>G#dim</td></tr>
+                <tr><td>F Major</td><td>F</td><td>Gm</td><td>Am</td><td>Bb</td><td>C</td><td>Dm</td><td>Edim</td></tr>
+                <tr><td>Bb Major</td><td>Bb</td><td>Cm</td><td>Dm</td><td>Eb</td><td>F</td><td>Gm</td><td>Adim</td></tr>
+                <tr><td>A Minor</td><td>Am</td><td>Bdim</td><td>C</td><td>Dm</td><td>Em (E7)</td><td>F</td><td>G</td></tr>
+                <tr><td>E Minor</td><td>Em</td><td>F#dim</td><td>G</td><td>Am</td><td>Bm (B7)</td><td>C</td><td>D</td></tr>
+                <tr><td>D Minor</td><td>Dm</td><td>Edim</td><td>F</td><td>Gm</td><td>Am (A7)</td><td>Bb</td><td>C</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Scope, Practice Workflow &amp; Limitations</h2>
+          <ul>
+            <li><strong>Designed for chord charts &amp; accompaniment MIDI:</strong> Quickly sketch rehearsal bar grids, transpose for singers, print a clean PDF, copy ChordPro text, or export an SMF Type 0 <code>.mid</code> backing track.</li>
+            <li><strong>Not a full notation engraver:</strong> This browser tool does not replace full multi-staff engraving or DAW software (such as MuseScore, Sibelius, or Dorico) for grand-staff piano scores, lyric alignment, or complex dynamics. For reading a single melody line from a MIDI file, try our <a href="/midi-to-piano-sheet/">MIDI to Piano Sheet</a> viewer.</li>
+            <li><strong>Pair with our local practice suite:</strong> Audition voicings on the <a href="/midi-keyboard-online/">MIDI Keyboard Online</a>, build a drum groove in the <a href="/drum-machine/">Online Drum Machine</a>, check song tempo with the <a href="/bpm-finder/">BPM Finder</a>, or load your exported <code>.mid</code> into the <a href="/">Online MIDI Player</a> for tempo slowdown and A/B looping.</li>
+          </ul>
+
+          <div class="faq-section">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-item"><h3>What chord symbols does this chord chart maker support?</h3><p>It parses major and minor triads (C, Am), diminished and augmented (Bdim, Caug), power chords (C5), suspended (Csus2, Csus4, G7sus4), sixths (C6, Fm6), sevenths (G7, Cmaj7, Am7, Bm7b5, Bdim7), extensions (Cadd9, C9, Cmaj9, Dm9), slash bass inversions (G/B, D/F#), and rests (N.C. or -). You can also enter two chords separated by a space in one bar to split the measure.</p></div>
+            <div class="faq-item"><h3>Can I hear my chord progression and export it as a MIDI file?</h3><p>Yes. Click Play to audition your chart directly in the browser using Web Audio synthesis with Block Chords, Beat Pulse, or Arpeggio playback styles and live bar highlighting. Click Download MIDI (.mid) to export a Standard MIDI File (Type 0, 480 TPQ) with your tempo, time signature, and chord voicings.</p></div>
+            <div class="faq-item"><h3>How do I print or save my chord chart as a PDF?</h3><p>Click Print / Save PDF in the toolbar (or press Ctrl/Cmd+P). The page includes a dedicated print stylesheet that hides navigation, buttons, and reference prose so only your formatted title, key/tempo header, and bar-grid chord chart print cleanly.</p></div>
+            <div class="faq-item"><h3>Does this chord chart maker replace notation software like MuseScore or Sibelius?</h3><p>No. This tool is designed for fast chord-grid lead sheets, rehearsal charts, transposition, ChordPro copy, and accompaniment MIDI sketching. It does not produce multi-staff engraved sheet music, lyrics alignment, or full orchestral scores.</p></div>
+            <div class="faq-item"><h3>Is my chord chart uploaded to a server?</h3><p>No. Editing, transposition, Web Audio playback, ChordPro formatting, printing, and .mid file generation all run 100% locally in your browser with no account or server upload.</p></div>
+          </div>
+
+          <nav class="tool-nav">
+            <a href="/">Online MIDI Player</a>
+            <a href="/midi-keyboard-online/">MIDI Keyboard Online</a>
+            <a href="/drum-machine/">Online Drum Machine</a>
+            <a href="/bpm-finder/">BPM Finder</a>
+            <a href="/midi-to-piano-sheet/">MIDI to Piano Sheet</a>
+            <a href="/midi-viewer/">MIDI Viewer &amp; Track Inspector</a>
+          </nav>
+        </article>
+      </main>
+      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/christmas/">Christmas Songs MIDI</a><span>·</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="/privacy/">Privacy</a></footer>
+    </div>
+
+    <script src="/chord-chart-maker/chord-engine.js"></script>
+    <script>
+      (function () {
+        var engine = window.ChordEngine;
+        if (!engine) return;
+
+        var titleInput = document.getElementById('titleInput');
+        var keySelect = document.getElementById('keySelect');
+        var timeSelect = document.getElementById('timeSelect');
+        var bpmInput = document.getElementById('bpmInput');
+        var styleSelect = document.getElementById('styleSelect');
+        var playBtn = document.getElementById('playBtn');
+        var transDownBtn = document.getElementById('transDownBtn');
+        var transUpBtn = document.getElementById('transUpBtn');
+        var addSecBtn = document.getElementById('addSecBtn');
+        var copyTextBtn = document.getElementById('copyTextBtn');
+        var copyProBtn = document.getElementById('copyProBtn');
+        var printBtn = document.getElementById('printBtn');
+        var exportMidiBtn = document.getElementById('exportMidiBtn');
+        var sheetTitle = document.getElementById('sheetTitle');
+        var sheetMeta = document.getElementById('sheetMeta');
+        var sectionsHost = document.getElementById('sectionsHost');
+        var ccStatus = document.getElementById('ccStatus');
+        var tplBtns = document.querySelectorAll('[data-tpl]');
+
+        engine.KEYS.forEach(function (k) {
+          var opt = document.createElement('option');
+          opt.value = k;
+          opt.textContent = k.endsWith('m') ? (k.slice(0, -1) + ' minor') : (k + ' major');
+          keySelect.appendChild(opt);
+        });
+
+        var chart = engine.cloneTemplate('pop-axis');
+        var audioCtx = null;
+        var activeNodes = [];
+        var timers = [];
+        var playing = false;
+
+        function setStatus(msg, warn) {
+          ccStatus.textContent = msg;
+          ccStatus.className = 'cc-status' + (warn ? ' is-warn' : '');
+        }
+
+        function ensureAudio() {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) throw new Error('Web Audio API is not supported in this browser.');
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') return audioCtx.resume();
+          return Promise.resolve();
+        }
+
+        function stopPlayback() {
+          playing = false;
+          timers.forEach(clearTimeout);
+          timers = [];
+          activeNodes.forEach(function (n) { try { n.stop(); } catch (_) {} });
+          activeNodes = [];
+          playBtn.textContent = '▶ Play';
+          sectionsHost.querySelectorAll('.bar-cell.is-active').forEach(function (el) { el.classList.remove('is-active'); });
+        }
+
+        function syncHeader() {
+          titleInput.value = chart.title;
+          keySelect.value = chart.key;
+          timeSelect.value = chart.timeSig;
+          bpmInput.value = String(chart.bpm);
+          sheetTitle.textContent = chart.title || 'Untitled Chord Chart';
+          sheetMeta.textContent = 'Key: ' + chart.key + ' · ' + chart.timeSig + ' · ' + chart.bpm + ' BPM';
+        }
+
+        function renderChart() {
+          syncHeader();
+          sectionsHost.innerHTML = '';
+          var globalBar = 0;
+
+          chart.sections.forEach(function (sec, sIdx) {
+            var block = document.createElement('div');
+            block.className = 'sec-block';
+
+            var head = document.createElement('div');
+            head.className = 'sec-head';
+
+            var nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.className = 'sec-name';
+            nameInput.value = sec.name;
+            nameInput.setAttribute('aria-label', 'Section name');
+            nameInput.addEventListener('input', function () { sec.name = nameInput.value; });
+
+            var actions = document.createElement('div');
+            actions.className = 'sec-actions';
+
+            var addBarBtn = document.createElement('button');
+            addBarBtn.type = 'button';
+            addBarBtn.className = 'sec-mini';
+            addBarBtn.textContent = '+4 Bars';
+            addBarBtn.addEventListener('click', function () {
+              sec.bars.push(sec.bars[sec.bars.length - 1] || chart.key, chart.key, chart.key, chart.key);
+              renderChart();
+            });
+
+            var remBarBtn = document.createElement('button');
+            remBarBtn.type = 'button';
+            remBarBtn.className = 'sec-mini';
+            remBarBtn.textContent = '−Bar';
+            remBarBtn.addEventListener('click', function () {
+              if (sec.bars.length > 1) { sec.bars.pop(); renderChart(); }
+            });
+
+            var delSecBtn = document.createElement('button');
+            delSecBtn.type = 'button';
+            delSecBtn.className = 'sec-mini';
+            delSecBtn.textContent = 'Remove';
+            delSecBtn.addEventListener('click', function () {
+              if (chart.sections.length > 1) { chart.sections.splice(sIdx, 1); renderChart(); }
+            });
+
+            actions.appendChild(addBarBtn);
+            actions.appendChild(remBarBtn);
+            if (chart.sections.length > 1) actions.appendChild(delSecBtn);
+
+            head.appendChild(nameInput);
+            head.appendChild(actions);
+            block.appendChild(head);
+
+            var grid = document.createElement('div');
+            grid.className = 'bar-grid';
+
+            sec.bars.forEach(function (barText, bIdx) {
+              var idxCopy = globalBar++;
+              var cell = document.createElement('div');
+              cell.className = 'bar-cell';
+              cell.dataset.globalBar = String(idxCopy);
+
+              var num = document.createElement('span');
+              num.className = 'bar-num';
+              num.textContent = String(idxCopy + 1);
+
+              var inp = document.createElement('input');
+              inp.type = 'text';
+              inp.className = 'bar-input';
+              inp.value = barText;
+              inp.setAttribute('aria-label', sec.name + ' bar ' + (bIdx + 1));
+
+              var err = document.createElement('span');
+              err.className = 'bar-err';
+
+              function validateCell() {
+                var parsed = engine.parseBarText(inp.value);
+                var bad = parsed.find(function (p) { return !p.valid; });
+                cell.classList.toggle('is-invalid', !!bad);
+                err.textContent = bad ? bad.error : '';
+              }
+              validateCell();
+
+              inp.addEventListener('input', function () {
+                sec.bars[bIdx] = inp.value;
+                validateCell();
+              });
+
+              cell.appendChild(num);
+              cell.appendChild(inp);
+              cell.appendChild(err);
+              grid.appendChild(cell);
+            });
+
+            block.appendChild(grid);
+            sectionsHost.appendChild(block);
+          });
+        }
+
+        function scheduleChordNote(midi, startTime, durSec, gainLevel) {
+          var osc = audioCtx.createOscillator();
+          var g = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+          g.gain.setValueAtTime(0.0001, startTime);
+          g.gain.exponentialRampToValueAtTime(gainLevel, startTime + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, startTime + Math.max(0.08, durSec));
+          osc.connect(g).connect(audioCtx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + durSec + 0.05);
+          activeNodes.push(osc);
+        }
+
+        function startPlayback() {
+          ensureAudio().then(function () {
+            stopPlayback();
+            playing = true;
+            playBtn.textContent = '■ Stop';
+            var ts = engine.parseTimeSig(chart.timeSig);
+            var beatSec = 60 / chart.bpm;
+            var barSec = ts.beatsPerBar * beatSec;
+            var style = styleSelect.value;
+            var t0 = audioCtx.currentTime + 0.05;
+            var barIndex = 0;
+
+            chart.sections.forEach(function (sec) {
+              sec.bars.forEach(function (barText) {
+                var thisIdx = barIndex++;
+                var barStart = t0 + thisIdx * barSec;
+                var chords = engine.parseBarText(barText);
+                var slotSec = barSec / chords.length;
+
+                timers.push(setTimeout(function () {
+                  if (!playing) return;
+                  sectionsHost.querySelectorAll('.bar-cell.is-active').forEach(function (el) { el.classList.remove('is-active'); });
+                  var active = sectionsHost.querySelector('[data-global-bar="' + thisIdx + '"]');
+                  if (active) active.classList.add('is-active');
+                }, Math.max(0, (barStart - audioCtx.currentTime) * 1000)));
+
+                chords.forEach(function (ch, cIdx) {
+                  if (!ch.valid || ch.isRest || !ch.midiNotes.length) return;
+                  var start = barStart + cIdx * slotSec;
+                  if (style === 'pulse') {
+                    var pulses = Math.max(1, Math.round(slotSec / beatSec));
+                    for (var p = 0; p < pulses; p++) {
+                      var pt = start + p * beatSec;
+                      ch.midiNotes.forEach(function (m, mi) {
+                        scheduleChordNote(m, pt, beatSec * 0.78, mi === 0 ? 0.16 : 0.1);
+                      });
+                    }
+                  } else if (style === 'arpeggio') {
+                    var stepSec = beatSec / 2;
+                    var steps = Math.max(1, Math.round(slotSec / stepSec));
+                    for (var a = 0; a < steps; a++) {
+                      var mNote = ch.midiNotes[a % ch.midiNotes.length];
+                      scheduleChordNote(mNote, start + a * stepSec, stepSec * 0.9, 0.15);
+                    }
+                  } else {
+                    ch.midiNotes.forEach(function (m, mi) {
+                      scheduleChordNote(m, start, slotSec * 0.94, mi === 0 ? 0.18 : 0.11);
+                    });
+                  }
+                });
+              });
+            });
+
+            timers.push(setTimeout(function () {
+              stopPlayback();
+              setStatus('Finished playing ' + barIndex + ' bars.', false);
+            }, Math.max(100, (barIndex * barSec + 0.15) * 1000)));
+            setStatus('Playing ' + barIndex + ' bars (' + style + ' · ' + chart.bpm + ' BPM)…', false);
+          }).catch(function (err) {
+            setStatus('Playback unavailable: ' + err.message, true);
+          });
+        }
+
+        function copyToClipboard(text, label) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              setStatus('Copied ' + label + ' to clipboard.', false);
+            }, function () {
+              setStatus('Clipboard access blocked by browser.', true);
+            });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); setStatus('Copied ' + label + ' to clipboard.', false); }
+            catch (_) { setStatus('Clipboard copy unavailable in this browser.', true); }
+            document.body.removeChild(ta);
+          }
+        }
+
+        titleInput.addEventListener('input', function () { chart.title = titleInput.value; syncHeader(); });
+        keySelect.addEventListener('change', function () { chart.key = keySelect.value; syncHeader(); });
+        timeSelect.addEventListener('change', function () { chart.timeSig = timeSelect.value; syncHeader(); });
+        bpmInput.addEventListener('input', function () { chart.bpm = Math.max(40, Math.min(240, Number(bpmInput.value) || 110)); syncHeader(); });
+        playBtn.addEventListener('click', function () { if (playing) stopPlayback(); else startPlayback(); });
+        transDownBtn.addEventListener('click', function () { stopPlayback(); chart = engine.transposeChart(chart, -1); renderChart(); setStatus('Transposed −1 semitone to ' + chart.key + '.', false); });
+        transUpBtn.addEventListener('click', function () { stopPlayback(); chart = engine.transposeChart(chart, 1); renderChart(); setStatus('Transposed +1 semitone to ' + chart.key + '.', false); });
+        addSecBtn.addEventListener('click', function () {
+          var names = ['Verse', 'Chorus', 'Bridge', 'Outro'];
+          var nextName = names[chart.sections.length % names.length];
+          chart.sections.push({ name: nextName, bars: [chart.key, chart.key, chart.key, chart.key] });
+          renderChart();
+        });
+        copyTextBtn.addEventListener('click', function () { copyToClipboard(engine.formatPlainText(chart), 'plain-text chart'); });
+        copyProBtn.addEventListener('click', function () { copyToClipboard(engine.formatChordPro(chart), 'ChordPro chart'); });
+        printBtn.addEventListener('click', function () { window.print(); });
+        exportMidiBtn.addEventListener('click', function () {
+          var res = engine.exportChartMidi(chart, { style: styleSelect.value, bpm: chart.bpm, timeSig: chart.timeSig });
+          var blob = new Blob([res.bytes], { type: 'audio/midi' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = (chart.title || 'chord-chart').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.mid';
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          var warnMsg = res.invalidChords.length ? ' (skipped invalid: ' + res.invalidChords.join(', ') + ')' : '';
+          setStatus('Exported MIDI: ' + res.barCount + ' bars · ' + res.noteCount + ' notes · ' + res.bpm + ' BPM · ' + res.bytes.length + ' B' + warnMsg + '.', !!res.invalidChords.length);
+        });
+
+        tplBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            stopPlayback();
+            var id = btn.getAttribute('data-tpl');
+            chart = engine.cloneTemplate(id);
+            tplBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+            renderChart();
+            setStatus('Loaded template: ' + chart.title + ' (' + chart.key + ', ' + chart.timeSig + ', ' + chart.bpm + ' BPM).', false);
+          });
+        });
+
+        renderChart();
+      })();
+    </script>
+    <script src="/ads.js" defer></script>
+    <script src="/ga.js" defer></script>
+  </body>
+</html>
