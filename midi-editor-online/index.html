@@ -35,7 +35,7 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
         "datePublished": "2026-08-06",
-        "dateModified":"2026-11-15",
+        "dateModified": "2026-12-17",
         "featureList": ["Piano roll grid editor", "Add notes by clicking", "Drag to move notes", "Resize note duration", "Delete notes", "Upload .mid files", "Export edited MIDI", "Web Audio playback", "Tempo control", "Grid snapping"]
       }
     </script>
@@ -154,7 +154,7 @@
             <button id="playBtn" title="Play / Stop">&#9654; Play</button>
             <div class="tempo-ctrl">
               <label>Tempo <strong id="tempoVal">100%</strong>
-                <input id="tempoRange" type="range" min="50" max="150" value="100" />
+                <input id="tempoRange" type="range" min="25" max="200" step="5" value="100" />
               </label>
             </div>
             <div class="sep"></div>
@@ -255,8 +255,8 @@
       var selectedId=null;
       var nextId=1;
       var bpm=120, tempoFactor=1;
-      var playing=false, playStart=0, playElapsed=0, playRaf=0;
-      var audioCtx=null, masterGain=null;
+      var playing=false, playStartAudioTime=0, playStartBeat=0, playElapsed=0, playRaf=0;
+      var audioCtx=null, masterGain=null, scheduledOscs=[];
       var mode="idle"; /* idle | add | select | move | resize */
       var dragOffX=0, dragOffP=0, dragNote=null;
 
@@ -369,9 +369,9 @@
           }
         }
 
-        /* playhead */
+        /* playhead (playElapsed is already in beats) */
         if(playing){
-          var px=beatToX(playElapsed*(bpm*tempoFactor/60));
+          var px=beatToX(playElapsed);
           if(px>=LABEL_W && px<=w){
             ctx.strokeStyle=CORAL; ctx.lineWidth=2;
             ctx.beginPath(); ctx.moveTo(px,HEADER_H); ctx.lineTo(px,h); ctx.stroke();
@@ -475,22 +475,34 @@
 
       function midiToFreq(p){ return 440*Math.pow(2,(p-69)/12); }
 
+      function stopAudio(){
+        scheduledOscs.forEach(function(o){ try{ o.stop(); }catch(_){} });
+        scheduledOscs=[];
+      }
+
       function scheduleFrom(beatOffset){
+        stopAudio();
         var secPerBeat=60/(bpm*tempoFactor);
-        var now=audioCtx.currentTime+0.05;
+        var lookahead=0.05;
+        playStartBeat=beatOffset;
+        playStartAudioTime=audioCtx.currentTime+lookahead;
         notes.forEach(function(n){
-          var t=now+Math.max(0,(n.start-beatOffset)*secPerBeat);
-          if(t<audioCtx.currentTime) return;
+          if(n.start+n.dur<=beatOffset) return;
+          var noteStartBeat=Math.max(beatOffset,n.start);
+          var remBeats=n.start+n.dur-noteStartBeat;
+          var t=playStartAudioTime+(noteStartBeat-beatOffset)*secPerBeat;
+          var durSec=Math.max(0.05,remBeats*secPerBeat);
           var osc=audioCtx.createOscillator();
           var g=audioCtx.createGain();
           osc.type="triangle";
           osc.frequency.value=midiToFreq(n.pitch);
           g.gain.setValueAtTime(0.0001,t);
           g.gain.exponentialRampToValueAtTime(0.4,t+0.02);
-          g.gain.exponentialRampToValueAtTime(0.0001,t+Math.max(0.08,n.dur*secPerBeat));
+          g.gain.exponentialRampToValueAtTime(0.0001,t+Math.max(0.08,durSec));
           osc.connect(g).connect(masterGain);
           osc.start(t);
-          osc.stop(t+n.dur*secPerBeat+0.05);
+          osc.stop(t+durSec+0.05);
+          scheduledOscs.push(osc);
         });
       }
 
@@ -500,10 +512,15 @@
         return max||BEATS;
       }
 
+      function currentPlayBeat(){
+        if(!audioCtx) return playStartBeat;
+        var dt=audioCtx.currentTime-playStartAudioTime;
+        return Math.max(0, playStartBeat + dt*(bpm*tempoFactor/60));
+      }
+
       function playTick(){
         if(!playing) return;
-        var secPerBeat=60/(bpm*tempoFactor);
-        playElapsed=(performance.now()-playStart)/1000/secPerBeat;
+        playElapsed=currentPlayBeat();
         var total=totalDurationBeats();
         if(playElapsed>=total){ stopPlay(); playElapsed=0; draw(); return; }
         draw();
@@ -513,7 +530,6 @@
       function startPlay(){
         if(!ensureAudio()) return;
         if(!notes.length){ setStatus("No notes to play"); return; }
-        playStart=performance.now();
         playElapsed=0;
         playing=true;
         scheduleFrom(0);
@@ -524,6 +540,7 @@
 
       function stopPlay(){
         playing=false;
+        stopAudio();
         cancelAnimationFrame(playRaf);
         document.getElementById("playBtn").textContent="\u25B6 Play";
         setStatus("Stopped");
@@ -729,8 +746,14 @@
         draw();
       });
       tempoRange.addEventListener("input",function(){
+        var anchorBeat=playing?currentPlayBeat():playElapsed;
         tempoFactor=Number(tempoRange.value)/100;
         tempoVal.textContent=tempoRange.value+"%";
+        if(playing && audioCtx){
+          playElapsed=anchorBeat;
+          scheduleFrom(anchorBeat);
+          draw();
+        }
       });
 
       /* ── init ── */
