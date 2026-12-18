@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Free online chord detector in your browser: analyze local MP3, WAV, OGG, M4A audio via 12-bin FFT chroma templates or inspect exact chords from .mid files. Includes 3 built-in demo progressions, key estimation, ChordPro copy, and .mid export. 100% local." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/favicon-180.png" />
+    <link rel="canonical" href="https://midiplayeronline.com/chord-detector/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Chord Detector — Free Browser Song Chord Finder &amp; MIDI Chord Analyzer" />
+    <meta property="og:description" content="Detect chords and musical key locally from audio (12-bin FFT chroma) or MIDI files. Try 3 built-in demo progressions, copy ChordPro, export .mid, or edit in Chord Chart Maker." />
+    <meta property="og:url" content="https://midiplayeronline.com/chord-detector/" />
+    <meta property="og:image" content="https://midiplayeronline.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ovsvoyager" />
+    <meta name="twitter:title" content="Chord Detector — Free Browser Song Chord Finder &amp; MIDI Chord Analyzer" />
+    <meta name="twitter:description" content="Detect chords &amp; key locally from MP3/WAV audio or MIDI files in your browser. 100% local, zero upload." />
+    <meta name="twitter:image" content="https://midiplayeronline.com/og-image.png" />
+    <title>Chord Detector — Free Browser Song Chord Finder &amp; MIDI Chord Analyzer | MIDI Player Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MIDI Player Online","url":"https://midiplayeronline.com/","logo":"https://midiplayeronline.com/favicon-192.png","sameAs":["https://github.com/allenshi16/midiplayer"]}</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Chord Detector — MIDI Player Online",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "description": "Free local browser chord detector and song chord finder: analyze MP3/WAV/OGG/M4A audio via 12-bin FFT chroma template matching or parse exact note events from .mid files. Includes 3 built-in demo progressions, key estimation, confidence scores, ChordPro copy, .mid export, and handoff to Chord Chart Maker.",
+        "url": "https://midiplayeronline.com/chord-detector/",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": [
+          "100% local browser audio chord detection using 12-bin FFT chroma and template matching",
+          "Direct Standard MIDI File (.mid) bar-by-bar chord analysis ignoring percussion channel 10",
+          "3 built-in synthesized demo progressions (Pop I–V–vi–IV, Jazz ii–V–I, 12-Bar Blues)",
+          "Musical key estimation, per-chord confidence score, and constituent chord tones",
+          "Plain text / ChordPro copy, .mid accompaniment export, and one-click edit in Chord Chart Maker"
+        ],
+        "author": {"@type": "Organization", "name": "MIDI Player Online", "url": "https://midiplayeronline.com/"},
+        "datePublished": "2026-12-18",
+        "dateModified": "2026-12-18"
+      }
+    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":"How does this browser chord detector identify chords from audio?","acceptedAnswer":{"@type":"Answer","text":"Your browser decodes the local audio file with the Web Audio API, computes 4096-sample Hann-windowed FFT spectra across 65–2200 Hz, folds spectral energy into 12 pitch classes (a chroma vector), applies 3-frame smoothing, and matches each frame against major, minor, 7th, maj7, m7, sus2, sus4, dim, and aug templates. Everything runs locally with no server upload."}},
+        {"@type":"Question","name":"Why is MIDI chord analysis more accurate than detecting chords from an MP3 mix?","acceptedAnswer":{"@type":"Answer","text":"A Standard MIDI File stores exact note pitches, start ticks, durations, and channel numbers (allowing percussion on Channel 10 to be skipped completely). An MP3 or WAV recording blends harmonics, drums, vocal vibrato, and room reverb together, so chroma template matching is always an approximation."}},
+        {"@type":"Question","name":"What causes lower confidence or wrong chord labels on mixed songs?","acceptedAnswer":{"@type":"Answer","text":"Heavy reverb, loud cymbals or snare drums, distorted guitars, rapid passing tones, and complex slash inversions or suspended extensions smear energy across multiple pitch classes in a single FFT frame. Use clean acoustic or keyboard recordings when possible, and verify low-confidence segments by ear or in the Chord Chart Maker."}},
+        {"@type":"Question","name":"Can I test the chord detector without uploading a file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click any of the 3 built-in demo progressions (Pop I–V–vi–IV, Jazz ii–V–I, or 12-Bar Blues) to synthesize local audio in your browser, hear the chords, inspect the detected timeline and confidence scores, and export or edit the resulting chart."}},
+        {"@type":"Question","name":"Can I edit or print the chords after detection?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click Edit in Chord Chart Maker to open your detected progression directly in our printable chord chart editor for transposition, bar cleanup, PDF printing, and MIDI export, or copy plain text / ChordPro directly from this page."}}
+      ]}</script>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .tool-page{max-width:1000px;margin:0 auto;padding:64px 24px 90px}
+      .tool-page h1{font-size:clamp(34px,4.5vw,52px);letter-spacing:-.06em;margin:8px 0 10px;font-weight:800}
+      .tool-page .lead{color:#5f5c55;font-size:16px;line-height:1.8;max-width:740px;margin-bottom:28px}
+      .cd-shell{background:#1e1f1f;border-radius:14px;padding:24px;margin-bottom:44px;color:#eee6d8}
+      .cd-shell.is-dragging{box-shadow:0 0 0 2px var(--coral)}
+      .upload-inline{margin-bottom:14px;text-align:center}
+      .upload-inline button{background:var(--ink);color:#fff;border:0;border-radius:4px;padding:12px 20px;font:700 12px var(--sans);cursor:pointer}
+      .upload-inline button:hover{background:var(--coral)}
+      .upload-inline p{color:#8f938a;font-size:11px;font-family:var(--mono);margin-top:8px}
+      .demo-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 18px}
+      .demo-btn-chip{border:1px solid #464944;background:#151616;color:#ded7c9;border-radius:6px;padding:8px 12px;font:11px var(--mono);cursor:pointer;transition:.15s}
+      .demo-btn-chip:hover{border-color:var(--coral);color:#fff}
+      .metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+      .metric-card{border:1px solid #33352f;border-radius:8px;padding:11px 12px;background:#161717}
+      .metric-card span{display:block;font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#8f938a;margin-bottom:3px}
+      .metric-card b{display:block;font-size:17px;font-weight:700;color:#eee6d8}
+      .timeline-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:84px;padding:14px;border:1px solid #33352f;border-radius:10px;background:#151616;margin-bottom:14px}
+      .timeline-empty{grid-column:1/-1;text-align:center;font:12px var(--mono);color:#7d817b;padding:20px 0}
+      .chord-card{border:1px solid #363a35;border-left:3px solid var(--coral);border-radius:6px;padding:10px 12px;background:#202221;transition:.12s}
+      .chord-card.is-active{border-color:#e2c15a;border-left-color:#e2c15a;background:#2d2a20}
+      .chord-sym{display:flex;justify-content:space-between;align-items:baseline;font:700 18px var(--mono);color:#eee6d8}
+      .chord-conf{font:500 10px var(--mono);color:#93d09c}
+      .chord-conf.is-low{color:#e2c15a}
+      .chord-tones{font:11px var(--mono);color:#b8b3a6;margin-top:3px}
+      .chord-time{font:10px var(--mono);color:#7d817b;margin-top:2px}
+      .cd-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+      .cd-play{background:var(--coral);color:#fff;border:0;border-radius:6px;padding:10px 16px;font:700 12px var(--sans);cursor:pointer}
+      .cd-play:disabled{opacity:.4;cursor:default}
+      .cd-btn{border:1px solid #464944;background:#151616;color:#ded7c9;border-radius:6px;padding:8px 12px;font:11px var(--mono);cursor:pointer;text-decoration:none;display:inline-block}
+      .cd-btn:hover{border-color:var(--coral);color:#fff}
+      .cd-btn:disabled{opacity:.4;cursor:default}
+      .cd-status{font:11px/1.6 var(--mono);color:#b8b3a6;margin-top:12px;min-height:18px}
+      .cd-status.is-ok{color:#93d09c}
+      .cd-status.is-warn{color:#e2c15a}
+      .cd-status.is-err{color:#f38b76}
+      .content h2{font-size:24px;letter-spacing:-.04em;margin:44px 0 14px;font-weight:700}
+      .content h2:first-of-type{margin-top:0}
+      .content p{color:#5f5c55;line-height:1.85;font-size:14px;max-width:760px;margin:0 0 16px}
+      .content strong{color:var(--ink);font-weight:700}
+      .content ul{color:#5f5c55;line-height:1.85;font-size:14px;max-width:760px;margin:0 0 16px;padding-left:1.5em}
+      .content li{margin-bottom:6px}
+      .content a{color:var(--coral)}
+      .content code{font:12px var(--mono);background:#efeadf;padding:1px 5px;border-radius:3px;color:var(--ink)}
+      .note-table-wrap{overflow-x:auto;margin:0 0 22px}
+      .note-table{width:100%;max-width:800px;border-collapse:collapse;font-size:13px}
+      .note-table th{text-align:left;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8f938a;border-bottom:1px solid var(--line);padding:8px 12px 8px 0;white-space:nowrap}
+      .note-table td{vertical-align:top;color:#5f5c55;line-height:1.7;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+      .note-table td:first-child{color:var(--ink);font-weight:700;font-family:var(--mono)}
+      .faq-section{max-width:760px;margin-top:50px}
+      .faq-section h2{font-size:22px;margin-bottom:20px}
+      .faq-item{border-left:2px solid var(--coral);padding:12px 0 12px 20px;margin-bottom:18px}
+      .faq-item h3{font-size:15px;margin:0 0 6px;letter-spacing:-.02em}
+      .faq-item p{font-size:13px;color:var(--muted);line-height:1.75;margin:0}
+      .back-home{display:inline-block;margin-bottom:26px;font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none}
+      .back-home:hover{color:var(--coral)}
+      .tool-nav{display:flex;gap:14px;flex-wrap:wrap;margin:36px 0 0}
+      .tool-nav a{border:1px solid var(--line);border-radius:8px;padding:12px 16px;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);transition:.15s}
+      .tool-nav a:hover{border-color:var(--coral)}
+      @media(max-width:720px){
+        .tool-page{padding:40px 16px 60px}
+        .cd-shell{padding:16px}
+        .metric-grid,.timeline-grid{grid-template-columns:1fr 1fr}
+        .demo-btn-chip,.cd-play,.cd-btn{min-height:44px}
+      }
+    </style>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K34XB9WJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="MIDI Player Online home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>MIDI<span class="brand-dim">PLAYER ONLINE</span></span></a>
+        <nav class="nav-links" aria-label="Main navigation"><a href="/">Player</a><a href="/songs/christmas/">Christmas MIDI</a><a href="/songs/">Songs</a><a href="/midi-viewer/">MIDI Viewer</a></nav>
+      </header>
+      <main class="tool-page">
+        <a class="back-home" href="/">← Back to Online MIDI Player</a>
+        <h1>Chord Detector</h1>
+        <p class="lead">Detect chords and estimate the musical key of any local <strong>MP3, WAV, OGG, M4A</strong> audio file (via 12-bin FFT chroma templates) or extract bar-by-bar chords directly from a <strong>.mid</strong> file — 100% locally in your browser with zero upload. Updated <time datetime="2026-12-18">2026-12-18</time>.</p>
+
+        <section class="cd-shell" id="cdShell" aria-label="Local audio and MIDI chord detector">
+          <div class="upload-inline">
+            <input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.mid,.midi" hidden />
+            <button type="button" id="chooseBtn">Choose audio or MIDI file</button>
+            <p>or drag &amp; drop MP3 / WAV / OGG / M4A / FLAC / MID (up to 50 MB · 100% local)</p>
+          </div>
+
+          <div class="demo-row" aria-label="Built-in demo chord progressions">
+            <button type="button" class="demo-btn-chip" data-demo="pop">Try Pop I–V–vi–IV</button>
+            <button type="button" class="demo-btn-chip" data-demo="jazz">Try Jazz ii–V–I</button>
+            <button type="button" class="demo-btn-chip" data-demo="blues">Try 12-Bar Blues</button>
+          </div>
+
+          <div class="metric-grid" aria-live="polite">
+            <div class="metric-card"><span>Estimated Key</span><b id="metricKey">—</b></div>
+            <div class="metric-card"><span>Chord Segments</span><b id="metricCount">—</b></div>
+            <div class="metric-card"><span>Avg Confidence</span><b id="metricConf">—</b></div>
+            <div class="metric-card"><span>Analysis Source</span><b id="metricSource">—</b></div>
+          </div>
+
+          <div class="timeline-grid" id="timelineGrid" aria-label="Detected chord timeline">
+            <div class="timeline-empty">Drop a local audio / .mid file or click a built-in progression above to detect chords.</div>
+          </div>
+
+          <div class="cd-controls">
+            <button type="button" class="cd-play" id="playBtn" disabled>▶ Play</button>
+            <button type="button" class="cd-btn" id="copyTextBtn" disabled>Copy Plain Text</button>
+            <button type="button" class="cd-btn" id="copyProBtn" disabled>Copy ChordPro</button>
+            <button type="button" class="cd-btn" id="exportMidiBtn" disabled>↓ Export MIDI (.mid)</button>
+            <a class="cd-btn" id="editChartLink" href="/chord-chart-maker/">Edit in Chord Chart Maker →</a>
+          </div>
+
+          <div class="cd-status" id="cdStatus" role="status">100% local Web Audio FFT &amp; MIDI analysis. No file ever leaves your device.</div>
+        </section>
+
+        <article class="content">
+          <h2>12 Pitch Classes &amp; Chord Template Reference</h2>
+          <p>Each analyzed audio frame folds FFT spectrum energy (65–2200 Hz) into the 12 chromatic pitch classes (<code>C = 0</code> through <code>B = 11</code>) and scores cosine similarity against 9 chord templates per root (108 templates total):</p>
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead>
+                <tr><th>Chord Quality</th><th>Symbol Example</th><th>Intervals</th><th>Chroma Pitch-Class Offsets</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Major triad</td><td>C (C–E–G)</td><td>1 – 3 – 5</td><td>0, 4, 7</td></tr>
+                <tr><td>Minor triad</td><td>Am (A–C–E)</td><td>1 – ♭3 – 5</td><td>0, 3, 7</td></tr>
+                <tr><td>Dominant 7th</td><td>G7 (G–B–D–F)</td><td>1 – 3 – 5 – ♭7</td><td>0, 4, 7, 10</td></tr>
+                <tr><td>Major 7th</td><td>Cmaj7 (C–E–G–B)</td><td>1 – 3 – 5 – 7</td><td>0, 4, 7, 11</td></tr>
+                <tr><td>Minor 7th</td><td>Dm7 (D–F–A–C)</td><td>1 – ♭3 – 5 – ♭7</td><td>0, 3, 7, 10</td></tr>
+                <tr><td>Suspended 4th</td><td>Csus4 (C–F–G)</td><td>1 – 4 – 5</td><td>0, 5, 7</td></tr>
+                <tr><td>Suspended 2nd</td><td>Csus2 (C–D–G)</td><td>1 – 2 – 5</td><td>0, 2, 7</td></tr>
+                <tr><td>Diminished</td><td>Bdim (B–D–F)</td><td>1 – ♭3 – ♭5</td><td>0, 3, 6</td></tr>
+                <tr><td>Augmented</td><td>Caug (C–E–G♯)</td><td>1 – 3 – ♯5</td><td>0, 4, 8</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Audio Chroma Detection vs. MIDI File Chord Analysis</h2>
+          <p>Because this detector supports both audio waveforms and Standard MIDI Files, it is helpful to understand why MIDI chord parsing is inherently cleaner than mixed audio:</p>
+          <div class="note-table-wrap">
+            <table class="note-table">
+              <thead>
+                <tr><th>Dimension</th><th>Audio Detection (MP3 / WAV / OGG / M4A)</th><th>MIDI Analysis (.mid / .midi)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Signal source</td><td>4096-sample Hann FFT folded into 12-bin chroma with 3-frame smoothing.</td><td>Exact MIDI Note-On/Off pitches and durations parsed directly from <code>MTrk</code>.</td></tr>
+                <tr><td>Drums &amp; percussion</td><td>Cymbals and snare hits add broadband noise across all 12 chroma bins.</td><td>GM Channel 10 percussion (channel index 9) is skipped cleanly.</td></tr>
+                <tr><td>Reverb &amp; overtones</td><td>Long reverb tails bleed the previous chord into the next bar.</td><td>Zero acoustic bleed or room reverb.</td></tr>
+                <tr><td>Best workflow</td><td>Pair with <a href="/bpm-finder/">BPM Finder</a> for tempo, then refine in <a href="/chord-chart-maker/">Chord Chart Maker</a>.</td><td>Inspect tracks in <a href="/midi-viewer/">MIDI Viewer</a> or practice loops in <a href="/">Online MIDI Player</a>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Recognition Limits to Keep in Mind</h2>
+          <ul>
+            <li><strong>Heavy reverb &amp; dense percussion:</strong> Loud drums, distortion, or cathedral reverb lower single-frame chroma contrast and can reduce confidence scores.</li>
+            <li><strong>Complex inversions &amp; extensions:</strong> Single-frame 12-bin chroma folds all octaves together, so slash bass inversions (e.g. <code>G/B</code>) or dense 9th/11th/13th jazz voicings are simplified to their closest triad or 7th template.</li>
+            <li><strong>Analysis length:</strong> Audio detection analyzes up to the first 90 seconds on the main thread so your browser stays responsive; MIDI files are parsed in full.</li>
+          </ul>
+
+          <div class="faq-section">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-item"><h3>How does this browser chord detector identify chords from audio?</h3><p>Your browser decodes the local audio file with the Web Audio API, computes 4096-sample Hann-windowed FFT spectra across 65–2200 Hz, folds spectral energy into 12 pitch classes (a chroma vector), applies 3-frame smoothing, and matches each frame against major, minor, 7th, maj7, m7, sus2, sus4, dim, and aug templates. Everything runs locally with no server upload.</p></div>
+            <div class="faq-item"><h3>Why is MIDI chord analysis more accurate than detecting chords from an MP3 mix?</h3><p>A Standard MIDI File stores exact note pitches, start ticks, durations, and channel numbers (allowing percussion on Channel 10 to be skipped completely). An MP3 or WAV recording blends harmonics, drums, vocal vibrato, and room reverb together, so chroma template matching is always an approximation.</p></div>
+            <div class="faq-item"><h3>What causes lower confidence or wrong chord labels on mixed songs?</h3><p>Heavy reverb, loud cymbals or snare drums, distorted guitars, rapid passing tones, and complex slash inversions or suspended extensions smear energy across multiple pitch classes in a single FFT frame. Use clean acoustic or keyboard recordings when possible, and verify low-confidence segments by ear or in the Chord Chart Maker.</p></div>
+            <div class="faq-item"><h3>Can I test the chord detector without uploading a file?</h3><p>Yes. Click any of the 3 built-in demo progressions (Pop I–V–vi–IV, Jazz ii–V–I, or 12-Bar Blues) to synthesize local audio in your browser, hear the chords, inspect the detected timeline and confidence scores, and export or edit the resulting chart.</p></div>
+            <div class="faq-item"><h3>Can I edit or print the chords after detection?</h3><p>Yes. Click Edit in Chord Chart Maker to open your detected progression directly in our printable chord chart editor for transposition, bar cleanup, PDF printing, and MIDI export, or copy plain text / ChordPro directly from this page.</p></div>
+          </div>
+
+          <nav class="tool-nav">
+            <a href="/">Online MIDI Player</a>
+            <a href="/chord-chart-maker/">Chord Chart Maker</a>
+            <a href="/bpm-finder/">BPM Finder</a>
+            <a href="/mp3-to-midi/">MP3 to MIDI</a>
+            <a href="/midi-viewer/">MIDI Viewer &amp; Track Inspector</a>
+            <a href="/songs/public-domain/">Public Domain MIDI</a>
+          </nav>
+        </article>
+      </main>
+      <footer><span>© 2026 MIDI PLAYER ONLINE</span><span>Made for curious ears.</span><a href="/songs/christmas/">Christmas Songs MIDI</a><span>·</span><a href="/songs/">Public-domain songs</a><span>·</span><a href="/privacy/">Privacy</a></footer>
+    </div>
+
+    <script src="/chord-detector/detector-engine.js"></script>
+    <script>
+      (function () {
+        var engine = window.ChordDetectorEngine;
+        if (!engine) return;
+
+        var shell = document.getElementById('cdShell');
+        var fileInput = document.getElementById('fileInput');
+        var chooseBtn = document.getElementById('chooseBtn');
+        var metricKey = document.getElementById('metricKey');
+        var metricCount = document.getElementById('metricCount');
+        var metricConf = document.getElementById('metricConf');
+        var metricSource = document.getElementById('metricSource');
+        var timelineGrid = document.getElementById('timelineGrid');
+        var playBtn = document.getElementById('playBtn');
+        var copyTextBtn = document.getElementById('copyTextBtn');
+        var copyProBtn = document.getElementById('copyProBtn');
+        var exportMidiBtn = document.getElementById('exportMidiBtn');
+        var editChartLink = document.getElementById('editChartLink');
+        var cdStatus = document.getElementById('cdStatus');
+
+        var audioCtx = null;
+        var activeBuffer = null;
+        var activeSource = null;
+        var timers = [];
+        var playing = false;
+        var lastResult = null;
+        var lastLabel = 'detected-chords';
+
+        function setStatus(text, kind) {
+          cdStatus.textContent = text;
+          cdStatus.className = 'cd-status' + (kind ? ' is-' + kind : '');
+        }
+
+        function ensureAudio() {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) throw new Error('Web Audio API is not supported in this browser.');
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') return audioCtx.resume();
+          return Promise.resolve();
+        }
+
+        function stopAudio() {
+          playing = false;
+          timers.forEach(clearTimeout);
+          timers = [];
+          if (activeSource) { try { activeSource.stop(); } catch (_) {} activeSource = null; }
+          playBtn.textContent = '▶ Play';
+          timelineGrid.querySelectorAll('.chord-card.is-active').forEach(function (el) { el.classList.remove('is-active'); });
+        }
+
+        function renderResult(label, res) {
+          lastLabel = label;
+          lastResult = res;
+          if (res.status !== 'ok') {
+            metricKey.textContent = '—';
+            metricCount.textContent = '0';
+            metricConf.textContent = '—';
+            metricSource.textContent = res.source === 'midi_exact_notes' ? 'MIDI parser' : 'Audio FFT chroma';
+            timelineGrid.innerHTML = '<div class="timeline-empty">' + res.message + '</div>';
+            playBtn.disabled = !activeBuffer;
+            copyTextBtn.disabled = true;
+            copyProBtn.disabled = true;
+            exportMidiBtn.disabled = true;
+            editChartLink.href = '/chord-chart-maker/';
+            setStatus(res.message, res.status === 'error' ? 'err' : 'warn');
+            return;
+          }
+
+          metricKey.textContent = res.key;
+          metricCount.textContent = String(res.segments.length);
+          metricConf.textContent = Math.round(res.avgConfidence * 100) + '% (' + res.confidenceLevel + ')';
+          metricSource.textContent = res.source === 'midi_exact_notes' ? 'MIDI exact notes' : 'Audio FFT chroma';
+
+          timelineGrid.innerHTML = res.segments.map(function (seg, i) {
+            var confPct = Math.round(seg.confidence * 100);
+            var lowCls = confPct < 65 ? ' is-low' : '';
+            var timeStr = seg.bar ? ('Bar ' + seg.bar + ' · ' + seg.start + 's–' + seg.end + 's') : (seg.start + 's–' + seg.end + 's');
+            return '<div class="chord-card" data-seg="' + i + '">' +
+              '<div class="chord-sym"><span>' + seg.symbol + '</span><span class="chord-conf' + lowCls + '">' + confPct + '%</span></div>' +
+              '<div class="chord-tones">' + (seg.tones || []).join(' – ') + '</div>' +
+              '<div class="chord-time">' + timeStr + '</div></div>';
+          }).join('');
+
+          playBtn.disabled = !activeBuffer;
+          copyTextBtn.disabled = false;
+          copyProBtn.disabled = false;
+          exportMidiBtn.disabled = false;
+
+          var chordList = res.segments.slice(0, 32).map(function (s) { return s.symbol; }).join(',');
+          editChartLink.href = '/chord-chart-maker/?chords=' + encodeURIComponent(chordList) +
+            '&key=' + encodeURIComponent(res.key) +
+            '&bpm=' + encodeURIComponent(String(res.bpm || 110)) +
+            '&title=' + encodeURIComponent(label);
+
+          setStatus(res.message, res.confidenceLevel === 'low' ? 'warn' : 'ok');
+        }
+
+        function setPlayablePcm(samples, sr) {
+          stopAudio();
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) { activeBuffer = null; return; }
+            if (!audioCtx) audioCtx = new AC();
+            var buf = audioCtx.createBuffer(1, samples.length, sr);
+            buf.copyToChannel(samples, 0);
+            activeBuffer = buf;
+          } catch (_) {
+            activeBuffer = null;
+          }
+        }
+
+        async function handleFile(file) {
+          if (!file) return;
+          stopAudio();
+          activeBuffer = null;
+          setStatus('Analyzing ' + file.name + ' locally…', '');
+          try {
+            var ab = await file.arrayBuffer();
+            var bytes = new Uint8Array(ab);
+            var cls = engine.classifyInputFile(file.name, bytes, file.size);
+            if (!cls.ok) {
+              renderResult(file.name, { status: 'error', source: 'audio_chroma', message: cls.error });
+              return;
+            }
+            if (cls.kind === 'midi') {
+              renderResult(file.name.replace(/\.[^.]+$/, ''), engine.detectChordsFromMidi(bytes));
+              return;
+            }
+            await ensureAudio();
+            var decoded;
+            try {
+              decoded = await audioCtx.decodeAudioData(ab.slice(0));
+            } catch (_) {
+              renderResult(file.name, { status: 'error', source: 'audio_chroma', message: 'Could not decode "' + file.name + '" in this browser. Try MP3, WAV, OGG, M4A, or FLAC.' });
+              return;
+            }
+            activeBuffer = decoded;
+            var mono = engine.mixToMono(decoded);
+            renderResult(file.name.replace(/\.[^.]+$/, ''), engine.detectChordsFromPcm(mono, decoded.sampleRate));
+          } catch (err) {
+            renderResult(file.name, { status: 'error', source: 'audio_chroma', message: 'Error analyzing file: ' + (err && err.message ? err.message : String(err)) });
+          }
+        }
+
+        chooseBtn.addEventListener('click', function () { fileInput.click(); });
+        fileInput.addEventListener('change', function () { if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]); });
+
+        ['dragenter', 'dragover'].forEach(function (ev) {
+          shell.addEventListener(ev, function (e) { e.preventDefault(); shell.classList.add('is-dragging'); });
+        });
+        ['dragleave', 'drop'].forEach(function (ev) {
+          shell.addEventListener(ev, function (e) { e.preventDefault(); shell.classList.remove('is-dragging'); });
+        });
+        shell.addEventListener('drop', function (e) {
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+        });
+
+        document.querySelectorAll('[data-demo]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-demo');
+            var demo = engine.synthesizeDemoAudio(id, 22050);
+            setPlayablePcm(demo.samples, demo.sampleRate);
+            var res = engine.detectChordsFromPcm(demo.samples, demo.sampleRate);
+            res.bpm = demo.bpm;
+            renderResult(demo.name, res);
+          });
+        });
+
+        playBtn.addEventListener('click', function () {
+          if (playing) { stopAudio(); return; }
+          if (!activeBuffer) return;
+          ensureAudio().then(function () {
+            stopAudio();
+            var src = audioCtx.createBufferSource();
+            src.buffer = activeBuffer;
+            src.connect(audioCtx.destination);
+            src.onended = function () { if (activeSource === src) stopAudio(); };
+            activeSource = src;
+            playing = true;
+            playBtn.textContent = '■ Stop';
+            src.start(0);
+            if (lastResult && lastResult.segments) {
+              lastResult.segments.forEach(function (seg, idx) {
+                timers.push(setTimeout(function () {
+                  if (!playing) return;
+                  timelineGrid.querySelectorAll('.chord-card.is-active').forEach(function (el) { el.classList.remove('is-active'); });
+                  var card = timelineGrid.querySelector('[data-seg="' + idx + '"]');
+                  if (card) card.classList.add('is-active');
+                }, Math.max(0, seg.start * 1000)));
+              });
+            }
+          }).catch(function (err) {
+            setStatus('Playback unavailable: ' + err.message, 'warn');
+          });
+        });
+
+        function copyText(str, label) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(str).then(function () { setStatus('Copied ' + label + ' to clipboard.', 'ok'); }, function () { setStatus('Clipboard blocked by browser.', 'warn'); });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = str;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); setStatus('Copied ' + label + ' to clipboard.', 'ok'); } catch (_) {}
+            document.body.removeChild(ta);
+          }
+        }
+
+        copyTextBtn.addEventListener('click', function () { if (lastResult) copyText(engine.formatPlainText(lastResult), 'plain-text chords'); });
+        copyProBtn.addEventListener('click', function () { if (lastResult) copyText(engine.formatChordPro(lastResult), 'ChordPro chart'); });
+        exportMidiBtn.addEventListener('click', function () {
+          if (!lastResult || lastResult.status !== 'ok') return;
+          var bytes = engine.exportDetectedMidi(lastResult, lastResult.bpm || 110);
+          var blob = new Blob([bytes], { type: 'audio/midi' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = lastLabel.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-chords.mid';
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          setStatus('Exported accompaniment MIDI (' + bytes.length + ' B).', 'ok');
+        });
+      })();
+    </script>
+    <script src="/ads.js" defer></script>
+    <script src="/ga.js" defer></script>
+  </body>
+</html>

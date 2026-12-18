@@ -275,6 +275,7 @@
 
           <nav class="tool-nav">
             <a href="/">Online MIDI Player</a>
+            <a href="/chord-detector/">Chord Detector</a>
             <a href="/midi-keyboard-online/">MIDI Keyboard Online</a>
             <a href="/drum-machine/">Online Drum Machine</a>
             <a href="/bpm-finder/">BPM Finder</a>
@@ -319,6 +320,21 @@
         });
 
         var chart = engine.cloneTemplate('pop-axis');
+        (function loadFromQuery() {
+          var params = new URLSearchParams(window.location.search || '');
+          var chordsParam = params.get('chords');
+          if (!chordsParam) return;
+          var bars = chordsParam.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          if (!bars.length) return;
+          var kParam = (params.get('key') || 'C').replace(' Major', '').replace(' Minor', 'm');
+          chart = {
+            title: params.get('title') || 'Detected Chord Progression',
+            key: engine.KEYS.indexOf(kParam) !== -1 ? kParam : 'C',
+            timeSig: '4/4',
+            bpm: Math.max(40, Math.min(240, Number(params.get('bpm')) || 110)),
+            sections: [{ name: 'Detected Chords', bars: bars }]
+          };
+        })();
         var audioCtx = null;
         var activeNodes = [];
         var timers = [];
